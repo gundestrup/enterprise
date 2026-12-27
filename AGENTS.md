@@ -110,7 +110,8 @@ bin/rails db:dump_anonymized  # same as db:dump, with users made anonymous (read
 
 - Commit only when asked. Recent history uses `type: summary` (`chore:`,
   `docs:`).
-- Record user-visible and operational changes in [CHANGELOG.md](CHANGELOG.md).
+- Record user-visible and operational changes in [CHANGELOG.md](CHANGELOG.md), under
+  Unreleased. `VERSION` changes only with a release ([steps](CONTRIBUTING.md#releases)).
 - Update README, `CONTRIBUTING.md`, this file and `docs/` in the same change as
   the code.
 

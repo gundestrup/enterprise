@@ -1,9 +1,16 @@
 # Changelog
 
 Notable changes to this project, following
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
+[Semantic Versioning](https://semver.org/). The current version is in [VERSION](VERSION).
 
 ## [Unreleased]
+
+## [1.0.0] - 2026-12-27
+
+The first release of the rebuilt Enterprise, on Rails 8.1 and SQLite. The original Rails 2
+program is on the [`legacy`](https://github.com/gundestrup/enterprise/tree/legacy) branch,
+and its data can be [moved over](docs/INSTALLATION.md#moving-from-mysql).
 
 ### Deploy notes
 
@@ -216,3 +223,6 @@ Notable changes to this project, following
 - `rubyzip` 3.9.0 (GHSA-fmhr-2h97-2qjq); only the browser tests use it.
 - `bootsnap` 1.27.1 (GHSA-g89x-j74c-fw84).
 - Gem updates for CVE-2026-132825 (Ruby) and GHSA-xw3h-pgr9-3vg7 (Puma).
+
+[Unreleased]: https://github.com/gundestrup/enterprise/compare/v1.0.0...main
+[1.0.0]: https://github.com/gundestrup/enterprise/releases/tag/v1.0.0

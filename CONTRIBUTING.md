@@ -36,6 +36,18 @@ Enable the git hooks once per clone, which run RuboCop before a commit and
 bin/install-hooks.sh
 ```
 
+## Releases
+
+Versions follow [Semantic Versioning](https://semver.org/): the first number goes up when
+someone who runs the site must do something by hand, the second for new features and the
+third for fixes.
+
+1. Put the new number in `VERSION`.
+2. In `CHANGELOG.md`, move the lines under Unreleased to a heading with the number and the
+   date, and update the links at the bottom. A test checks that the number matches.
+3. When CI has passed on `main`, publish a GitHub release with the tag `v` and the number,
+   such as `v1.0.0`.
+
 ## Tests
 
 ```bash
