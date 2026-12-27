@@ -1,0 +1,28 @@
+<%= render layout: "shared/page_header", locals: { icon: "trash-2", title: t("categories.deleted.title") } do %>
+  <%= action_button(:back, categories_path, variant: :form_action, color: :secondary) %>
+<% end %>
+
+<% if @categories.any? %>
+  <div class="table-container">
+    <table class="table is-fullwidth">
+      <thead>
+        <tr><th><%= t('common.name') %></th><th><%= t('common.deleted_at') %></th><th class="has-text-right"><%= t('common.actions') %></th></tr>
+      </thead>
+      <tbody>
+        <% @categories.each do |category| %>
+          <tr id="<%= dom_id(category) %>" class="<%= 'is-aged' if category.aged_deletion? %>">
+            <td><%= category.name %></td>
+            <td><%= l(category.deleted_at, format: :long) %></td>
+            <td>
+              <%= render "shared/deleted_actions", restore_path: restore_category_path(category),
+                         delete_path: category_path(category, permanent: true), label: "category" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <%= render "shared/pagination", pagy: @pagy, item_name: "deleted_category" %>
+<% else %>
+  <%= render "shared/empty", icon: "info", title: t(".none") %>
+<% end %>

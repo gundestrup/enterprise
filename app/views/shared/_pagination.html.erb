@@ -1,0 +1,8 @@
+<% if pagy %>
+  <div class="mt-5 has-text-centered">
+    <% if pagy.pages > 1 %>
+      <%== pagy.series_nav(:bulma, classes: "pagination is-centered is-small") %>
+    <% end %>
+    <p class="is-size-7 has-text-grey mt-2"><%== pagy.info_tag(item_name: t("common.items.#{item_name.tr(' ', '_')}", count: pagy.count)) %></p>
+  </div>
+<% end %>

@@ -1,0 +1,35 @@
+<%= form_with(model: [ meal.recipe, meal ], data: { turbo_frame: "_top" }) do |f| %>
+  <%= render "shared/errors", model: meal %>
+
+  <div class="columns is-multiline">
+    <div class="column is-3">
+      <%= f.label :quantity, class: "label" %>
+      <%= f.number_field :quantity, class: "input", step: "0.01", min: 0, required: true,
+            value: number_with_precision(meal.quantity, precision: 2, strip_insignificant_zeros: true) %>
+    </div>
+    <div class="column is-3">
+      <%= f.label :unit_id, t(".unit"), class: "label" %>
+      <div class="select is-fullwidth">
+        <%= f.collection_select :unit_id, active_units, :id, :name, { include_blank: t(".unit") }, required: true %>
+      </div>
+    </div>
+    <div class="column is-6">
+      <%= f.label :ingredient_id, t(".ingredient"), class: "label" %>
+      <div class="select is-fullwidth">
+        <%= f.collection_select :ingredient_id, active_ingredients, :id, :name, { include_blank: t(".ingredient") }, required: true %>
+      </div>
+    </div>
+  </div>
+
+  <div class="buttons">
+    <button type="submit" class="button is-primary">
+      <%= lucide_icon(meal.persisted? ? 'check' : 'plus', class: 'icon-sm') %>
+      <span><%= meal.persisted? ? t('.update') : t('.add') %></span>
+    </button>
+    <% if meal.persisted? %>
+      <%= link_to meal.recipe, class: "button" do %>
+        <%= lucide_icon('x', class: 'icon-sm') %> <span><%= t('common.cancel') %></span>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>

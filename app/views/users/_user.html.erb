@@ -1,0 +1,28 @@
+<tr id="<%= dom_id(user) %>">
+  <td class="has-text-weight-semibold"><%= user.name %></td>
+  <td><%= link_to user.email, user %></td>
+  <td>
+    <span class="tag <%= user.admin? ? 'is-danger is-light' : 'is-light' %>"
+          title="<%= user.admin? ? t('.admin_role') : t('.standard_role') %>">
+      <%= lucide_icon(user.admin? ? 'user-star' : 'user', class: 'icon-sm') %>
+      <span class="is-sr-only"><%= user.admin? ? t('.admin_role') : t('.standard_role') %></span>
+    </span>
+  </td>
+  <td>
+    <% if current_user_admin? %>
+      <div class="buttons is-right">
+        <% if user.admin? %>
+          <%= action_button(:remove_admin, remove_admin_user_path(user), variant: :form_action, method: :delete,
+                            color: :danger, confirm: t('.confirm_remove_admin')) %>
+        <% else %>
+          <%= action_button(:make_admin, make_admin_user_path(user), variant: :form_action, method: :post,
+                            color: :primary, confirm: t('.confirm_make_admin')) %>
+        <% end %>
+        <%= link_to manage_user_path(user), class: "button is-danger is-outlined", title: t(".delete"),
+                    "aria-label": t(".delete") do %>
+          <%= lucide_icon('trash-2', class: 'icon-sm') %>
+        <% end %>
+      </div>
+    <% end %>
+  </td>
+</tr>

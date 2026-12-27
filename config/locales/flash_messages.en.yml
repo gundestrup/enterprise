@@ -1,0 +1,69 @@
+---
+en:
+  flash:
+    admin:
+      cleanup:
+        alert: Not authorized.
+        notice: Cleanup job has been queued. You'll be notified when it's complete.
+    category:
+      destroy:
+        alert: Cannot delete category with associated recipes.
+      permanent_delete:
+        notice: Category was permanently deleted.
+    defaults:
+      create:
+        alert: Failed to create %{resource}.
+        notice: "%{resource} was successfully created."
+      destroy:
+        alert: Failed to delete %{resource}.
+        notice: "%{resource} was successfully deleted."
+      not_found: "%{resource} not found."
+      permanent_delete:
+        alert: Failed to permanently delete %{resource}.
+        notice: "%{resource} was permanently deleted."
+      restore:
+        alert: Failed to restore %{resource}.
+        notice: "%{resource} was successfully restored."
+      unauthorized: You are not authorized to perform this action.
+      update:
+        alert: Failed to update %{resource}.
+        notice: "%{resource} was successfully updated."
+    feed:
+      reposition:
+        alert: Failed to update feed position.
+        notice: Feed position updated successfully.
+    ingredient:
+      destroy:
+        alert: Cannot delete ingredient that is used in recipes.
+      permanent_delete:
+        notice: Ingredient was permanently deleted.
+    meal:
+      create:
+        notice: Ingredient was successfully added to recipe.
+      destroy:
+        notice: Ingredient was successfully removed from recipe.
+      update:
+        alert: Failed to update the ingredient.
+        notice: Ingredient was successfully updated.
+    recipe:
+      permanent_delete:
+        notice: Recipe was permanently deleted.
+    unit:
+      destroy:
+        alert: Cannot delete unit with associated records.
+      permanent_delete:
+        notice: Unit was permanently deleted.
+    user:
+      cannot_remove_last_admin: Cannot remove the last admin.
+      create:
+        alert: Failed to create User.
+        notice: "%{email} was created and sent a link to choose a password."
+      has_recipes: Your account still has recipes. Ask an administrator to delete it.
+      make_admin:
+        alert: Could not grant admin rights to %{email}.
+        notice: Admin rights granted to %{email}.
+      remove_admin:
+        alert: Could not remove admin rights from %{email}.
+        notice: Admin rights removed from %{email}.
+      too_many_attempts: Too many attempts. Please try again in a few minutes.
+      unauthorized: You can only view your own profile.

@@ -1,0 +1,14 @@
+<div class="columns is-centered">
+  <div class="column is-5">
+    <h1 class="title is-3"><%= page_title t('.resend_unlock_instructions') %></h1>
+    <%= form_for(resource, as: resource_name, url: unlock_path(resource_name), html: { method: :post }) do |f| %>
+      <%= render "devise/shared/error_messages", resource: resource %>
+      <div class="field">
+        <%= f.label :email, class: "label" %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "input" %>
+      </div>
+      <button type="submit" class="button is-primary is-fullwidth"><%= t('.resend_unlock_instructions') %></button>
+    <% end %>
+    <div class="mt-5"><%= render "devise/shared/links" %></div>
+  </div>
+</div>

@@ -1,0 +1,20 @@
+<tr id="<%= dom_id(unit) %>">
+  <td class="has-text-weight-semibold"><%= unit.name %></td>
+  <td>
+    <% if unit.description.present? %>
+      <%= truncate(unit.description, length: 100) %>
+    <% else %>
+      <em class="has-text-grey"><%= t('common.no_description') %></em>
+    <% end %>
+  </td>
+  <% if current_user_admin? %>
+    <td>
+      <div class="buttons is-right is-flex-wrap-nowrap">
+        <%= action_button(:edit, edit_unit_path(unit), tooltip: t(".edit", name: unit.name),
+                          data: { turbo_frame: "edit_unit" }) %>
+        <%= action_button(:delete, unit, color: :danger, method: :delete, tooltip: t(".delete", name: unit.name),
+                          confirm: t(".confirm_delete", name: unit.name)) %>
+      </div>
+    </td>
+  <% end %>
+</tr>

@@ -1,0 +1,32 @@
+<%= form_with(model: ingredient) do |f| %>
+  <%= render "shared/errors", model: ingredient %>
+
+  <div class="box">
+    <div class="columns">
+      <div class="column">
+        <%= f.label :name, class: "label" %>
+        <%= f.text_field :name, class: "input", required: true, autofocus: true, placeholder: t('.name_placeholder') %>
+      </div>
+      <div class="column">
+        <%= f.label :weight, class: "label" %>
+        <div class="field has-addons">
+          <div class="control is-expanded">
+            <%= f.number_field :weight, class: "input", step: "0.01", min: 0, placeholder: '0.00' %>
+          </div>
+          <div class="control"><span class="button is-static">g</span></div>
+        </div>
+      </div>
+    </div>
+
+    <%= render "shared/description_field", f: f, placeholder: t('.description_placeholder') %>
+
+    <div class="buttons is-right">
+      <%= action_button(:cancel, ingredient.persisted? ? ingredient_path(ingredient) : ingredients_path,
+                        variant: :form_action, color: :secondary) %>
+      <button type="submit" class="button is-primary">
+        <%= lucide_icon(ingredient.persisted? ? 'save' : 'plus', class: 'icon-sm') %>
+        <span><%= ingredient.persisted? ? t('.update') : t('.create') %></span>
+      </button>
+    </div>
+  </div>
+<% end %>

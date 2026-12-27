@@ -1,0 +1,37 @@
+<div class="column is-half-tablet is-one-third-desktop">
+  <div class="card">
+    <%# Cached for everybody; the buttons below depend on who is signed in. %>
+    <% cache [I18n.locale, recipe, recipe.category] do %>
+    <header class="card-header">
+      <p class="card-header-title">
+        <span class="has-text-primary"><%= lucide_icon('utensils', class: 'icon-md') %></span>
+        <%= link_to recipe.name, recipe %>
+      </p>
+    </header>
+    <div class="card-content">
+      <p class="icon-text mb-2">
+        <span class="icon has-text-primary"><%= lucide_icon('tag', class: 'icon-sm') %></span>
+        <%= link_to recipe.category.name, category_path(recipe.category) %>
+      </p>
+
+      <% ingredient_names = recipe.ingredients.map(&:name) %>
+      <p class="icon-text" title="<%= ingredient_names.join(', ') %>">
+        <span class="icon has-text-primary"><%= lucide_icon('carrot', class: 'icon-sm') %></span>
+        <span><%= ingredient_names.empty? ? t(".no_ingredients") : ingredient_names.size %></span>
+      </p>
+    </div>
+    <% end %>
+
+    <% if current_user && (current_user_admin? || current_user.id == recipe.user_id) %>
+      <footer class="card-footer">
+        <div class="card-footer-item is-justify-content-flex-end">
+          <div class="buttons">
+            <%= action_button(:edit, edit_recipe_path(recipe)) %>
+            <%= action_button(:delete, recipe_path(recipe), color: :danger, method: :delete,
+                              confirm: t('.confirm_delete')) %>
+          </div>
+        </div>
+      </footer>
+    <% end %>
+  </div>
+</div>

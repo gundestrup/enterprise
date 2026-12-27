@@ -1,0 +1,2 @@
+<%# Invalid submit: show the errors in the row and leave the page around it. %>
+<%= turbo_stream.replace dom_id(@meal), template: "meals/edit" %>

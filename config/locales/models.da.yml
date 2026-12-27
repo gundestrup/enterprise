@@ -1,0 +1,75 @@
+---
+da:
+  activerecord:
+    attributes:
+      category:
+        description: Beskrivelse
+        friendly_id: Navn
+        name: Navn
+        slug: Slug
+      feed:
+        description: Beskrivelse
+        link: Adresse
+        name: Navn
+        position: Placering
+      ingredient:
+        description: Beskrivelse
+        friendly_id: Navn
+        name: Navn
+        slug: Slug
+        weight: Vægt
+      meal:
+        ingredient: Ingrediens
+        ingredient_id: Ingrediens
+        quantity: Mængde
+        recipe: Opskrift
+        unit: Enhed
+        unit_id: Enhed
+      recipe:
+        category: Kategori
+        category_id: Kategori
+        description: Beskrivelse
+        fe: Fedtenergi
+        freezeable: Kan fryses
+        friendly_id: Navn
+        kcal: Kalorier (kcal)
+        kj: Kilojoule (kJ)
+        name: Navn
+        slug: Slug
+        time_prep: Forberedelsestid
+        time_work: Arbejdstid
+        user: Bruger
+      site_setting:
+        allow_signups: Oprettelse af brugere
+      unit:
+        description: Beskrivelse
+        friendly_id: Navn
+        name: Navn
+        position: Placering
+        slug: Slug
+        system: System
+      user:
+        locale: Sprog
+        name: Navn
+    models:
+      category:
+        one: Kategori
+        other: Kategorier
+      feed:
+        one: Feed
+        other: Feeds
+      ingredient:
+        one: Ingrediens
+        other: Ingredienser
+      meal:
+        one: Ingrediens
+        other: Ingredienser
+      recipe:
+        one: Opskrift
+        other: Opskrifter
+      unit:
+        one: Enhed
+        other: Enheder
+      user:
+        one: Bruger
+        other: Brugere

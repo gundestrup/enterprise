@@ -1,0 +1,13 @@
+<% if model.errors.any? %>
+  <div id="error_explanation" class="notification is-danger is-light" data-turbo-temporary>
+    <p class="has-text-weight-semibold">
+      <%= I18n.t("errors.messages.not_saved", count: model.errors.count,
+                 resource: model.class.model_name.human.downcase) %>
+    </p>
+    <ul>
+      <% model.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

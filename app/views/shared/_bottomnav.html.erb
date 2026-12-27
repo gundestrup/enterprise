@@ -1,0 +1,18 @@
+<footer class="footer py-4 has-text-centered">
+  <nav class="buttons is-centered" aria-label="<%= t('.label') %>">
+    <%# Without the query string: it can hold a token, such as in a password reset link. %>
+    <% page_url = request.base_url + request.path %>
+    <%= link_to "https://jigsaw.w3.org/css-validator/validator?#{{ uri: page_url }.to_query}", class: 'button is-ghost is-small',
+                target: '_blank', rel: 'noopener noreferrer' do %>
+      <%= lucide_icon('palette', class: 'icon-sm') %> <%= t('.css_validator') %>
+    <% end %>
+    <%= link_to "https://validator.w3.org/nu/?#{{ doc: page_url }.to_query}", class: 'button is-ghost is-small',
+                target: '_blank', rel: 'noopener noreferrer' do %>
+      <%= lucide_icon('code-xml', class: 'icon-sm') %> <%= t('.html_validator') %>
+    <% end %>
+    <%= link_to 'https://github.com/gundestrup/enterprise', class: 'button is-ghost is-small',
+                target: '_blank', rel: 'noopener noreferrer' do %>
+      <%= lucide_icon('github', class: 'icon-sm') %> <%= t('.source') %>
+    <% end %>
+  </nav>
+</footer>

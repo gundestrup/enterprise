@@ -1,0 +1,26 @@
+<div class="card">
+  <header class="card-header">
+    <h2 class="card-header-title">
+      <span class="has-text-primary"><%= lucide_icon('trash-2', class: 'icon-md') %></span> <%= t('.title') %>
+</h2>
+  </header>
+  <div class="card-content">
+    <p class="mb-4"><%= t('.intro') %></p>
+    <% [ [ :recipes, t("common.items.recipe", count: 2).capitalize, "utensils", deleted_recipes_path ],
+         [ :categories, t("common.items.category", count: 2).capitalize, "tag", deleted_categories_path ],
+         [ :ingredients, t("common.items.ingredient", count: 2).capitalize, "carrot", deleted_ingredients_path ],
+         [ :units, t("common.items.unit", count: 2).capitalize, "scale", deleted_units_path ] ].each do |key, name, icon, path| %>
+      <% counts = deleted_counts.fetch(key, { recent: 0, aged: 0 }) %>
+      <%= link_to path, class: "is-block mb-3" do %>
+        <span class="icon-text">
+          <span class="icon"><%= lucide_icon(icon, class: 'icon-sm') %></span>
+          <span><%= name %></span>
+        </span>
+        <span class="tags mt-1">
+          <span class="tag is-success is-light"><%= t('.recent', count: counts[:recent]) %></span>
+          <span class="tag is-warning is-light"><%= t('.aged', count: counts[:aged]) %></span>
+        </span>
+      <% end %>
+    <% end %>
+  </div>
+</div>

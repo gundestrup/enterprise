@@ -1,0 +1,69 @@
+---
+da:
+  flash:
+    admin:
+      cleanup:
+        alert: Ingen adgang.
+        notice: Oprydningen er sat i gang. Du får besked, når den er færdig.
+    category:
+      destroy:
+        alert: Kategorien har opskrifter og kan ikke slettes.
+      permanent_delete:
+        notice: Kategorien blev slettet for altid.
+    defaults:
+      create:
+        alert: "%{resource} kunne ikke oprettes."
+        notice: "%{resource} blev oprettet."
+      destroy:
+        alert: "%{resource} kunne ikke slettes."
+        notice: "%{resource} blev slettet."
+      not_found: "%{resource} blev ikke fundet."
+      permanent_delete:
+        alert: "%{resource} kunne ikke slettes for altid."
+        notice: "%{resource} blev slettet for altid."
+      restore:
+        alert: "%{resource} kunne ikke gendannes."
+        notice: "%{resource} blev gendannet."
+      unauthorized: Du har ikke ret til at gøre det.
+      update:
+        alert: "%{resource} kunne ikke opdateres."
+        notice: "%{resource} blev opdateret."
+    feed:
+      reposition:
+        alert: Feedets placering kunne ikke opdateres.
+        notice: Feedets placering blev opdateret.
+    ingredient:
+      destroy:
+        alert: Ingrediensen bruges i opskrifter og kan ikke slettes.
+      permanent_delete:
+        notice: Ingrediensen blev slettet for altid.
+    meal:
+      create:
+        notice: Ingrediensen blev tilføjet opskriften.
+      destroy:
+        notice: Ingrediensen blev fjernet fra opskriften.
+      update:
+        alert: Ingrediensen kunne ikke opdateres.
+        notice: Ingrediensen blev opdateret.
+    recipe:
+      permanent_delete:
+        notice: Opskriften blev slettet for altid.
+    unit:
+      destroy:
+        alert: Enheden bruges og kan ikke slettes.
+      permanent_delete:
+        notice: Enheden blev slettet for altid.
+    user:
+      cannot_remove_last_admin: Den sidste administrator kan ikke fjernes.
+      create:
+        alert: Brugeren kunne ikke oprettes.
+        notice: "%{email} blev oprettet og har fået et link til at vælge en adgangskode."
+      has_recipes: Din konto har stadig opskrifter. Bed en administrator om at slette den.
+      make_admin:
+        alert: "%{email} kunne ikke gøres til administrator."
+        notice: "%{email} er nu administrator."
+      remove_admin:
+        alert: Administratorrettighederne kunne ikke fjernes fra %{email}.
+        notice: "%{email} er ikke længere administrator."
+      too_many_attempts: For mange forsøg. Prøv igen om et par minutter.
+      unauthorized: Du kan kun se din egen profil.

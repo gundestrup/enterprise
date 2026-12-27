@@ -1,0 +1,39 @@
+<%# The part everybody sees is cached; the buttons depend on who is signed in. %>
+<% cache [I18n.locale, ingredient, recipes_cache_version] do %>
+<% if ingredient.weight.present? %>
+  <p class="icon-text">
+    <span class="icon"><%= lucide_icon('scale', class: 'icon-sm') %></span>
+    <span><strong><%= t('.weight') %></strong> <%= ingredient.weight %></span>
+  </p>
+<% end %>
+
+<% if ingredient.description.present? %>
+  <div class="content mt-3"><%= ingredient.description %></div>
+<% end %>
+
+<% if recipes_using(ingredient).any? %>
+  <h2 class="title is-5 mt-5"><%= t('.used_in') %></h2>
+  <div class="columns is-multiline">
+    <% recipes_using(ingredient).each do |recipe| %>
+      <div class="column is-one-third-tablet">
+        <%= link_to recipe_path(recipe), class: "box" do %>
+          <p class="has-text-weight-semibold"><%= recipe.name %></p>
+          <p class="is-size-7 has-text-grey"><%= t("recipes.ingredients.title", count: recipe.ingredients_count) %></p>
+          <% if recipe.description.present? %>
+            <p class="is-size-7"><%= recipe.description.to_plain_text.truncate(100) %></p>
+          <% end %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+<% end %>
+
+<% end %>
+
+<% if current_user_admin? %>
+  <div class="buttons is-right mt-4">
+    <%= action_button(:edit, edit_ingredient_path(ingredient), variant: :form_action, color: :primary) %>
+    <%= action_button(:delete, ingredient_path(ingredient), variant: :form_action, method: :delete, color: :danger,
+                      confirm: t('.confirm_delete')) %>
+  </div>
+<% end %>

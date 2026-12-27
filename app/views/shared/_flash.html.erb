@@ -1,0 +1,12 @@
+<% flash.each do |flash_type, message| %>
+  <% colour, icon = flash_style(flash_type) %>
+  <div id="flash-<%= flash_type %>" class="notification is-light <%= colour %> my-2"
+       role="alert" data-turbo-temporary x-data="flash" x-show="visible" x-transition>
+    <button type="button" class="delete" title="<%= t('common.close') %>" aria-label="<%= t('common.close') %>" x-on:click="dismiss"></button>
+    <span class="icon-text">
+      <span class="icon"><%= lucide_icon(icon, class: "icon-md") %></span>
+      <span class="is-sr-only"><%= t("common.flash_type.#{flash_type}", default: flash_type.to_s.titleize) %></span>
+      <span><%= message %></span>
+    </span>
+  </div>
+<% end %>

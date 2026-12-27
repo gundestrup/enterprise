@@ -1,0 +1,15 @@
+<details id="<%= dom_id ingredient %>" class="box mb-3" name="ingredient">
+  <% cache [I18n.locale, ingredient] do %>
+  <summary>
+    <span class="icon has-text-primary"><%= lucide_icon('carrot', class: 'icon-sm') %></span>
+    <strong><%= ingredient.name %></strong>
+    <span class="icon-text has-text-grey">
+      <span class="icon"><%= lucide_icon('utensils', class: 'icon-sm') %></span>
+      <span><%= ingredient.recipes_active_count.positive? ? ingredient.recipes_active_count : t('.unused') %></span>
+    </span>
+  </summary>
+  <% end %>
+  <div class="mt-4">
+    <%= render 'ingredients/ingredient_details', ingredient: ingredient %>
+  </div>
+</details>

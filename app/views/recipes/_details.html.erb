@@ -1,0 +1,86 @@
+<div class="mb-5">
+  <h1 class="title is-2 icon-text">
+    <span class="icon has-text-primary mr-2"><%= lucide_icon('utensils', class: 'icon-lg') %></span>
+    <span><%= page_title @recipe.name %></span>
+  </h1>
+  <p class="icon-text">
+    <span class="icon"><%= lucide_icon('tag', class: 'icon-sm') %></span>
+    <%= link_to @recipe.category.name, @recipe.category %>
+  </p>
+</div>
+
+<div class="columns">
+  <div class="column is-two-thirds">
+    <div class="card">
+      <header class="card-header">
+        <p class="card-header-title">
+          <span class="has-text-primary"><%= lucide_icon('align-left', class: 'icon-md') %></span> <%= t('.description') %>
+        </p>
+      </header>
+      <div class="card-content content">
+        <%= @recipe.description.presence || t(".no_description") %>
+      </div>
+    </div>
+
+    <div class="mt-5">
+      <%= render 'recipes/ingredients', recipe: @recipe %>
+    </div>
+  </div>
+
+  <div class="column">
+    <div class="card">
+      <header class="card-header">
+        <p class="card-header-title">
+          <span class="has-text-primary"><%= lucide_icon('pie-chart', class: 'icon-md') %></span> <%= t('.nutrition') %>
+        </p>
+      </header>
+      <div class="card-content">
+        <table class="table is-fullwidth">
+          <tbody>
+            <% [ [ 'zap', t(".kj"), @recipe.kj ], [ 'flame', t(".kcal"), @recipe.kcal ],
+                 [ 'atom', t(".fe"), @recipe.fe ] ].each do |icon, label, value| %>
+              <tr>
+                <th scope="row" class="has-text-weight-normal">
+                  <span class="icon-text">
+                    <span class="icon has-text-primary"><%= lucide_icon(icon, class: 'icon-sm') %></span>
+                    <span><%= label %></span>
+                  </span>
+                </th>
+                <td class="has-text-right has-text-weight-semibold"><%= number_with_delimiter(value) %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <header class="card-header">
+        <p class="card-header-title">
+          <span class="has-text-primary"><%= lucide_icon('clock', class: 'icon-md') %></span> <%= t('.preparation') %>
+        </p>
+      </header>
+      <div class="card-content">
+        <table class="table is-fullwidth">
+          <tbody>
+            <tr>
+              <th scope="row" class="has-text-weight-normal"><%= t(".prep_time") %></th>
+              <td class="has-text-right has-text-weight-semibold"><%= t('.minutes', count: @recipe.time_prep) %></td>
+            </tr>
+            <tr>
+              <th scope="row" class="has-text-weight-normal"><%= t(".work_time") %></th>
+              <td class="has-text-right has-text-weight-semibold"><%= t('.minutes', count: @recipe.time_work) %></td>
+            </tr>
+            <tr>
+              <th scope="row" class="has-text-weight-normal"><%= t(".freezeable") %></th>
+              <td class="has-text-right <%= @recipe.freezeable ? 'has-text-success' : 'has-text-danger' %>">
+                <%= lucide_icon(@recipe.freezeable ? 'check' : 'x', class: 'icon-sm') %>
+                <span class="is-sr-only"><%= @recipe.freezeable ? t('common.yes') : t('common.no') %></span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

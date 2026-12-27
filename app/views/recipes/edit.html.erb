@@ -1,0 +1,8 @@
+<h1 class="title is-3"><%= page_title t(".title") %></h1>
+
+<%= render 'form', recipe: @recipe %>
+
+<div class="buttons mt-4">
+  <%= action_button(:view, @recipe, variant: :form_action, color: :secondary) %>
+  <%= action_button(:back, recipes_path, variant: :form_action, color: :secondary) %>
+</div>

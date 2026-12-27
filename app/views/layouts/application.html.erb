@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>" data-theme="light" class="theme-light">
+<head>
+  <%= hashed_inline_scripts do %>
+    <%= javascript_tag nonce: true do %>
+      // Apply the saved theme before first paint.
+      (function () {
+        var saved = localStorage.getItem('theme')
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        document.documentElement.dataset.theme = theme
+        document.documentElement.className = theme === 'light' ? 'theme-light' : 'theme-dark'
+      })()
+    <% end %>
+  <% end %>
+  <meta charset="utf-8">
+  <title><%= [ content_for(:title), "Enterprise NCC-1701-D" ].compact.join(" · ") %></title>
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="<%= content_for?(:description) ? yield(:description) : t('.description') %>">
+
+  <%= csrf_meta_tags unless request.session_options[:skip] %>
+  <%= csp_meta_tag %>
+
+  <%= favicon_link_tag 'favicon.ico' %>
+
+  <%= stylesheet_link_tag "bulma.min", "data-turbo-track": "reload" %>
+  <%= stylesheet_link_tag "trix", "data-turbo-track": "reload" %>
+  <%= stylesheet_link_tag "actiontext", "data-turbo-track": "reload" %>
+  <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+
+  <%= turbo_refresh_scroll_tag :preserve %>
+  <%= hashed_inline_scripts { javascript_importmap_tags } %>
+
+  <%= yield :head %>
+</head>
+
+<body class="app-shell">
+  <header class="app-header">
+    <%= render 'shared/navbar' %>
+
+    <div id="flash" class="container px-4" aria-live="polite" aria-atomic="true">
+      <%= render "shared/flash" %>
+    </div>
+  </header>
+
+  <main class="app-main container px-4 py-5">
+    <%= yield %>
+  </main>
+
+  <%= render 'shared/bottomnav' %>
+</body>
+</html>

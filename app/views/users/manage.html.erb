@@ -1,0 +1,63 @@
+<h1 class="title is-3"><%= page_title t(".title") %></h1>
+
+<div class="box">
+  <p><strong><%= t('.name') %></strong> <%= @user.name %></p>
+  <p><strong><%= t('.email') %></strong> <%= @user.email %></p>
+  <p><strong><%= t('.last_sign_in') %></strong> <%= @user.last_sign_in_at ? t(".ago", time: time_ago_in_words(@user.last_sign_in_at)) : t(".never") %></p>
+  <p class="mb-4">
+    <strong><%= t('.status') %></strong>
+    <span class="tag <%= @user.confirmed_at ? 'is-success' : 'is-warning' %>">
+      <%= @user.confirmed_at ? t('.activated') : t('.not_activated') %>
+    </span>
+  </p>
+
+  <%= form_with url: user_path(@user), method: :delete,
+                data: { turbo_confirm: t(".confirm") } do |f| %>
+    <% if @recipes.any? %>
+      <div class="field">
+        <label class="radio">
+          <%= f.radio_button :strategy, 'reassign', id: 'strategy_reassign' %>
+          <%= t('.reassign') %>
+        </label>
+      </div>
+      <div class="field">
+        <div class="select is-fullwidth">
+          <%= f.select :reassign_to_user_id, options_from_collection_for_select(@other_users, :id, :email),
+                       { prompt: t('.select_user') }, aria: { label: t('.reassign_label') } %>
+        </div>
+      </div>
+      <div class="field">
+        <label class="radio has-text-danger">
+          <%= f.radio_button :strategy, 'delete_recipes', id: 'strategy_delete' %>
+          <%= t('.delete_recipes') %>
+        </label>
+      </div>
+    <% else %>
+      <%= f.hidden_field :strategy, value: 'delete_only' %>
+      <p class="mb-3"><%= t('.no_recipes') %></p>
+    <% end %>
+
+    <div class="buttons">
+      <button type="submit" class="button is-danger"><%= t('.confirm_delete') %></button>
+      <%= link_to t("common.cancel"), users_path, class: "button" %>
+    </div>
+  <% end %>
+
+  <% if @recipes.any? %>
+    <p class="has-text-weight-semibold mt-4"><%= t('.recipes_by', count: @recipes.size) %></p>
+    <div class="table-container">
+      <table class="table is-fullwidth is-narrow">
+        <thead><tr><th><%= t('common.name') %></th><th><%= t('common.description') %></th><th><%= t('.ingredients') %></th></tr></thead>
+        <tbody>
+          <% @recipes.each do |recipe| %>
+            <tr>
+              <td><%= recipe.name %></td>
+              <td><%= truncate(recipe.description.to_plain_text, length: 25) if recipe.description.present? %></td>
+              <td><%= recipe.ingredients_count %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+</div>

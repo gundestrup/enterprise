@@ -1,0 +1,4 @@
+<%= turbo_frame_tag 'edit_feed_frame', class: "is-block mb-4" do %>
+  <h1 class="title is-4"><%= page_title t(".title") %></h1>
+  <%= render 'form', feed: @feed %>
+<% end %>

@@ -1,0 +1,14 @@
+<%= render layout: "shared/page_header", locals: { icon: "carrot", title: t("ingredients.index.title") } do %>
+  <% if current_user_admin? %>
+    <%= action_button(:view, deleted_ingredients_path, variant: :headline, label: t('ingredients.index.view_deleted'),
+                    tooltip: t('ingredients.index.view_deleted_tooltip'), color: :secondary) %>
+    <%= action_button(:add, new_ingredient_path, variant: :headline, label: t('ingredients.index.new'),
+                    tooltip: t('ingredients.index.new_tooltip')) %>
+  <% end %>
+<% end %>
+
+<div id="ingredients-list">
+  <%= render partial: 'ingredients/ingredient', collection: @ingredients, as: :ingredient %>
+</div>
+
+<%= render "shared/pagination", pagy: @pagy, item_name: "ingredient" %>

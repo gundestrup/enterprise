@@ -1,0 +1,27 @@
+<%= render layout: "shared/page_header", locals: { icon: "trash-2", title: t("units.deleted.title") } do %>
+  <%= action_button(:back, units_path, variant: :form_action, color: :secondary) %>
+<% end %>
+
+<% if @units.any? %>
+  <div class="table-container">
+    <table class="table is-fullwidth">
+      <thead>
+        <tr><th><%= t('common.name') %></th><th><%= t('common.description') %></th><th><%= t('common.deleted_at') %></th><th class="has-text-right"><%= t('common.actions') %></th></tr>
+      </thead>
+      <tbody>
+        <% @units.each do |unit| %>
+          <tr id="<%= dom_id(unit) %>" class="<%= 'is-aged' if unit.aged_deletion? %>">
+            <td><%= unit.name %></td>
+            <td><%= truncate(unit.description, length: 100) if unit.description.present? %></td>
+            <td><%= l(unit.deleted_at, format: :long) %></td>
+            <td><%= render "shared/deleted_actions", restore_path: restore_unit_path(unit),
+                         delete_path: unit_path(unit, permanent: true), label: "unit" %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <%= render "shared/pagination", pagy: @pagy, item_name: "deleted unit" %>
+<% else %>
+  <%= render "shared/empty", icon: "info", title: t(".none") %>
+<% end %>

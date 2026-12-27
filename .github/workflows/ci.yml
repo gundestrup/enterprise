@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  markdownlint:
+    runs-on: ubuntu-latest
+    container:
+      image: node:22-trixie-slim
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Lint Markdown
+        run: npx --yes markdownlint-cli2@0.23.2
+
+  quality:
+    runs-on: ubuntu-latest
+    container:
+      image: ruby:3.4.13
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      # The importmap audit starts the app, which loads ruby-vips.
+      - name: Install system deps (ruby-vips)
+        run: apt-get update -qq && apt-get install -y -qq build-essential libvips
+
+      - name: Install gems
+        run: |
+          bundle config set --local path vendor/bundle
+          bundle install --jobs 4
+
+      - name: RuboCop
+        run: bundle exec rubocop
+
+      - name: Brakeman
+        run: bundle exec brakeman --quiet --no-pager
+
+      - name: Importmap audit
+        run: bin/importmap audit
+
+      - name: Gem audit
+        run: bin/bundler-audit check --update
+
+  test:
+    runs-on: ubuntu-latest
+    container:
+      image: ruby:3.4.13
+    env:
+      RAILS_ENV: test
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Install system deps (ruby-vips)
+        run: apt-get update -qq && apt-get install -y -qq build-essential libvips
+
+      - name: Install gems
+        run: |
+          bundle config set --local path vendor/bundle
+          bundle install --jobs 4
+
+      - name: Load the schema
+        run: bin/rails db:test:prepare
+
+      - name: Tests
+        run: bin/rails test
+
+  system-test:
+    runs-on: ubuntu-latest
+    container:
+      image: ruby:3.4.13
+    env:
+      RAILS_ENV: test
+      CHROME_BIN: /usr/bin/chromium
+      SE_CHROMEDRIVER: /usr/bin/chromedriver
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Install system deps (ruby-vips and Chromium)
+        run: apt-get update -qq && apt-get install -y -qq build-essential libvips chromium chromium-driver
+
+      - name: Install gems
+        run: |
+          bundle config set --local path vendor/bundle
+          bundle install --jobs 4
+
+      - name: Load the schema
+        run: bin/rails db:test:prepare
+
+      - name: Browser tests
+        run: bin/rails test:system

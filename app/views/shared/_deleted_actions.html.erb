@@ -1,0 +1,12 @@
+<div class="buttons is-justify-content-flex-end mb-0">
+  <%= button_to restore_path, method: :patch, class: "button is-success is-small",
+                form: { data: { turbo_confirm: t(".confirm_restore", label: t("common.items.#{label}", count: 1)) } } do %>
+    <%= lucide_icon('rotate-ccw', class: 'icon-sm') %> <span><%= t('.restore') %></span>
+  <% end %>
+  <% if local_assigns[:delete_path] %>
+    <%= button_to delete_path, method: :delete, class: "button is-danger is-small",
+                  form: { data: { turbo_confirm: t(".confirm_delete", label: t("common.items.#{label}", count: 1)) } } do %>
+      <%= lucide_icon('trash-2', class: 'icon-sm') %> <span><%= t('.delete_now') %></span>
+    <% end %>
+  <% end %>
+</div>

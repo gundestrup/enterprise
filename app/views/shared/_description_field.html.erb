@@ -1,0 +1,13 @@
+<%# The rich text editor. It only takes pictures: PictureUploads has the limits. %>
+<div class="field" data-controller="rich-text"
+     data-action="trix-file-accept->rich-text#accept"
+     data-rich-text-max-size-value="<%= PictureUploads::MAX_SIZE %>"
+     data-rich-text-types-value="<%= PictureUploads::CONTENT_TYPES.to_json %>">
+  <%= f.label :description, class: "label" %>
+  <%= f.rich_text_area :description, class: "textarea trix-content content", placeholder: local_assigns[:placeholder] %>
+  <% max_size = number_to_human_size(PictureUploads::MAX_SIZE) %>
+  <p class="help"><%= t(".hint", max_size:) %></p>
+  <div role="alert" data-rich-text-target="refused" hidden>
+    <p class="help is-danger"><%= t(".refused", max_size:) %></p>
+  </div>
+</div>

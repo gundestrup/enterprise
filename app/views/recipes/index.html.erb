@@ -1,0 +1,26 @@
+<%= render layout: "shared/page_header", locals: { icon: "utensils", title: t("recipes.index.title") } do %>
+  <% if current_user %>
+    <% if current_user_admin? %>
+      <%= action_button(:view, deleted_recipes_path, variant: :headline, label: t('recipes.index.view_deleted'),
+                        tooltip: t('recipes.index.view_deleted_tooltip'), color: :secondary) %>
+    <% end %>
+    <%= action_button(:add, new_recipe_path, variant: :headline, label: t('recipes.index.new'),
+                      tooltip: t('recipes.index.new_tooltip')) %>
+  <% end %>
+<% end %>
+
+<%= form_with url: search_recipes_path, method: :get, class: "mb-5" do %>
+  <div class="field has-addons">
+    <div class="control is-expanded">
+      <input type="search" name="term" class="input" value="<%= params[:term] %>"
+             placeholder="<%= t('.placeholder') %>" aria-label="<%= t('.placeholder') %>" autocomplete="off">
+    </div>
+    <div class="control">
+      <button type="submit" class="button is-primary">
+        <%= lucide_icon('search', class: 'icon-sm') %> <span><%= t('common.search') %></span>
+      </button>
+    </div>
+  </div>
+<% end %>
+
+<%= render 'recipes_list', recipes: @recipes %>

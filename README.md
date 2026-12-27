@@ -1,0 +1,55 @@
+# Enterprise
+
+[![CI](https://github.com/gundestrup/enterprise/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/gundestrup/enterprise/actions/workflows/ci.yml)
+
+A personal recipe application: recipes, ingredients, categories, units and
+feeds, with full-text search and an admin dashboard. It is a server-rendered
+Rails 8.1 app on SQLite, using Hotwire, Bulma and a little Alpine.js.
+
+## Features
+
+- Recipes with a rich text description, pictures, ingredients with amounts,
+  nutrition and time.
+- Search in names, descriptions and ingredients, also inside compound words.
+- Deleted records can be restored before they are removed for good.
+- Accounts with e-mail confirmation, and administrators who manage the content.
+- English and Danish, chosen by the browser's language or with a flag in the menu.
+- RSS and Atom list of feeds, light, dark and LCARS themes, and a button that
+  keeps the screen on while cooking.
+
+## Quick start
+
+With Ruby 3.4.13, Bundler and libvips installed:
+
+```bash
+bin/setup
+```
+
+This installs the gems, prepares the database and starts the server on
+<http://localhost:3000>. Then [create the first
+administrator](docs/INSTALLATION.md#first-administrator).
+
+## Documentation
+
+| Document | For |
+| -------- | --- |
+| [Usage](docs/USAGE.md) | People using the site, and its administrators |
+| [Installation](docs/INSTALLATION.md) | Setting up, deploying, data, backup and upgrades |
+| [Contributing](CONTRIBUTING.md) | Developers: tests, style and workflow |
+| [Architecture](docs/ARCHITECTURE.md) | How the application is built |
+| [Caching](docs/CACHING.md) | Caching public pages in the reverse proxy |
+| [Dependencies](docs/DEPENDENCIES.md) | What it relies on, licences and updates |
+| [Changelog](CHANGELOG.md) | What has changed |
+| [Agent instructions](AGENTS.md) | Coding agents |
+
+The original program (Rails 2) is on the [`legacy`](https://github.com/gundestrup/enterprise/tree/legacy)
+branch. [Moving from MySQL](docs/INSTALLATION.md#moving-from-mysql) explains how to bring its
+data along.
+
+## License
+
+Copyright (C) Svend Gundestrup.
+
+Free software under the GNU Affero General Public License, version 3 or later
+(AGPL-3.0-or-later); see [LICENSE](LICENSE). If you run a changed version that
+others use over a network, you must offer them its source code.

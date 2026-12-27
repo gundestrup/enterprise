@@ -1,0 +1,75 @@
+---
+en:
+  activerecord:
+    attributes:
+      category:
+        description: Description
+        friendly_id: Name
+        name: Name
+        slug: Slug
+      feed:
+        description: Description
+        link: Link
+        name: Name
+        position: Position
+      ingredient:
+        description: Description
+        friendly_id: Name
+        name: Name
+        slug: Slug
+        weight: Weight
+      meal:
+        ingredient: Ingredient
+        ingredient_id: Ingredient
+        quantity: Quantity
+        recipe: Recipe
+        unit: Unit
+        unit_id: Unit
+      recipe:
+        category: Category
+        category_id: Category
+        description: Description
+        fe: Fat energy
+        freezeable: Freezeable
+        friendly_id: Name
+        kcal: Calories (kcal)
+        kj: Kilojoules (kJ)
+        name: Name
+        slug: Slug
+        time_prep: Preparation time
+        time_work: Work time
+        user: User
+      site_setting:
+        allow_signups: User signup
+      unit:
+        description: Description
+        friendly_id: Name
+        name: Name
+        position: Position
+        slug: Slug
+        system: System
+      user:
+        locale: Language
+        name: Name
+    models:
+      category:
+        one: Category
+        other: Categories
+      feed:
+        one: Feed
+        other: Feeds
+      ingredient:
+        one: Ingredient
+        other: Ingredients
+      meal:
+        one: Ingredient
+        other: Ingredients
+      recipe:
+        one: Recipe
+        other: Recipes
+      unit:
+        one: Unit
+        other: Units
+      user:
+        one: User
+        other: Users

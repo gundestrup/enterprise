@@ -1,0 +1,9 @@
+<%= form_with model: site_setting, id: "user_signup_card", url: admin_site_setting_path, method: :patch do |f| %>
+  <label class="checkbox">
+    <%= f.check_box :allow_signups, checked: site_setting.allow_signups?,
+                    "x-data": "{}", "x-on:change": "$el.form.requestSubmit()" %>
+    <strong class="<%= site_setting.allow_signups? ? 'has-text-success' : 'has-text-danger' %>">
+      <%= site_setting.allow_signups? ? t('.allowed') : t('.disabled') %>
+    </strong>
+  </label>
+<% end %>

@@ -1,0 +1,9 @@
+<% if @recipes.any? %>
+  <div class="columns is-multiline">
+    <%= render partial: "recipe", collection: @recipes, as: :recipe %>
+  </div>
+  <%= render "shared/pagination", pagy: @pagy, item_name: "recipe" %>
+<% else %>
+  <%= render "shared/empty", icon: "utensils", title: t(".none"),
+             hint: t(".hint") %>
+<% end %>

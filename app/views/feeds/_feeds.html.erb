@@ -1,0 +1,5 @@
+<% if feeds.any? %>
+  <%= render partial: 'feeds/feed', collection: feeds, as: :feed, locals: { feeds: feeds } %>
+<% else %>
+  <div class="notification"><%= t('.none') %></div>
+<% end %>

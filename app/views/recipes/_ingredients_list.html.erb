@@ -1,0 +1,9 @@
+<% ingredients.each do |ingredient| %>
+  <div class="box is-flex is-justify-content-space-between is-align-items-center">
+    <div class="icon-text">
+      <span class="icon has-text-primary"><%= lucide_icon('carrot', class: 'icon-md') %></span>
+      <%= link_to ingredient.name, ingredient_path(ingredient), class: "has-text-weight-semibold" %>
+    </div>
+    <%= action_button(:view, ingredient_path(ingredient)) %>
+  </div>
+<% end %>

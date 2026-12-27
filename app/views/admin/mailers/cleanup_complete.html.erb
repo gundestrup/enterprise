@@ -1,0 +1,16 @@
+<h2 style="margin: 0 0 20px 0; color: #1a1a1a; font-size: 20px; font-weight: 600;"><%= t('.heading') %></h2>
+
+<p style="margin: 0 0 15px 0; color: #1a1a1a;"><%= t('.hello_html', email: tag.strong(@admin.email)) %></p>
+
+<p style="margin: 0 0 20px 0; color: #1a1a1a;"><%= t('.intro') %></p>
+
+<div style="margin: 20px 0; padding: 15px; background-color: #f0fdf4; border-left: 4px solid #22c55e; border-radius: 4px;">
+  <h3 style="margin: 0 0 10px 0; color: #22c55e; font-size: 16px; font-weight: 600;"><%= t('.summary') %></h3>
+  <p style="margin: 0; color: #1a1a1a;">
+    <%= t('.removed') %>
+    <br><br>
+    <strong><%= t('.total') %></strong> <%= number_with_delimiter(@removed_count) %>
+  </p>
+</div>
+
+<p style="margin: 20px 0 0 0; color: #1a1a1a;"><%= t('.contact') %></p>

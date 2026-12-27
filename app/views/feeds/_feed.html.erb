@@ -1,0 +1,33 @@
+<%= turbo_frame_tag feed, class: "is-block mb-3" do %>
+  <div class="box is-flex is-justify-content-space-between is-align-items-flex-start is-flex-wrap-wrap">
+    <div>
+      <h2 class="title is-5 mb-2"><%= feed.name %></h2>
+      <% if feed.description.present? %>
+        <p><%= feed.description %></p>
+      <% end %>
+      <p class="is-size-7 has-text-grey"><%= feed.link %></p>
+    </div>
+
+    <% if current_user_admin? && feed.persisted? %>
+      <div class="buttons">
+        <% [ [ :move_up, :higher, feeds.first ], [ :move_top, :top, feeds.first ],
+             [ :move_down, :lower, feeds.last ], [ :move_bottom, :bottom, feeds.last ] ].each do |action, position, edge| %>
+          <% if feed == edge %>
+            <% where = t(edge == feeds.first ? ".at_top" : ".at_bottom") %>
+            <button type="button" class="button is-small" disabled title="<%= where %>" aria-label="<%= where %>">
+              <%= lucide_icon(ApplicationHelper::BUTTON_ACTIONS[action][:icon], class: 'icon-sm') %>
+            </button>
+          <% else %>
+            <%= action_button(action, reposition_feed_path(feed, position: position), method: :patch,
+                              data: { turbo_frame: "_top" }) %>
+          <% end %>
+        <% end %>
+        <%= action_button(:edit, edit_feed_path(feed), tooltip: t(".edit", name: feed.name),
+                          data: { turbo_frame: dom_id(feed) }) %>
+        <%= action_button(:delete, feed_path(feed), color: :danger, method: :delete,
+                          tooltip: t(".delete", name: feed.name), confirm: t(".confirm_delete"),
+                          data: { turbo_frame: "_top" }) %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

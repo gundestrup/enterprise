@@ -1,0 +1,31 @@
+<%= render layout: "shared/page_header", locals: { icon: "trash-2", title: t("recipes.deleted.title") } do %>
+  <%= action_button(:back, recipes_path, variant: :form_action, color: :secondary) %>
+<% end %>
+
+<% if @recipes.any? %>
+  <div class="columns is-multiline">
+    <% @recipes.each do |recipe| %>
+      <div class="column is-half-tablet is-one-third-desktop">
+        <div id="<%= dom_id(recipe) %>" class="card">
+          <div class="card-content">
+            <h2 class="title is-5"><%= recipe.name %></h2>
+            <p class="mb-3">
+              <span class="tag <%= recipe.aged_deletion? ? 'is-danger' : 'is-danger is-light' %>">
+                <%= recipe.aged_deletion? ? t('.marked') : t('.deleted') %>
+              </span>
+            </p>
+            <p><%= lucide_icon('tag', class: 'icon-sm') %> <%= recipe.category&.name || t('common.no_category') %></p>
+            <p><%= lucide_icon('user', class: 'icon-sm') %> <%= recipe.user&.name.presence || recipe.user&.email || t('common.unknown_user') %></p>
+            <p class="mb-4"><%= lucide_icon('calendar', class: 'icon-sm') %> <%= t('.deleted_on', date: (l(recipe.deleted_at, format: :long) if recipe.deleted_at)) %></p>
+
+            <%= render "shared/deleted_actions", restore_path: restore_recipe_path(recipe),
+                       delete_path: recipe_path(recipe, permanent: true), label: "recipe" %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+  <%= render "shared/pagination", pagy: @pagy, item_name: "deleted recipe" %>
+<% else %>
+  <%= render "shared/empty", icon: "info", title: t(".none") %>
+<% end %>

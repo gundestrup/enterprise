@@ -1,0 +1,7 @@
+<div class="notification has-text-centered">
+  <p><%= lucide_icon(icon, class: 'icon-xl') %></p>
+  <p class="title is-5 mt-3"><%= title %></p>
+  <% if local_assigns[:hint] %>
+    <p><%= hint %></p>
+  <% end %>
+</div>

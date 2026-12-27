@@ -1,0 +1,19 @@
+<%= turbo_frame_tag dom_id(meal), class: "is-block py-2" do %>
+  <div class="is-flex is-justify-content-space-between is-align-items-center">
+    <div>
+      <span class="mr-2">
+        <%= number_with_precision(meal.quantity, precision: 2, strip_insignificant_zeros: true) %>
+        <span class="has-text-grey"><%= meal.unit&.name %></span>
+      </span>
+      <%= link_to meal.ingredient.name, ingredient_path(meal.ingredient), data: { turbo_frame: "_top" } %>
+    </div>
+
+    <% if current_user && (current_user_admin? || current_user == meal.recipe.user) %>
+      <div class="buttons mb-0">
+        <%= action_button(:edit, edit_recipe_meal_path(meal.recipe, meal), data: { turbo_prefetch: false }) %>
+        <%= action_button(:delete, recipe_meal_path(meal.recipe, meal), color: :danger, method: :delete,
+                          confirm: t(".confirm_remove"), data: { turbo_frame: "_top" }) %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

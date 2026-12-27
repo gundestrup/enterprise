@@ -1,0 +1,65 @@
+<%= render layout: "shared/page_header", locals: { icon: "tag", title: @category.name } do %>
+  <%= action_button(:back, categories_path, variant: :form_action, color: :secondary) %>
+  <% if current_user_admin? %>
+    <%= action_button(:edit, edit_category_path(@category), variant: :form_action, color: :primary) %>
+  <% end %>
+<% end %>
+
+<% if @category.description.present? %>
+  <p class="mb-4"><%= @category.description %></p>
+<% end %>
+
+<div class="columns">
+  <% [ [ "utensils", @category.recipes_active_count, t(".recipes") ],
+       [ "carrot", @category.recipes.joins(:ingredients).distinct.count(:ingredient_id), t(".unique_ingredients") ],
+       [ "clock-3", t('.ago', time: time_ago_in_words(@category.created_at)), t(".created") ] ].each do |icon, value, label| %>
+    <div class="column">
+      <div class="box has-text-centered">
+        <p class="title is-4">
+          <span class="has-text-primary"><%= lucide_icon(icon, class: 'icon-md') %></span> <%= value %>
+        </p>
+        <p class="has-text-grey"><%= label %></p>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<div class="table-container">
+  <table class="table is-fullwidth is-hoverable">
+    <thead>
+      <tr>
+        <th><%= t('common.name') %></th>
+        <th><%= t('common.description') %></th>
+        <th><%= t('.ingredients') %></th>
+        <% if current_user_admin? %>
+          <th class="has-text-right"><%= t('common.actions') %></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% @recipes.each do |recipe| %>
+        <tr id="<%= dom_id(recipe) %>">
+          <td><%= link_to recipe.name, recipe %></td>
+          <td><%= truncate(recipe.description.to_plain_text, length: 100) if recipe.description.present? %></td>
+          <td>
+            <span class="icon-text" title="<%= recipe.ingredients.map(&:name).join(', ') %>">
+              <span><%= recipe.ingredients.size %></span>
+              <span class="icon"><%= lucide_icon('carrot', class: 'icon-sm') %></span>
+            </span>
+          </td>
+          <% if current_user_admin? %>
+            <td>
+              <div class="buttons is-right is-flex-wrap-nowrap">
+                <%= action_button(:edit, edit_recipe_path(recipe)) %>
+                <%= action_button(:delete, recipe, color: :danger, method: :delete,
+                                  confirm: t('recipes.recipe.confirm_delete')) %>
+              </div>
+            </td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<%= render "shared/pagination", pagy: @pagy, item_name: "recipe" %>

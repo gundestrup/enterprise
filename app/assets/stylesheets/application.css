@@ -1,0 +1,146 @@
+/*
+ * Theme and small additions on top of Bulma (vendor/assets/stylesheets).
+ * Themes are selected with <html data-theme="light|dark|lcars">. LCARS also
+ * carries Bulma's .theme-dark class, so it only has to override colours.
+ */
+:root {
+  /* sky-500 */
+  --bulma-primary-h: 199deg;
+  --bulma-primary-s: 89%;
+  --bulma-primary-l: 48%;
+  --bulma-link-h: 199deg;
+  --bulma-link-s: 89%;
+  --bulma-link-l: 40%;
+}
+
+[data-theme="dark"] {
+  /* sky-400 */
+  --bulma-primary-h: 198deg;
+  --bulma-primary-s: 93%;
+  --bulma-primary-l: 60%;
+  --bulma-link-h: 198deg;
+  --bulma-link-s: 93%;
+  --bulma-link-l: 60%;
+}
+
+[data-theme="lcars"] {
+  --lcars-orange: #ff6f00;
+  --lcars-yellow: #ffea00;
+  --lcars-pink: #ff4081;
+  --lcars-gray: #333333;
+  --lcars-black: #1b1b1b;
+
+  --bulma-primary-h: 26deg;
+  --bulma-primary-s: 100%;
+  --bulma-primary-l: 50%;
+  --bulma-primary-invert-l: 8%;
+  --bulma-link-h: 26deg;
+  --bulma-link-s: 100%;
+  --bulma-link-l: 50%;
+  --bulma-warning-h: 55deg;
+  --bulma-warning-s: 100%;
+  --bulma-warning-l: 50%;
+  --bulma-scheme-h: 0;
+  --bulma-scheme-s: 0%;
+
+  --bulma-body-background-color: var(--lcars-black);
+  --bulma-body-color: #ffffff;
+  --bulma-text: #ffffff;
+  --bulma-text-strong: var(--lcars-yellow);
+  --bulma-text-weak: var(--lcars-pink);
+  --bulma-title-color: var(--lcars-yellow);
+  --bulma-border: var(--lcars-orange);
+  --bulma-border-weak: var(--lcars-gray);
+  --bulma-navbar-background-color: #111827;
+  --bulma-navbar-item-color: var(--lcars-orange);
+  --bulma-card-background-color: #111827;
+  --bulma-card-color: #ffffff;
+  --bulma-box-background-color: #111827;
+}
+
+/* === Page frame === */
+body.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  border-bottom: 1px solid var(--bulma-border-weak);
+  background-color: var(--bulma-navbar-background-color, var(--bulma-scheme-main));
+}
+
+.app-main {
+  flex: 1;
+  width: 100%;
+}
+
+.language-flag {
+  height: 1rem;
+  width: auto;
+  outline: 1px solid var(--bulma-border);
+}
+
+.app-logo {
+  width: 3rem;
+  height: 3rem;
+}
+
+[x-cloak] {
+  display: none !important;
+}
+
+/* === Lucide icons === */
+svg.icon-sm { width: 1rem; height: 1rem; flex-shrink: 0; }
+svg.icon-md { width: 1.25rem; height: 1.25rem; flex-shrink: 0; }
+svg.icon-lg { width: 1.5rem; height: 1.5rem; flex-shrink: 0; }
+svg.icon-xl { width: 3rem; height: 3rem; flex-shrink: 0; }
+
+.button { gap: 0.4rem; }
+.columns.is-multiline > .column > .card { height: 100%; }
+.card-header-title { gap: 0.5rem; }
+.card + .card { margin-top: 1.5rem; }
+.column > .card + .card { margin-top: 1.5rem; }
+.inline-form { display: inline; }
+.menu-button { width: 100%; text-align: left; border: 0; background: none; cursor: pointer; }
+
+details.box > summary {
+  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.is-aged { background-color: hsl(348deg 86% 61% / 0.12); }
+
+/* Trix toolbar icons are black; flip them on dark themes. */
+[data-theme="dark"] trix-toolbar .trix-button-group,
+[data-theme="lcars"] trix-toolbar .trix-button-group {
+  filter: invert(0.85);
+}
+
+trix-editor.textarea {
+  min-height: 14rem;
+  max-height: none;
+}
+
+.navbar-end input[type="search"] { width: 11rem; }
+@media screen and (min-width: 1024px) and (max-width: 1215px) {
+  .navbar-brand strong { display: none; }
+}
+
+/* Active page: a marker instead of Bulma's filled background, readable in all themes. */
+.navbar a.navbar-item.is-active,
+.navbar .navbar-link.is-active {
+  background-color: transparent;
+  box-shadow: inset 0 -3px 0 var(--bulma-link);
+  font-weight: 600;
+}
+
+/* Add-ingredient toggle: a button, so hide the default disclosure marker. */
+#new-ingredient > summary { list-style: none; }
+#new-ingredient > summary::-webkit-details-marker { display: none; }

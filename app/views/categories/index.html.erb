@@ -1,0 +1,31 @@
+<%= render layout: "shared/page_header", locals: { icon: "tag", title: t("categories.index.title") } do %>
+  <% if current_user_admin? %>
+    <%= action_button(:view, deleted_categories_path, variant: :headline, label: t('categories.index.view_deleted'),
+                    tooltip: t('categories.index.view_deleted_tooltip'), color: :secondary) %>
+    <%= action_button(:add, new_category_path, variant: :headline, label: t('categories.index.new'),
+                      tooltip: t('categories.index.new_tooltip'), data: { turbo_frame: 'new_category' }) %>
+  <% end %>
+<% end %>
+
+<%= turbo_frame_tag 'new_category', class: "is-block mb-4" %>
+<%= turbo_frame_tag 'edit_category', class: "is-block mb-4" %>
+
+<div class="table-container">
+  <table class="table is-fullwidth is-hoverable">
+    <thead>
+      <tr>
+        <th scope="col"><%= t('common.name') %></th>
+        <th scope="col" class="has-text-centered"><%= t('.recipes') %></th>
+        <th scope="col"><%= t('common.description') %></th>
+        <% if current_user_admin? %>
+          <th scope="col"><span class="is-sr-only"><%= t('common.actions') %></span></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody id="categories-list">
+      <%= render partial: 'category', collection: @categories, as: :category %>
+    </tbody>
+  </table>
+</div>
+
+<%= render "shared/pagination", pagy: @pagy, item_name: "category" %>

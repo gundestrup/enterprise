@@ -1,0 +1,13 @@
+<div class="card">
+  <header class="card-header">
+    <h2 class="card-header-title">
+      <span class="has-text-primary"><%= lucide_icon('scale', class: 'icon-md') %></span> <%= t('.title') %>
+</h2>
+  </header>
+  <div class="card-content">
+    <p class="mb-4"><%= t('.intro') %></p>
+    <%= link_to units_path, class: "button is-fullwidth" do %>
+      <%= lucide_icon('arrow-right', class: 'icon-sm') %> <span><%= t('.view') %></span>
+    <% end %>
+  </div>
+</div>

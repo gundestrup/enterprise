@@ -1,0 +1,298 @@
+# The first categories, ingredients and units of a new site, in every language.
+# db/seeds.rb reads the language in SEED_LANGUAGE. To add a language, add it to every
+# name and description.
+
+categories:
+  - name: { da: "Bagværk", en: "Baking" }
+  - name: { da: "Dessert", en: "Dessert" }
+  - name: { da: "Drinks", en: "Drinks" }
+  - name: { da: "Forret", en: "Starter" }
+  - name: { da: "Hovedret", en: "Main Course" }
+  - name: { da: "Kage", en: "Cake" }
+  - name: { da: "Marinade/dressing", en: "Marinade/dressing" }
+  - name: { da: "Tærte", en: "Pie" }
+
+ingredients:
+  - name: { da: "Absint", en: "Absinthe" }
+  - name: { da: "Advocaat", en: "Advocaat" }
+  - name: { da: "Agurk", en: "Cucumber" }
+  - name: { da: "Allehånde", en: "Allspice" }
+  - name: { da: "Ananas", en: "Pineapple" }
+  - name: { da: "Ananasjuice", en: "Pineapple juice" }
+  - name: { da: "Appelsin", en: "Orange" }
+  - name: { da: "Appelsinjuice", en: "Orange juice" }
+  - name: { da: "Bacon", en: "Bacon" }
+  - name: { da: "Bagepulver", en: "Baking powder" }
+  - name: { da: "Baileys", en: "Baileys" }
+  - name: { da: "Balsamicoeddike", en: "Balsamic vinegar" }
+  - name: { da: "Banan", en: "Banana" }
+  - name: { da: "Bananlikør", en: "Banana liqueur" }
+  - name: { da: "Basilikum", en: "Basil" }
+  - name: { da: "Blomkål", en: "Cauliflower" }
+  - name: { da: "Blue curaçao", en: "Blue curaçao" }
+  - name: { da: "Bouillonterning", en: "Stock cube" }
+  - name: { da: "Bouillonterning, hønsekød", en: "Stock cube, chicken" }
+  - name: { da: "Bouillonterning, oksekød", en: "Stock cube, beef" }
+  - name: { da: "Bouillonterning, svinekød", en: "Stock cube, pork" }
+  - name: { da: "Brandy", en: "Brandy" }
+  - name: { da: "Broccoli", en: "Broccoli" }
+  - name: { da: "Brune bønner", en: "Brown beans" }
+  - name: { da: "Calvados", en: "Calvados" }
+  - name: { da: "Champignon", en: "Mushroom" }
+  - name: { da: "Chili", en: "Chilli" }
+  - name: { da: "Chokolade", en: "Chocolate" }
+  - name: { da: "Chokolade, hvid", en: "Chocolate, white" }
+  - name: { da: "Chokolade, mørk", en: "Chocolate, dark" }
+  - name: { da: "Citron", en: "Lemon" }
+  - name: { da: "Citronsaft", en: "Lemon juice" }
+  - name: { da: "Cocktailpølser", en: "Cocktail sausages" }
+  - name: { da: "Cognac", en: "Cognac" }
+  - name: { da: "Cointreau", en: "Cointreau" }
+  - name: { da: "Cremefraiche", en: "Crème fraîche" }
+  - name: { da: "Dild", en: "Dill" }
+  - name: { da: "Dumle", en: "Dumle toffee" }
+  - name: { da: "Durummel", en: "Durum flour" }
+  - name: { da: "Eddike", en: "Vinegar" }
+  - name: { da: "Eddike, vin", en: "Vinegar, wine" }
+  - name: { da: "Flormelis", en: "Icing sugar" }
+  - name: { da: "Fløde, kaffe", en: "Cream, coffee" }
+  - name: { da: "Fløde, madlavning", en: "Cream, cooking" }
+  - name: { da: "Fløde, piske", en: "Cream, whipping" }
+  - name: { da: "Flødeskum", en: "Whipped cream" }
+  - name: { da: "Fromage blanc", en: "Fromage blanc" }
+  - name: { da: "Fromage frais", en: "Fromage frais" }
+  - name: { da: "Galliano", en: "Galliano" }
+  - name: { da: "Gedeost", en: "Goat's cheese" }
+  - name: { da: "Gin", en: "Gin" }
+  - name: { da: "Grand Marnier", en: "Grand Marnier" }
+  - name: { da: "Grenadine", en: "Grenadine" }
+  - name: { da: "Grødris", en: "Pudding rice" }
+  - name: { da: "Gulerødder", en: "Carrots" }
+  - name: { da: "Gær", en: "Yeast" }
+  - name: { da: "Havregryn", en: "Rolled oats" }
+  - name: { da: "Honning", en: "Honey" }
+  - name: { da: "Husblas", en: "Gelatine leaves" }
+  - name: { da: "Hvedemel", en: "Wheat flour" }
+  - name: { da: "Hvide bønner", en: "White beans" }
+  - name: { da: "Hvidkål", en: "White cabbage" }
+  - name: { da: "Hvidløg", en: "Garlic" }
+  - name: { da: "Hvidløg, pulver", en: "Garlic, powder" }
+  - name: { da: "Hvidvin", en: "White wine" }
+  - name: { da: "Hytteost", en: "Cottage cheese" }
+  - name: { da: "Is", en: "Ice" }
+  - name: { da: "Jordskokker", en: "Jerusalem artichokes" }
+  - name: { da: "Jägermeister", en: "Jägermeister" }
+  - name: { da: "Kaffe", en: "Coffee" }
+  - name: { da: "Kahlúa", en: "Kahlúa" }
+  - name: { da: "Kakao", en: "Cocoa" }
+  - name: { da: "Kakaomælk", en: "Chocolate milk" }
+  - name: { da: "Kalkun", en: "Turkey" }
+  - name: { da: "Kalkunbryst", en: "Turkey breast" }
+  - name: { da: "Kalvekød", en: "Veal" }
+  - name: { da: "Kanel", en: "Cinnamon" }
+  - name: { da: "Kapers", en: "Capers" }
+  - name: { da: "Karry", en: "Curry powder" }
+  - name: { da: "Kartofler", en: "Potatoes" }
+  - name: { da: "Kikærter", en: "Chickpeas" }
+  - name: { da: "Kokos", en: "Coconut" }
+  - name: { da: "Kokoscreme", en: "Coconut cream" }
+  - name: { da: "Koriander (frisk)", en: "Coriander (fresh)" }
+  - name: { da: "Koriander (tørret)", en: "Coriander (dried)" }
+  - name: { da: "Kvark", en: "Quark" }
+  - name: { da: "Kylling", en: "Chicken" }
+  - name: { da: "Kyllingebryst", en: "Chicken breast" }
+  - name: { da: "Kyllingelår", en: "Chicken thigh" }
+  - name: { da: "Lam", en: "Lamb" }
+  - name: { da: "Lammekølle", en: "Leg of lamb" }
+  - name: { da: "Lammemørbrad", en: "Lamb tenderloin" }
+  - name: { da: "Licor 43", en: "Licor 43" }
+  - name: { da: "Lime", en: "Lime" }
+  - name: { da: "Limesaft", en: "Lime juice" }
+  - name: { da: "Løg", en: "Onion" }
+  - name: { da: "Majs (dåse)", en: "Sweetcorn (tinned)" }
+  - name: { da: "Majs (frisk)", en: "Sweetcorn (fresh)" }
+  - name: { da: "Mandler", en: "Almonds" }
+  - name: { da: "Mango", en: "Mango" }
+  - name: { da: "Mangochutney", en: "Mango chutney" }
+  - name: { da: "Margarine", en: "Margarine" }
+  - name: { da: "Mornaysovs 5%", en: "Mornay sauce 5%" }
+  - name: { da: "Mozzarella", en: "Mozzarella" }
+  - name: { da: "Mynte (frisk)", en: "Mint (fresh)" }
+  - name: { da: "Mælk", en: "Milk" }
+  - name: { da: "Mælk, kærnemælk", en: "Milk, buttermilk" }
+  - name: { da: "Mælk, letmælk", en: "Milk, semi-skimmed" }
+  - name: { da: "Mælk, sødmælk", en: "Milk, whole" }
+  - name: { da: "Müsli", en: "Muesli" }
+  - name: { da: "Nelliker", en: "Cloves" }
+  - name: { da: "Oksekød", en: "Beef" }
+  - name: { da: "Oksemørbrad", en: "Beef tenderloin" }
+  - name: { da: "Olivenolie", en: "Olive oil" }
+  - name: { da: "Oregano", en: "Oregano" }
+  - name: { da: "Ost, revet", en: "Cheese, grated" }
+  - name: { da: "Paprika", en: "Paprika" }
+  - name: { da: "Parmesanost", en: "Parmesan" }
+  - name: { da: "Pasta", en: "Pasta" }
+  - name: { da: "Pastinak", en: "Parsnip" }
+  - name: { da: "Peber", en: "Pepper" }
+  - name: { da: "Peberfrugt", en: "Bell pepper" }
+  - name: { da: "Peberfrugt, grøn", en: "Bell pepper, green" }
+  - name: { da: "Persille", en: "Parsley" }
+  - name: { da: "Pisang Ambon", en: "Pisang Ambon" }
+  - name: { da: "Porre", en: "Leek" }
+  - name: { da: "Rapsolie", en: "Rapeseed oil" }
+  - name: { da: "Rasp", en: "Breadcrumbs" }
+  - name: { da: "Ris", en: "Rice" }
+  - name: { da: "Rodfrugter", en: "Root vegetables" }
+  - name: { da: "Rom", en: "Rum" }
+  - name: { da: "Rose's Lime", en: "Rose's Lime" }
+  - name: { da: "Rosenkål", en: "Brussels sprouts" }
+  - name: { da: "Rosiner", en: "Raisins" }
+  - name: { da: "Rugmel", en: "Rye flour" }
+  - name: { da: "Rødbede", en: "Beetroot" }
+  - name: { da: "Rødløg", en: "Red onion" }
+  - name: { da: "Rødvin", en: "Red wine" }
+  - name: { da: "Salt", en: "Salt" }
+  - name: { da: "Selleri", en: "Celeriac" }
+  - name: { da: "Skinke, i tern", en: "Ham, diced" }
+  - name: { da: "Smør", en: "Butter" }
+  - name: { da: "Smør, usaltet", en: "Butter, unsalted" }
+  - name: { da: "Sodavand, 7-Up", en: "Soft drink, 7-Up" }
+  - name: { da: "Sodavand, cola", en: "Soft drink, cola" }
+  - name: { da: "Sodavand, lemon", en: "Soft drink, lemon" }
+  - name: { da: "Sodavand, rød", en: "Soft drink, red" }
+  - name: { da: "Sodavand, Sprite", en: "Soft drink, Sprite" }
+  - name: { da: "Solsikkekerner", en: "Sunflower seeds" }
+  - name: { da: "Soyasovs", en: "Soy sauce" }
+  - name: { da: "Speltmel", en: "Spelt flour" }
+  - name: { da: "Spidskommen", en: "Cumin" }
+  - name: { da: "Spidskål", en: "Pointed cabbage" }
+  - name: { da: "Sukker", en: "Sugar" }
+  - name: { da: "Sukker, rør", en: "Sugar, cane" }
+  - name: { da: "Svesker", en: "Prunes" }
+  - name: { da: "Svinekød", en: "Pork" }
+  - name: { da: "Svinemørbrad", en: "Pork tenderloin" }
+  - name: { da: "Sødemiddel", en: "Sweetener" }
+  - name: { da: "Tahin", en: "Tahini" }
+  - name: { da: "Tandoorikrydderi", en: "Tandoori spice" }
+  - name: { da: "Tequila", en: "Tequila" }
+  - name: { da: "Timian", en: "Thyme" }
+  - name: { da: "Tomat", en: "Tomato" }
+  - name: { da: "Tomat, hakket", en: "Tomatoes, chopped" }
+  - name: { da: "Tomatpuré", en: "Tomato purée" }
+  - name: { da: "Triple sec", en: "Triple sec" }
+  - name: { da: "Tun", en: "Tuna" }
+  - name: { da: "Tun, i olie", en: "Tuna, in oil" }
+  - name: { da: "Tun, i vand", en: "Tuna, in water" }
+  - name: { da: "Tykmælk/A38", en: "Tykmælk (soured milk)" }
+  - name: { da: "Vand", en: "Water" }
+  - name: { da: "Vandmelon", en: "Watermelon" }
+  - name: { da: "Vaniljestang", en: "Vanilla pod" }
+  - name: { da: "Vaniljesukker", en: "Vanilla sugar" }
+  - name: { da: "Vodka", en: "Vodka" }
+  - name: { da: "Vodka, karamel", en: "Vodka, caramel" }
+  - name: { da: "Whisky", en: "Whisky" }
+  - name: { da: "Ylette", en: "Ylette (soured milk)" }
+  - name: { da: "Ymer", en: "Ymer (soured milk)" }
+  - name: { da: "Yoghurt, græsk 10%", en: "Yoghurt, Greek 10%" }
+  - name: { da: "Yoghurt, græsk 2%", en: "Yoghurt, Greek 2%" }
+  - name: { da: "Yoghurt, naturel", en: "Yoghurt, plain" }
+  - name: { da: "Æble", en: "Apple" }
+  - name: { da: "Æblejuice", en: "Apple juice" }
+  - name: { da: "Æg", en: "Egg" }
+  - name: { da: "Ærter", en: "Peas" }
+
+units:
+  - name: { da: "bdt.", en: "bunch" }
+    description: { da: "bundt", en: "" }
+    drinks: true
+  - name: { da: "cl.", en: "cl." }
+    description: { da: "centiliter, 1/100 liter", en: "centilitre, 1/100 litre" }
+    drinks: true
+  - name: { da: "dl.", en: "dl." }
+    description: { da: "deciliter, 1/10 liter", en: "decilitre, 1/10 litre" }
+    drinks: true
+  - name: { da: "fl.", en: "bottle" }
+    description: { da: "flaske", en: "" }
+    glasses: true
+    drinks: true
+  - name: { da: "g.", en: "g." }
+    description: { da: "gram, 1/1000 kg", en: "gram, 1/1000 kg" }
+    drinks: true
+  - name: { da: "Hedvinsglas", en: "Port glass" }
+    description: { da: "60 ml", en: "60 ml" }
+    glasses: true
+    drinks: true
+  - name: { da: "Hvid- og rødvinsglas", en: "Wine glass" }
+    description: { da: "250 ml", en: "250 ml" }
+    glasses: true
+    drinks: true
+  - name: { da: "Ingen enhed", en: "No unit" }
+  - name: { da: "Kaffekop", en: "Coffee cup" }
+    description: { da: "150 ml", en: "150 ml" }
+    glasses: true
+    drinks: true
+  - name: { da: "Kaffeske", en: "Coffee spoon" }
+    description: { da: "3 ml", en: "3 ml" }
+    drinks: true
+  - name: { da: "kg.", en: "kg." }
+    description: { da: "kilogram, 1000 g", en: "kilogram, 1000 g" }
+    drinks: true
+  - name: { da: "knsp.", en: "pinch" }
+    description: { da: "knivspids, 1/4 ml", en: "1/4 ml" }
+  - name: { da: "Krus", en: "Mug" }
+    description: { da: "250 ml", en: "250 ml" }
+    glasses: true
+  - name: { da: "kvint", en: "kvint" }
+    description: { da: "gammel dansk vægt, 5 g", en: "old Danish weight, 5 g" }
+  - name: { da: "l.", en: "l." }
+    description: { da: "liter, 1000 ml", en: "litre, 1000 ml" }
+    drinks: true
+  - name: { da: "Lille drikkeglas", en: "Small glass" }
+    description: { da: "150 ml", en: "150 ml" }
+    glasses: true
+    drinks: true
+  - name: { da: "lod", en: "lod" }
+    description: { da: "gammel dansk vægt, 15 g", en: "old Danish weight, 15 g" }
+  - name: { da: "Mellem drikkeglas", en: "Medium glass" }
+    description: { da: "200 ml", en: "200 ml" }
+    glasses: true
+    drinks: true
+  - name: { da: "pakke", en: "pack" }
+  - name: { da: "pot", en: "pot" }
+    description: { da: "gammelt dansk mål, 0,9661 liter", en: "old Danish measure, 0.9661 litres" }
+  - name: { da: "ps.", en: "bag" }
+    description: { da: "pose", en: "" }
+    drinks: true
+  - name: { da: "pund", en: "Danish pound" }
+    description: { da: "500 g", en: "500 g" }
+  - name: { da: "pægl", en: "pægl" }
+    description: { da: "gammelt dansk mål, 1/4 pot", en: "old Danish measure, 1/4 pot" }
+  - name: { da: "Snapseglas", en: "Shot glass" }
+    description: { da: "20-30 ml, ca. 1 genstand", en: "20-30 ml, about one unit of alcohol" }
+    glasses: true
+    drinks: true
+  - name: { da: "spsk.", en: "tbsp." }
+    description: { da: "spiseske, 15 ml", en: "tablespoon, 15 ml" }
+    drinks: true
+  - name: { da: "stk.", en: "pcs." }
+    description: { da: "stykker", en: "pieces" }
+    drinks: true
+  - name: { da: "Stort drikkeglas", en: "Large glass" }
+    description: { da: "250 ml", en: "250 ml" }
+    glasses: true
+    drinks: true
+  - name: { da: "stænk", en: "dash" }
+    drinks: true
+  - name: { da: "Suppetallerken", en: "Soup bowl" }
+    description: { da: "250 ml", en: "250 ml" }
+    glasses: true
+  - name: { da: "Tekop", en: "Teacup" }
+    description: { da: "200 ml", en: "200 ml" }
+    glasses: true
+  - name: { da: "tsk.", en: "tsp." }
+    description: { da: "teske, 5 ml", en: "teaspoon, 5 ml" }
+    drinks: true
+  - name: { da: "Ølglas", en: "Beer glass" }
+    description: { da: "330 ml", en: "330 ml" }
+    glasses: true
+    drinks: true

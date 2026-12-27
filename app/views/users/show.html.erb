@@ -1,0 +1,92 @@
+<div class="card">
+  <header class="card-header">
+    <h1 class="card-header-title">
+      <%= lucide_icon('circle-user', class: 'icon-md') %> <%= page_title t(".title") %>
+    </h1>
+    <div class="card-header-icon">
+      <span class="tag <%= @user.admin? ? 'is-success' : 'is-light' %>"><%= t(".roles.#{@user.role}", default: @user.role.titleize) %></span>
+    </div>
+  </header>
+  <div class="card-content">
+    <p><strong><%= t('users.manage.name') %></strong> <%= @user.name %></p>
+    <p><strong><%= t('users.manage.email') %></strong> <%= @user.email %></p>
+    <p><strong><%= t('.username') %></strong> <%= @user.login %></p>
+    <p class="mb-4"><strong><%= t('users.manage.last_sign_in') %></strong> <%= @user.last_sign_in_at ? t("users.manage.ago", time: time_ago_in_words(@user.last_sign_in_at)) : t(".never") %></p>
+
+    <div class="buttons">
+      <% if current_user == @user %>
+        <%= action_button(:edit, edit_user_registration_path, variant: :form_action, label: t('.edit'),
+                          color: :primary) %>
+      <% end %>
+      <% if current_user_admin? %>
+        <%= action_button(:back, users_path, variant: :form_action, label: t('.back'), color: :secondary) %>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<div class="level is-mobile mt-5">
+  <h2 class="level-left title is-5 mb-0"><%= t('.recipes_by', name: @user.name.presence || @user.email) %></h2>
+  <span class="level-right tag is-rounded"><%= t('common.recipe_count', count: @pagy.count) %></span>
+</div>
+
+<% if @recipes.any? %>
+  <div class="table-container">
+    <table class="table is-fullwidth is-hoverable">
+      <thead>
+        <tr>
+          <th><%= t('common.name') %></th>
+          <th><%= t('common.description') %></th>
+          <th><%= t('users.manage.ingredients') %></th>
+          <th><%= t('users.manage.status') %></th>
+          <th class="has-text-right"><%= t('common.actions') %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @recipes.each do |recipe| %>
+          <tr id="<%= dom_id(recipe) %>">
+            <td><%= link_to_unless recipe.deleted?, recipe.name, recipe_path(recipe) %></td>
+            <td>
+              <% if recipe.description.present? %>
+                <%= truncate(recipe.description.to_plain_text, length: 100) %>
+              <% else %>
+                <em class="has-text-grey"><%= t('common.no_description') %></em>
+              <% end %>
+            </td>
+            <td>
+              <span class="icon-text" title="<%= recipe.ingredients.map(&:name).join(', ') %>">
+                <span><%= recipe.ingredients.size %></span>
+                <span class="icon"><%= lucide_icon('carrot', class: 'icon-sm') %></span>
+              </span>
+            </td>
+            <td>
+              <span class="tag <%= recipe.deleted_at? ? 'is-danger is-light' : 'is-success is-light' %>">
+                <%= recipe.deleted_at? ? t('.soft_deleted') : t('.active') %>
+              </span>
+            </td>
+            <td>
+              <div class="buttons is-right is-flex-wrap-nowrap">
+                <% if recipe.deleted_at? %>
+                  <%= action_button(:restore, restore_recipe_path(recipe), method: :patch, color: :success,
+                                    tooltip: t('.restore')) %>
+                  <% if current_user_admin? %>
+                    <%= action_button(:permanent_delete, recipe_path(recipe, permanent: true), method: :delete,
+                                      confirm: t('.confirm_delete_forever'),
+                                      color: :danger) %>
+                  <% end %>
+                <% else %>
+                  <%= action_button(:edit, edit_recipe_path(recipe)) %>
+                  <%= action_button(:delete, recipe_path(recipe), color: :danger, method: :delete,
+                                    confirm: t('recipes.recipe.confirm_delete')) %>
+                <% end %>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <%= render "shared/pagination", pagy: @pagy, item_name: "recipe" %>
+<% else %>
+  <%= render "shared/empty", icon: "utensils-crossed", title: t(".no_recipes"), hint: t(".no_recipes_hint") %>
+<% end %>

@@ -1,0 +1,482 @@
+---
+da:
+  admin:
+    dashboard:
+      index:
+        title: Administration
+    mailers:
+      cleanup_complete:
+        contact: Hvis du har spørgsmål eller brug for hjælp, er du velkommen til at kontakte systemadministratoren.
+        heading: Oprydningen er gennemført
+        hello_html: Hej %{email},
+        intro: Vi kan fortælle, at den planlagte oprydning er gennemført.
+        removed: Alle slettede poster, der er ældre end 30 dage, er fjernet for altid.
+        subject: Oprydningen er gennemført
+        summary: Oversigt
+        total: 'Antal fjernede poster:'
+      cleanup_failed:
+        assistance: Kontakt systemadministratoren, hvis du har brug for hjælp.
+        details: Fejl
+        heading: Oprydningen mislykkedes
+        hello_html: Hej %{email},
+        intro: 'Vi må fortælle, at den planlagte oprydning mislykkedes. Her er detaljerne:'
+        review: Se programmets logfiler for flere oplysninger, og løs problemet.
+        subject: Oprydningen mislykkedes
+    site_settings:
+      database_maintenance_card:
+        all: Kør alle opgaver
+        all_confirm: Det kører oprydning, opdaterer tællere og genskaber slugs. Fortsæt?
+        cleanup: Ryd op i gamle slettede poster
+        cleanup_confirm: Er du sikker på, at du vil rydde op i gamle slettede poster?
+        counters: Opdatér tællere
+        counters_confirm: Det genberegner alle tællere. Fortsæt?
+        intro: Kør oprydning og optimering uden at forlade siden.
+        slugs: Genskab slugs
+        slugs_confirm: Det genskaber slugs for alle modeller. Fortsæt?
+        title: Vedligeholdelse af databasen
+      deleted_records_card:
+        aged: "%{count} over 30 d."
+        intro: Se og gendan slettede poster.
+        recent: "%{count} under 30 d."
+        title: Slettede poster
+      log_files_card:
+        confirm: Er du sikker på, at du vil tømme alle logfiler? Det kan ikke fortrydes.
+        intro: Se logfilernes størrelse og tøm alle logs.
+        title: Logfiler
+        truncate: Tøm alle logs
+      signup_card:
+        allowed: Oprettelse af brugere er tilladt
+        disabled: Oprettelse af brugere er slået fra
+      units_card:
+        intro: Administrér måleenheder og gendan slettede.
+        title: Enheder
+        view: Vis enheder
+      user_management_card:
+        intro: Administrér brugere, roller og rettigheder.
+        signup: Oprettelse af brugere
+        signup_hint: Vælg om brugere selv kan oprette sig. Kun administratorer kan ændre det.
+        title: Brugere
+        view: Vis brugere
+  buttons:
+    add:
+      label: Tilføj
+      tooltip: Tilføj nyt
+    back:
+      label: Tilbage
+      tooltip: Gå tilbage
+    cancel:
+      label: Annullér
+      tooltip: Annullér
+    delete:
+      label: Slet
+      tooltip: Slet dette
+    edit:
+      label: Rediger
+      tooltip: Rediger dette
+    make_admin:
+      label: Gør til administrator
+      tooltip: Giv administratorrettigheder
+    move_bottom:
+      label: Flyt nederst
+      tooltip: Flyt nederst
+    move_down:
+      label: Flyt ned
+      tooltip: Flyt ned
+    move_top:
+      label: Flyt øverst
+      tooltip: Flyt øverst
+    move_up:
+      label: Flyt op
+      tooltip: Flyt op
+    permanent_delete:
+      label: Slet for altid
+      tooltip: Slet dette for altid
+    remove_admin:
+      label: Fjern administrator
+      tooltip: Fjern administratorrettigheder
+    restore:
+      label: Gendan
+      tooltip: Gendan dette
+    save:
+      label: Gem
+      tooltip: Gem ændringer
+    view:
+      label: Vis
+      tooltip: Vis detaljer
+  categories:
+    category:
+      confirm_delete: Er du sikker på, at du vil slette %{name}?
+      delete: Slet kategorien %{name}
+      edit: Rediger kategorien %{name}
+    deleted:
+      none: Ingen slettede kategorier fundet.
+      title: Slettede kategorier
+    edit:
+      title: Rediger kategori
+    form:
+      description_help: Beskrivelsen vises, når kategorien vises.
+      description_placeholder: Skriv en kort beskrivelse af kategorien
+      name: Kategorinavn
+      name_placeholder: Skriv kategoriens navn
+    index:
+      new: Ny kategori
+      new_tooltip: Opret en ny kategori
+      recipes: Opskrifter
+      title: Kategorier
+      view_deleted: Vis slettede
+      view_deleted_tooltip: Vis slettede kategorier
+    new:
+      title: Ny kategori
+    show:
+      ago: "%{time} siden"
+      created: Oprettet
+      ingredients: Ingredienser
+      recipes: Opskrifter
+      unique_ingredients: Forskellige ingredienser
+  common:
+    actions: Handlinger
+    cancel: Annullér
+    close: Luk
+    confirm: Er du sikker?
+    deleted_at: Slettet
+    description: Beskrivelse
+    flash_type:
+      alert: Advarsel
+      danger: Fare
+      notice: Besked
+      success: Succes
+      warning: Advarsel
+    items:
+      category:
+        one: kategori
+        other: kategorier
+      deleted_category:
+        one: slettet kategori
+        other: slettede kategorier
+      deleted_feed:
+        one: slettet feed
+        other: slettede feeds
+      deleted_ingredient:
+        one: slettet ingrediens
+        other: slettede ingredienser
+      deleted_recipe:
+        one: slettet opskrift
+        other: slettede opskrifter
+      deleted_unit:
+        one: slettet enhed
+        other: slettede enheder
+      feed:
+        one: feed
+        other: feeds
+      ingredient:
+        one: ingrediens
+        other: ingredienser
+      recipe:
+        one: opskrift
+        other: opskrifter
+      unit:
+        one: enhed
+        other: enheder
+      user:
+        one: bruger
+        other: brugere
+    name: Navn
+    'no': Nej
+    no_category: Ingen kategori
+    no_description: Ingen beskrivelse
+    recipe_count:
+      one: "%{count} opskrift"
+      other: "%{count} opskrifter"
+    remember_me: Husk mig
+    save: Gem
+    search: Søg
+    unknown_user: Ukendt bruger
+    'yes': Ja
+  errors:
+    messages:
+      already_in_recipe: er allerede tilføjet til opskriften
+      invalid_slug: må kun indeholde små bogstaver, tal og bindestreger
+      invalid_unit_name: må kun indeholde bogstaver, tal, mellemrum, bindestreger og punktummer
+      invalid_url: skal være en gyldig adresse
+      quantity_range: skal være mellem 0 og 1.000.000
+      used_by_deleted_recipes: 'Kategorien kan ikke fjernes: slettede opskrifter bruger den stadig'
+      used_by_recipes: Ingrediensen kan ikke slettes, mens opskrifter bruger den
+  feeds:
+    edit:
+      title: Rediger feed
+    feed:
+      at_bottom: Allerede nederst
+      at_top: Allerede øverst
+      confirm_delete: Er du sikker på, at du vil slette dette feed?
+      delete: Slet feedet %{name}
+      edit: Rediger feedet %{name}
+    feed_title: "%{kind}-feed"
+    feeds:
+      none: Ingen feeds fundet.
+    form:
+      url: Feedets adresse
+    index:
+      new: Nyt feed
+      new_tooltip: Opret et nyt feed
+      title: Feeds
+    new:
+      title: Nyt feed
+  flash:
+    admin:
+      all_done: Oprydning, tællere og slugs er opdateret.
+      cleanup_done: Poster slettet for over 30 dage siden er fjernet.
+      counters_updated: Tællerne er opdateret.
+      failed: Opgaven mislykkedes. Se i logfilerne.
+      logs_truncated: Logfilerne er tømt.
+      signup_disabled: Oprettelse af brugere er slået fra.
+      signup_enabled: Oprettelse af brugere er slået til.
+      slugs_regenerated: Slugs er genskabt for alle modeller.
+    user:
+      signup_disabled: Oprettelse af brugere er slået fra. Kontakt en administrator.
+  ingredients:
+    deleted:
+      none: Ingen slettede ingredienser fundet.
+      title: Slettede ingredienser
+      weight: Vægt
+    edit:
+      back: Tilbage til listen
+      title: Rediger ingrediens
+    form:
+      create: Opret ingrediens
+      description_placeholder: Skriv en beskrivelse af ingrediensen (valgfri)
+      name_placeholder: Skriv ingrediensens navn
+      update: Opdatér ingrediens
+    index:
+      new: Ny ingrediens
+      new_tooltip: Opret en ny ingrediens
+      title: Ingredienser
+      view_deleted: Vis slettede
+      view_deleted_tooltip: Vis slettede ingredienser
+    ingredient:
+      unused: Ikke brugt endnu
+    ingredient_details:
+      confirm_delete: Er du sikker på, at du vil slette denne ingrediens?
+      used_in: Bruges i opskrifter
+      weight: 'Vægt:'
+    new:
+      title: Ny ingrediens
+  language_name: Dansk
+  layouts:
+    application:
+      description: Enterprise NCC-1701-D-applikation
+    mailer:
+      automated: Dette er en automatisk besked. Du kan ikke svare på denne e-mail.
+      rights: Enterprise NCC-1701-D. Alle rettigheder forbeholdes.
+  meals:
+    form:
+      add: Tilføj
+      ingredient: Ingrediens
+      unit: Enhed
+      update: Opdatér
+    meal:
+      confirm_remove: Er du sikker på, at du vil fjerne denne ingrediens?
+  recipes:
+    categories_list:
+      recipes:
+        one: "%{count} opskrift"
+        other: "%{count} opskrifter"
+    deleted:
+      deleted: Slettet
+      deleted_on: 'Slettet: %{date}'
+      marked: Markeret til sletning
+      none: Ingen slettede opskrifter fundet.
+      title: Slettede opskrifter
+    details:
+      description: Beskrivelse
+      fe: Fedtenergi
+      freezeable: Kan fryses
+      kcal: Kalorier (kcal)
+      kj: Kilojoule (kJ)
+      minutes: "%{count} min"
+      no_description: Ingen beskrivelse.
+      nutrition: Næringsindhold
+      prep_time: Forberedelsestid
+      preparation: Tilberedning
+      work_time: Arbejdstid
+    edit:
+      title: Rediger opskrift
+    form:
+      create: Opret opskrift
+      name_placeholder: Skriv opskriftens navn
+      select_category: Vælg en kategori
+      time: Tid
+      time_prep: Forberedelsestid (minutter)
+      time_work: Arbejdstid (minutter)
+      update: Opdatér opskrift
+    index:
+      new: Ny opskrift
+      new_tooltip: Opret en ny opskrift
+      placeholder: Søg i opskrifter...
+      title: Opskrifter
+      view_deleted: Vis slettede
+      view_deleted_tooltip: Vis slettede opskrifter
+    ingredients:
+      add: Tilføj ingrediens
+      none: Ingen ingredienser tilføjet endnu.
+      title:
+        one: "%{count} ingrediens"
+        other: "%{count} ingredienser"
+        zero: Ingredienser
+    new:
+      title: Ny opskrift
+    recipe:
+      confirm_delete: Er du sikker på, at du vil slette denne opskrift?
+      no_ingredients: Ingen ingredienser
+    recipes_list:
+      hint: Prøv at ændre din søgning, eller opret en ny opskrift.
+      none: Ingen opskrifter fundet
+    search:
+      clear: Ryd søgning
+      hint: Find opskrifter efter navn, ingredienser eller kategorier.
+      label: Søg i opskrifter
+      no_categories: Ingen kategorier fundet
+      no_ingredients: Ingen ingredienser fundet
+      no_recipes: Ingen opskrifter fundet
+      placeholder: Søg efter opskrifter, ingredienser eller kategorier...
+      results_html: Søgeresultater for "%{term}"
+      tabs:
+        categories: Kategorier
+        ingredients: Ingredienser
+        recipes: Opskrifter
+      title: Søg i opskrifter
+  services:
+    users:
+      deletion_service:
+        admin_only: Kun administratorer kan slette brugere
+        deleted: Brugeren %{email} er slettet.
+        has_recipes: Brugeren har opskrifter. Vælg at overføre eller slette dem.
+        invalid_strategy: 'Ugyldig sletningsmetode: %{strategy}'
+        last_admin: Den sidste administrator kan ikke slettes
+        not_deleted: 'Brugeren kan ikke slettes: %{reason}'
+        own_account: Du kan ikke slette din egen konto
+        reassigned: Brugeren %{email} er slettet. %{recipes} er overført til %{target}.
+        recipes:
+          one: "%{count} opskrift"
+          other: "%{count} opskrifter"
+        recipes_deleted: Brugeren %{email} og %{recipes} er slettet for altid.
+        target_missing: Brugeren, opskrifterne overføres til, findes ikke
+        target_required: Der skal vælges en bruger, opskrifterne overføres til
+        target_same: Opskrifterne kan ikke overføres til den bruger, der slettes
+  shared:
+    bottomnav:
+      css_validator: CSS-validator
+      html_validator: HTML5-validator
+      label: Sidefodsnavigation
+      source: Kildekode
+    deleted_actions:
+      confirm_delete: Slet %{label} for altid? Det kan ikke fortrydes!
+      confirm_restore: Gendan %{label}?
+      delete_now: Slet nu
+      restore: Gendan
+    description_field:
+      hint: 'Du kan tilføje billeder: JPEG, PNG, WebP eller GIF, højst %{max_size} pr. billede.'
+      refused: Filen blev ikke tilføjet. Vælg et billede i JPEG, PNG, WebP eller GIF på højst %{max_size}.
+    navbar:
+      admin: Administration
+      categories: Kategorier
+      feeds: Feeds
+      ingredients: Ingredienser
+      keep_awake: Aktiver skærmtænding
+      keep_awake_off: Deaktiver skærmtænding
+      keep_awake_title: Undgå at skærmen slukker
+      language_menu: Sprog
+      login: Log ind
+      logout: Log ud
+      main_navigation: hovednavigation
+      open_menu: Åbn hovedmenuen
+      profile: Min profil
+      recipes: Opskrifter
+      search_label: Søg i opskrifter
+      search_placeholder: Søg i opskrifter...
+      switch_to: Skift til %{language}
+      theme_dark: Skift til mørkt tema
+      theme_lcars: Skift til LCARS-tema
+      theme_light: Skift til lyst tema
+      toggle_theme: Skift tema
+      user_menu: Åbn brugermenuen
+  units:
+    deleted:
+      none: Ingen slettede enheder fundet.
+      title: Slettede enheder
+    edit:
+      title: Rediger enhed
+    index:
+      new: Ny enhed
+      new_tooltip: Opret en ny enhed
+      title: Enheder
+      view_deleted: Vis slettede
+      view_deleted_tooltip: Vis slettede enheder
+    new:
+      title: Ny enhed
+    show:
+      not_specified: Ikke angivet
+      slug: 'Slug:'
+      system: 'System:'
+      systems:
+        imperial: Imperial
+        metric: Metrisk
+        other: Andet
+    unit:
+      confirm_delete: Er du sikker på, at du vil slette %{name}?
+      delete: Slet enheden %{name}
+      edit: Rediger enheden %{name}
+  users:
+    index:
+      email: E-mail
+      new: Ny bruger
+      new_tooltip: Opret en ny bruger
+      none: Ingen brugere fundet
+      role: Rolle
+      title: Brugere
+    manage:
+      activated: Aktiveret
+      ago: "%{time} siden"
+      confirm: Er du sikker? Det kan ikke fortrydes.
+      confirm_delete: Bekræft sletning
+      delete_recipes: 'B: Slet brugeren og slet alle opskrifter for altid'
+      email: 'E-mail:'
+      ingredients: Ingredienser
+      last_sign_in: 'Seneste login:'
+      name: 'Navn:'
+      never: Aldrig
+      no_recipes: Brugeren har ingen opskrifter og kan slettes uden risiko.
+      not_activated: Ikke aktiveret
+      reassign: 'A: Slet brugeren og overfør opskrifterne til:'
+      reassign_label: Bruger, som opskrifterne overføres til
+      recipes_by:
+        one: 'Opskrifter oprettet af brugeren (%{count}):'
+        other: 'Opskrifter oprettet af brugeren (%{count}):'
+      select_user: Vælg bruger...
+      status: 'Status:'
+      title: Slet bruger
+    new:
+      create: Opret bruger
+      hint: Brugeren får en e-mail med et link til at vælge en adgangskode.
+      title: Ny bruger
+    show:
+      active: Aktiv
+      back: Tilbage til brugere
+      confirm_delete_forever: Er du sikker på, at du vil slette denne opskrift for altid? Det kan ikke fortrydes!
+      edit: Rediger profil
+      never: Aldrig logget ind
+      no_recipes: Ingen opskrifter endnu
+      no_recipes_hint: Brugeren har ikke oprettet nogen opskrifter.
+      recipes_by: Opskrifter af %{name}
+      restore: Gendan denne opskrift
+      roles:
+        admin: Administrator
+        user: Bruger
+      soft_deleted: Slettet
+      title: Brugerprofil
+      username: 'Brugernavn:'
+    user:
+      admin_role: Administrator
+      confirm_make_admin: Er du sikker på, at du vil gøre denne bruger til administrator?
+      confirm_remove_admin: Er du sikker på, at du vil fjerne administratorrettighederne fra denne bruger?
+      delete: Slet bruger
+      standard_role: Almindelig bruger

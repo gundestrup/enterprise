@@ -1,0 +1,14 @@
+<%= render layout: "shared/page_header", locals: { icon: "ruler", title: @unit.name } do %>
+  <%= action_button(:back, units_path, variant: :form_action, color: :secondary) %>
+  <% if current_user_admin? %>
+    <%= action_button(:edit, edit_unit_path(@unit), variant: :form_action, color: :primary) %>
+  <% end %>
+<% end %>
+
+<div class="box">
+  <% if @unit.description.present? %>
+    <p class="mb-3"><%= @unit.description %></p>
+  <% end %>
+  <p><strong><%= t('.system') %></strong> <%= @unit.system ? t(".systems.#{@unit.system}", default: @unit.system.humanize) : t('.not_specified') %></p>
+  <p><strong><%= t('.slug') %></strong> <code><%= @unit.slug %></code></p>
+</div>

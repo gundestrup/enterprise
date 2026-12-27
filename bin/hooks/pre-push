@@ -1,0 +1,17 @@
+#!/bin/bash
+# Pre-push hook — full local gate before pushing.
+# Skip with: git push --no-verify
+
+echo "🔍 Running pre-push gate: bin/ci..."
+echo ""
+
+if bin/ci; then
+    echo ""
+    echo "✅ Pre-push checks passed"
+else
+    echo ""
+    echo "❌ Pre-push checks failed — fix or use 'git push --no-verify'"
+    exit 1
+fi
+
+exit 0

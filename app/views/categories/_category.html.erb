@@ -1,0 +1,29 @@
+<tr id="<%= dom_id(category) %>">
+  <%# Cached for everybody; the buttons below depend on who is signed in. %>
+  <% cache [I18n.locale, category, category.recipes_active_count] do %>
+  <td class="has-text-weight-semibold">
+    <%= link_to category.name, category %>
+  </td>
+  <td class="has-text-centered">
+    <span class="tag is-rounded"><%= category.recipes_active_count %></span>
+  </td>
+  <td>
+    <% if category.description.present? %>
+      <%= truncate(category.description, length: 100) %>
+    <% else %>
+      <em class="has-text-grey"><%= t('common.no_description') %></em>
+    <% end %>
+  </td>
+  <% end %>
+  <% if current_user_admin? %>
+    <td>
+      <div class="buttons is-right is-flex-wrap-nowrap">
+        <%= action_button(:edit, edit_category_path(category), tooltip: t(".edit", name: category.name),
+                          data: { turbo_frame: "edit_category" }) %>
+        <%= action_button(:delete, category, color: :danger, method: :delete,
+                          tooltip: t(".delete", name: category.name),
+                          confirm: t(".confirm_delete", name: category.name)) %>
+      </div>
+    </td>
+  <% end %>
+</tr>

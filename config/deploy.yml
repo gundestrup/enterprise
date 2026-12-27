@@ -1,0 +1,82 @@
+<%
+  # The settings come from .env.local (ignored by git, listed in
+  # .env.example). Without SERVER, the .invalid placeholder deploys nowhere.
+  require "dotenv"
+  settings = Dotenv.parse(".env.local")
+  setting = ->(key, fallback = "") { settings[key].to_s.strip.then { |value| value.empty? ? fallback : value } }
+  service = setting.("SERVICE", "enterprise")
+  host = setting.("APP_HOST", "app.example.invalid")
+  extra_hosts = setting.("ALLOWED_HOSTS").split(",").map(&:strip).reject(&:empty?)
+  optional = %w[DEFAULT_FROM_EMAIL SMTP_ADDRESS SMTP_PORT SMTP_USERNAME MAX_UPLOAD_MB SEED_LANGUAGE RAILS_LOG_LEVEL RAILS_MAX_THREADS].reject { |key| setting.(key).empty? }
+%>
+service: <%= service %>
+image: <%= service %>
+
+# One server only: SQLite cannot be shared.
+servers:
+  web:
+    - <%= setting.("SERVER", "server.example.invalid") %>
+
+# kamal-proxy switches to a new version only after its /up answers 200. It speaks
+# plain HTTP: TLS and compression happen in the proxies in front of it.
+proxy:
+  hosts: <%= [ host, *extra_hosts ].to_json %>
+  app_port: 3000
+  # Shared by every app on the server, so keep `run` identical in all of them.
+  run:
+    http_port: <%= setting.("KAMAL_HTTP_PORT", "9898") %>
+    https_port: <%= setting.("KAMAL_HTTPS_PORT", "9899") %> # unused, but always published
+
+# Show the backup (.kamal/hooks/pre-deploy) in the deploy output.
+hooks_output:
+  pre-deploy: :verbose
+
+# Kamal runs this registry on the machine you deploy from. The server pulls
+# through an SSH tunnel, so its key must allow port forwarding.
+registry:
+  server: localhost:5555
+
+# Keep one server process: the page cache is in memory, per process.
+env:
+  secret:
+    - SECRET_KEY_BASE
+<% unless setting.("SMTP_PASSWORD").empty? %>
+    - SMTP_PASSWORD
+<% end %>
+  clear:
+    FORCE_SSL: <%= setting.("FORCE_SSL", "true").to_json %>
+    APP_HOST: <%= host.to_json %>
+    ALLOWED_HOSTS: <%= extra_hosts.join(",").to_json %>
+<% optional.each do |key| %>
+    <%= key %>: <%= setting.(key).to_json %>
+<% end %>
+
+logging:
+  driver: json-file
+  options:
+    max-size: "50m"
+    max-file: "3"
+
+aliases:
+  console: app exec --interactive --reuse "bin/rails console"
+  shell: app exec --interactive --reuse "bash"
+  logs: app logs -f
+  cleanup: app exec --reuse "bin/rails maintenance:cleanup_old_deletions"
+
+# Database, uploads and backups. The name is also in .kamal/hooks/pre-deploy.
+volumes:
+  - "<%= service %>_storage:/rails/storage"
+
+# Keep the CSS and JavaScript of the previous version during the switch.
+asset_path: /rails/public/assets
+
+builder:
+  arch: amd64
+  args:
+    RUBY_VERSION: <%= File.read(".ruby-version").strip %>
+
+# Only the dedicated deploy key. Its passphrase comes from ssh-agent.
+ssh:
+  user: <%= setting.("SERVER_USER", "deploy") %>
+  keys_only: true
+  keys: [ "<%= setting.("KAMAL_SSH_KEY", "~/.ssh/id_ed25519") %>" ]

@@ -1,0 +1,17 @@
+<div class="card">
+  <header class="card-header">
+    <h2 class="card-header-title">
+      <span class="has-text-primary"><%= lucide_icon('users', class: 'icon-md') %></span> <%= t('.title') %>
+</h2>
+  </header>
+  <div class="card-content">
+    <p class="mb-4"><%= t('.intro') %></p>
+    <%= link_to users_path, class: "button is-fullwidth mb-4" do %>
+      <%= lucide_icon('arrow-right', class: 'icon-sm') %> <span><%= t('.view') %></span>
+    <% end %>
+
+    <h3 class="title is-6 mb-2"><%= t('.signup') %></h3>
+    <p class="mb-3"><%= t('.signup_hint') %></p>
+    <%= render "admin/site_settings/signup_card", site_setting: site_setting %>
+  </div>
+</div>

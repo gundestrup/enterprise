@@ -1,0 +1,26 @@
+<%= render layout: "shared/page_header", locals: { icon: "users", title: t("users.index.title") } do %>
+  <%= action_button(:add, new_user_path, variant: :headline, label: t('users.index.new'),
+                    tooltip: t('users.index.new_tooltip')) %>
+<% end %>
+
+<div class="table-container">
+  <table class="table is-fullwidth is-hoverable">
+    <thead>
+      <tr>
+        <th scope="col"><%= t('common.name') %></th>
+        <th scope="col"><%= t('.email') %></th>
+        <th scope="col"><%= t('.role') %></th>
+        <th scope="col"><span class="is-sr-only"><%= t('common.actions') %></span></th>
+      </tr>
+    </thead>
+    <tbody id="users_list">
+      <% if @users.any? %>
+        <%= render @users %>
+      <% else %>
+        <tr><td colspan="4" class="has-text-centered"><%= t('.none') %></td></tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<%= render "shared/pagination", pagy: @pagy, item_name: "user" %>

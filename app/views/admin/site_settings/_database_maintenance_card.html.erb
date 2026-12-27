@@ -1,0 +1,18 @@
+<div class="card">
+  <header class="card-header">
+    <h2 class="card-header-title">
+      <span class="has-text-primary"><%= lucide_icon('database', class: 'icon-md') %></span> <%= t('.title') %>
+</h2>
+  </header>
+  <div class="card-content">
+    <p class="mb-4"><%= t('.intro') %></p>
+    <% [ [ admin_cleanup_path, 'play', t(".cleanup"), t(".cleanup_confirm"), "" ],
+         [ admin_update_counters_path, 'database', t(".counters"), t(".counters_confirm"), "" ],
+         [ admin_regenerate_slugs_path, 'link', t(".slugs"), t(".slugs_confirm"), "" ],
+         [ admin_run_all_tasks_path, 'refresh-cw', t(".all"), t(".all_confirm"), "is-primary" ] ].each do |path, icon, label, question, style| %>
+      <%= button_to path, class: "button is-fullwidth mb-2 #{style}", form: { data: { turbo_confirm: question } } do %>
+        <%= lucide_icon(icon, class: 'icon-sm') %> <span><%= label %></span>
+      <% end %>
+    <% end %>
+  </div>
+</div>

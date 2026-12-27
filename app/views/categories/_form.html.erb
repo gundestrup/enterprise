@@ -1,0 +1,22 @@
+<%= form_with(model: category, data: { turbo_frame: "_top" }) do |f| %>
+  <%= render "shared/errors", model: category %>
+
+  <div class="field">
+    <%= f.label :name, t('.name'), class: "label" %>
+    <%= f.text_field :name, class: "input", autofocus: true, required: true, placeholder: t('.name_placeholder') %>
+  </div>
+
+  <div class="field">
+    <%= f.label :description, class: "label" %>
+    <%= f.text_area :description, class: "textarea", placeholder: t('.description_placeholder') %>
+    <p class="help"><%= t('.description_help') %></p>
+  </div>
+
+  <div class="buttons is-right">
+    <%= action_button(:cancel, categories_path, variant: :form_action, color: :secondary,
+                      data: { turbo_frame: "_top" }) %>
+    <button type="submit" class="button is-primary">
+      <%= lucide_icon('save', class: 'icon-sm') %> <span><%= t('common.save') %></span>
+    </button>
+  </div>
+<% end %>

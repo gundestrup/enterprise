@@ -1,0 +1,6 @@
+<%= turbo_frame_tag 'new_category', class: "is-block mb-4" do %>
+  <div class="box">
+    <h1 class="title is-4"><%= page_title t(".title") %></h1>
+    <%= render 'form', category: @category %>
+  </div>
+<% end %>

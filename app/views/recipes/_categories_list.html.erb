@@ -1,0 +1,19 @@
+<% categories.each do |category| %>
+  <div class="column is-one-third-tablet">
+    <div class="card">
+      <div class="card-content">
+        <h3 class="title is-5 icon-text">
+          <span class="icon has-text-primary"><%= lucide_icon('tag', class: 'icon-md') %></span>
+          <%= link_to category.name, category_path(category) %>
+        </h3>
+        <% if category.description.present? %>
+          <p class="mb-3"><%= truncate(category.description, length: 120) %></p>
+        <% end %>
+        <div class="is-flex is-justify-content-space-between is-align-items-center">
+          <span class="has-text-grey"><%= t(".recipes", count: category.recipes_active_count) %></span>
+          <%= action_button(:view, category_path(category), variant: :form_action, color: :secondary) %>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>

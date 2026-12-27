@@ -1,0 +1,75 @@
+# frozen_string_literal: true
+
+ENV["RAILS_ENV"] ||= "test"
+require "simplecov"
+SimpleCov.start "rails"
+
+require_relative "../config/environment"
+require "rails/test_help"
+require "securerandom"
+
+# rate_limit keeps the cache store there is when this class loads. Load it before a
+# test swaps the store, or sign-in attempts are counted across tests.
+ApplicationController
+
+module TestFactory
+  PASSWORD = "Password!123"
+
+  def create_user(attrs = {})
+    defaults = {
+      email: "user-#{SecureRandom.hex(4)}@example.com",
+      password: PASSWORD,
+      password_confirmation: PASSWORD,
+      role: :standard
+    }
+    User.create!(defaults.merge(attrs))
+  end
+
+  def create_category(attrs = {})
+    defaults = {
+      name: "Category #{SecureRandom.hex(4)}"
+    }
+    Category.unscoped.create!(defaults.merge(attrs))
+  end
+
+  def create_recipe(attrs = {})
+    user = attrs.delete(:user) || create_user
+    category = attrs.delete(:category) || create_category
+    defaults = {
+      name: "Recipe #{SecureRandom.hex(4)}",
+      user:,
+      category:
+    }
+    Recipe.create!(defaults.merge(attrs))
+  end
+end
+
+module ActiveSupport
+  class TestCase
+    parallelize(workers: :number_of_processors)
+    include TestFactory
+
+    setup { Rails.cache.clear }
+  end
+end
+
+module ActionDispatch
+  class IntegrationTest
+    include Devise::Test::IntegrationHelpers
+
+    TURBO_STREAM = { "Accept" => "text/vnd.turbo-stream.html, text/html" }.freeze
+
+    def sign_in_admin
+      @admin = create_user(role: :admin, confirmed_at: Time.current)
+      sign_in @admin
+    end
+
+    # Follows the redirect and checks the message the user actually sees.
+    def assert_redirected_with(path, notice: nil, alert: nil)
+      assert_redirected_to path
+      follow_redirect!
+      kind, text = notice ? [ "is-success", notice ] : [ "is-danger", alert ]
+      assert_select "#flash .notification.#{kind}", text: /#{Regexp.escape(text)}/
+    end
+  end
+end

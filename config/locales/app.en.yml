@@ -1,0 +1,482 @@
+---
+en:
+  admin:
+    dashboard:
+      index:
+        title: Admin Dashboard
+    mailers:
+      cleanup_complete:
+        contact: If you have any questions or need further assistance, please don't hesitate to contact the system administrator.
+        heading: Cleanup Job Completed Successfully
+        hello_html: Hello %{email},
+        intro: We're pleased to inform you that the scheduled cleanup job has completed successfully.
+        removed: All soft-deleted records older than 30 days have been permanently removed from the system.
+        subject: Cleanup Job Completed Successfully
+        summary: Cleanup Summary
+        total: 'Total records removed:'
+      cleanup_failed:
+        assistance: If you need assistance, please contact the system administrator.
+        details: Error Details
+        heading: Cleanup Job Failed
+        hello_html: Hello %{email},
+        intro: 'We wanted to inform you that the scheduled cleanup job has failed. Here are the details:'
+        review: Please review the application logs for more detailed information and take the necessary action to resolve this issue.
+        subject: Cleanup Job Failed
+    site_settings:
+      database_maintenance_card:
+        all: Run All Tasks
+        all_confirm: This will run cleanup, update counters, and regenerate slugs. Continue?
+        cleanup: Cleanup Old Softdeletions
+        cleanup_confirm: Are you sure you want to clean up old deletions?
+        counters: Update Counter Caches
+        counters_confirm: This will recalculate all counter caches. Continue?
+        intro: Run cleanup and optimisation tasks without leaving the dashboard.
+        slugs: Regenerate Slugs
+        slugs_confirm: This will regenerate slugs for all models. Continue?
+        title: Database Maintenance
+      deleted_records_card:
+        aged: "%{count} over 30d"
+        intro: View and restore soft-deleted records.
+        recent: "%{count} under 30d"
+        title: Soft-Deleted Records
+      log_files_card:
+        confirm: Are you sure you want to truncate all log files? This cannot be undone.
+        intro: View log file sizes and truncate all logs.
+        title: Log Files
+        truncate: Truncate All Logs
+      signup_card:
+        allowed: User signup allowed
+        disabled: User signup disabled
+      units_card:
+        intro: Manage measurement units and restore deleted items.
+        title: Units Management
+        view: View Units
+      user_management_card:
+        intro: Manage users, roles, and permissions.
+        signup: User Signup
+        signup_hint: Toggle whether end users can self-register. Only administrators may change this setting.
+        title: User Management
+        view: View Users
+  buttons:
+    add:
+      label: Add
+      tooltip: Add new item
+    back:
+      label: Back
+      tooltip: Go back
+    cancel:
+      label: Cancel
+      tooltip: Cancel action
+    delete:
+      label: Delete
+      tooltip: Delete this item
+    edit:
+      label: Edit
+      tooltip: Edit this item
+    make_admin:
+      label: Make Admin
+      tooltip: Grant admin privileges
+    move_bottom:
+      label: Move to bottom
+      tooltip: Move to bottom
+    move_down:
+      label: Move down
+      tooltip: Move down
+    move_top:
+      label: Move to top
+      tooltip: Move to top
+    move_up:
+      label: Move up
+      tooltip: Move up
+    permanent_delete:
+      label: Delete Permanently
+      tooltip: Permanently delete this item
+    remove_admin:
+      label: Remove Admin
+      tooltip: Remove admin privileges
+    restore:
+      label: Restore
+      tooltip: Restore this item
+    save:
+      label: Save
+      tooltip: Save changes
+    view:
+      label: View
+      tooltip: View details
+  categories:
+    category:
+      confirm_delete: Are you sure you want to delete %{name}?
+      delete: Delete %{name} category
+      edit: Edit %{name} category
+    deleted:
+      none: No deleted categories found.
+      title: Deleted Categories
+    edit:
+      title: Edit Category
+    form:
+      description_help: This description will be shown when viewing the category.
+      description_placeholder: Enter a brief description of this category
+      name: Category Name
+      name_placeholder: Enter category name
+    index:
+      new: New Category
+      new_tooltip: Create a new category
+      recipes: Recipes
+      title: Categories
+      view_deleted: View Deleted
+      view_deleted_tooltip: View deleted categories
+    new:
+      title: New Category
+    show:
+      ago: "%{time} ago"
+      created: Created
+      ingredients: Ingredients
+      recipes: Recipes
+      unique_ingredients: Unique Ingredients
+  common:
+    actions: Actions
+    cancel: Cancel
+    close: Close
+    confirm: Are you sure?
+    deleted_at: Deleted At
+    description: Description
+    flash_type:
+      alert: Alert
+      danger: Danger
+      notice: Notice
+      success: Success
+      warning: Warning
+    items:
+      category:
+        one: category
+        other: categories
+      deleted_category:
+        one: deleted category
+        other: deleted categories
+      deleted_feed:
+        one: deleted feed
+        other: deleted feeds
+      deleted_ingredient:
+        one: deleted ingredient
+        other: deleted ingredients
+      deleted_recipe:
+        one: deleted recipe
+        other: deleted recipes
+      deleted_unit:
+        one: deleted unit
+        other: deleted units
+      feed:
+        one: feed
+        other: feeds
+      ingredient:
+        one: ingredient
+        other: ingredients
+      recipe:
+        one: recipe
+        other: recipes
+      unit:
+        one: unit
+        other: units
+      user:
+        one: user
+        other: users
+    name: Name
+    'no': 'No'
+    no_category: No category
+    no_description: No description
+    recipe_count:
+      one: "%{count} recipe"
+      other: "%{count} recipes"
+    remember_me: Remember me
+    save: Save
+    search: Search
+    unknown_user: Unknown user
+    'yes': 'Yes'
+  errors:
+    messages:
+      already_in_recipe: is already added to this recipe
+      invalid_slug: can only contain lowercase letters, numbers, and hyphens
+      invalid_unit_name: can only contain letters, numbers, spaces, hyphens, and periods
+      invalid_url: must be a valid URL
+      quantity_range: must be between 0 and 1,000,000
+      used_by_deleted_recipes: 'Cannot remove the category: deleted recipes still use it'
+      used_by_recipes: Cannot delete ingredient with associated recipes
+  feeds:
+    edit:
+      title: Edit Feed
+    feed:
+      at_bottom: Already at the bottom
+      at_top: Already at the top
+      confirm_delete: Are you sure you want to delete this feed?
+      delete: Delete %{name} feed
+      edit: Edit %{name} feed
+    feed_title: "%{kind} Feed"
+    feeds:
+      none: No feeds found.
+    form:
+      url: Feed URL
+    index:
+      new: New Feed
+      new_tooltip: Create a new feed
+      title: Feeds
+    new:
+      title: New Feed
+  flash:
+    admin:
+      all_done: Cleanup, counter caches, and slugs have been updated successfully.
+      cleanup_done: Records deleted over 30 days ago have been removed.
+      counters_updated: Counter caches have been updated successfully.
+      failed: The task failed. Please check the logs.
+      logs_truncated: Log files have been truncated successfully.
+      signup_disabled: User signup disabled.
+      signup_enabled: User signup enabled.
+      slugs_regenerated: Slugs have been regenerated successfully for all models.
+    user:
+      signup_disabled: User signup is currently disabled. Please contact an administrator.
+  ingredients:
+    deleted:
+      none: No deleted ingredients found.
+      title: Deleted Ingredients
+      weight: Weight
+    edit:
+      back: Back to List
+      title: Edit Ingredient
+    form:
+      create: Create Ingredient
+      description_placeholder: Enter a description for the ingredient (optional)
+      name_placeholder: Enter ingredient name
+      update: Update Ingredient
+    index:
+      new: New Ingredient
+      new_tooltip: Create a new ingredient
+      title: Ingredients
+      view_deleted: View Deleted
+      view_deleted_tooltip: View deleted ingredients
+    ingredient:
+      unused: Not used yet
+    ingredient_details:
+      confirm_delete: Are you sure you want to delete this ingredient?
+      used_in: Used in Recipes
+      weight: 'Weight:'
+    new:
+      title: New Ingredient
+  language_name: English
+  layouts:
+    application:
+      description: Enterprise NCC-1701-D Application
+    mailer:
+      automated: This is an automated message, please do not reply to this email.
+      rights: Enterprise NCC-1701-D. All rights reserved.
+  meals:
+    form:
+      add: Add
+      ingredient: Ingredient
+      unit: Unit
+      update: Update
+    meal:
+      confirm_remove: Are you sure you want to remove this ingredient?
+  recipes:
+    categories_list:
+      recipes:
+        one: "%{count} recipe"
+        other: "%{count} recipes"
+    deleted:
+      deleted: Deleted
+      deleted_on: 'Deleted: %{date}'
+      marked: Marked for deletion
+      none: No deleted recipes found.
+      title: Deleted Recipes
+    details:
+      description: Description
+      fe: Fat energy
+      freezeable: Freezeable
+      kcal: Calories (kcal)
+      kj: Kilojoules (kJ)
+      minutes: "%{count} min"
+      no_description: No description provided.
+      nutrition: Nutritional Information
+      prep_time: Prep Time
+      preparation: Preparation
+      work_time: Work Time
+    edit:
+      title: Editing Recipe
+    form:
+      create: Create Recipe
+      name_placeholder: Enter recipe name
+      select_category: Select a category
+      time: Time Information
+      time_prep: Preparation Time (minutes)
+      time_work: Work Time (minutes)
+      update: Update Recipe
+    index:
+      new: New Recipe
+      new_tooltip: Create a new recipe
+      placeholder: Search recipes...
+      title: Recipes
+      view_deleted: View Deleted
+      view_deleted_tooltip: View deleted recipes
+    ingredients:
+      add: Add ingredient
+      none: No ingredients added yet.
+      title:
+        one: "%{count} Ingredient"
+        other: "%{count} Ingredients"
+        zero: Ingredients
+    new:
+      title: New Recipe
+    recipe:
+      confirm_delete: Are you sure you want to delete this recipe?
+      no_ingredients: No ingredients
+    recipes_list:
+      hint: Try adjusting your search or create a new recipe.
+      none: No recipes found
+    search:
+      clear: Clear search
+      hint: Find recipes by name, ingredients, or categories.
+      label: Search recipes
+      no_categories: No categories found
+      no_ingredients: No ingredients found
+      no_recipes: No recipes found
+      placeholder: Search for recipes, ingredients, or categories...
+      results_html: Search results for "%{term}"
+      tabs:
+        categories: Categories
+        ingredients: Ingredients
+        recipes: Recipes
+      title: Search Recipes
+  services:
+    users:
+      deletion_service:
+        admin_only: Only admins can delete users
+        deleted: User %{email} deleted successfully.
+        has_recipes: User has recipes. Choose reassign or delete_recipes strategy.
+        invalid_strategy: 'Invalid deletion strategy: %{strategy}'
+        last_admin: Cannot delete the last admin user
+        not_deleted: 'Cannot delete user: %{reason}'
+        own_account: Cannot delete your own account
+        reassigned: User %{email} deleted. %{recipes} reassigned to %{target}.
+        recipes:
+          one: "%{count} recipe"
+          other: "%{count} recipes"
+        recipes_deleted: User %{email} and %{recipes} permanently deleted.
+        target_missing: Reassignment target user not found
+        target_required: Reassignment target user is required
+        target_same: Cannot reassign recipes to the same user being deleted
+  shared:
+    bottomnav:
+      css_validator: CSS Validator
+      html_validator: HTML5 Validator
+      label: Footer navigation
+      source: Source Code
+    deleted_actions:
+      confirm_delete: Are you sure you want to permanently delete this %{label}? This action cannot be undone!
+      confirm_restore: Are you sure you want to restore this %{label}?
+      delete_now: Delete Now
+      restore: Restore
+    description_field:
+      hint: 'You can add pictures: JPEG, PNG, WebP or GIF, at most %{max_size} each.'
+      refused: The file was not added. Choose a JPEG, PNG, WebP or GIF picture of at most %{max_size}.
+    navbar:
+      admin: Admin
+      categories: Categories
+      feeds: Feeds
+      ingredients: Ingredients
+      keep_awake: Keep the screen on
+      keep_awake_off: Let the screen turn off
+      keep_awake_title: Keep the screen from turning off
+      language_menu: Language
+      login: Login
+      logout: Logout
+      main_navigation: main navigation
+      open_menu: Open main menu
+      profile: My Profile
+      recipes: Recipes
+      search_label: Search recipes
+      search_placeholder: Search recipes...
+      switch_to: Switch to %{language}
+      theme_dark: Toggle dark mode
+      theme_lcars: Toggle LCARS mode
+      theme_light: Toggle light mode
+      toggle_theme: Toggle theme
+      user_menu: Open user menu
+  units:
+    deleted:
+      none: No deleted units found.
+      title: Deleted Units
+    edit:
+      title: Editing Unit
+    index:
+      new: New Unit
+      new_tooltip: Create a new unit
+      title: Units
+      view_deleted: View Deleted
+      view_deleted_tooltip: View deleted units
+    new:
+      title: New Unit
+    show:
+      not_specified: Not specified
+      slug: 'Slug:'
+      system: 'System:'
+      systems:
+        imperial: Imperial
+        metric: Metric
+        other: Other
+    unit:
+      confirm_delete: Are you sure you want to delete %{name}?
+      delete: Delete %{name} unit
+      edit: Edit %{name} unit
+  users:
+    index:
+      email: Email
+      new: New User
+      new_tooltip: Create a new user
+      none: No users found
+      role: Role
+      title: Users
+    manage:
+      activated: Activated
+      ago: "%{time} ago"
+      confirm: Are you sure? This action cannot be undone.
+      confirm_delete: Confirm Delete
+      delete_recipes: 'B: Delete user and permanently delete all recipes'
+      email: 'Email:'
+      ingredients: Ingredients
+      last_sign_in: 'Last sign in:'
+      name: 'Name:'
+      never: Never
+      no_recipes: This user has no recipes and can be safely deleted.
+      not_activated: Not Activated
+      reassign: 'A: Delete user and reassign recipes to:'
+      reassign_label: User to reassign recipes to
+      recipes_by:
+        one: 'Recipes created by this user (%{count}):'
+        other: 'Recipes created by this user (%{count}):'
+      select_user: Select user...
+      status: 'Status:'
+      title: Delete user
+    new:
+      create: Create User
+      hint: An e-mail with a link to choose a password is sent to the new user.
+      title: New User
+    show:
+      active: Active
+      back: Back to Users
+      confirm_delete_forever: Are you sure you want to permanently delete this recipe? This cannot be undone!
+      edit: Edit Profile
+      never: Never signed in
+      no_recipes: No recipes yet
+      no_recipes_hint: This user hasn't created any recipes.
+      recipes_by: Recipes by %{name}
+      restore: Restore this recipe
+      roles:
+        admin: Admin
+        user: User
+      soft_deleted: Soft deleted
+      title: User Profile
+      username: 'Username:'
+    user:
+      admin_role: Admin role
+      confirm_make_admin: Are you sure you want to make this user an admin?
+      confirm_remove_admin: Are you sure you want to remove admin privileges from this user?
+      delete: Delete user
+      standard_role: Standard role

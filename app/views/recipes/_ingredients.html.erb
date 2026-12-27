@@ -1,0 +1,32 @@
+<% owner = user_signed_in? && (current_user_admin? || current_user == recipe.user) %>
+<% meals = recipe.meals.includes(:ingredient, :unit).to_a.select(&:persisted?) %>
+
+<div class="card">
+  <header class="card-header">
+    <h2 id="ingredients-header" class="card-header-title">
+      <span class="has-text-primary mr-2"><%= lucide_icon('carrot', class: 'icon-md') %></span>
+      <%= t('.title', count: meals.size) %>
+    </h2>
+  </header>
+
+  <div class="card-content">
+    <% if owner %>
+      <details id="new-ingredient" class="mb-4">
+        <summary class="button is-primary is-outlined">
+          <%= lucide_icon('plus', class: 'icon-sm') %> <span><%= t('.add') %></span>
+        </summary>
+        <div class="box mt-3">
+          <%= render 'meals/form', meal: Meal.new(recipe:) %>
+        </div>
+      </details>
+    <% end %>
+
+    <% if meals.empty? %>
+      <p id="no-ingredients-message" class="has-text-centered"><%= t('.none') %></p>
+    <% else %>
+      <div id="ingredients-list">
+        <%= render meals %>
+      </div>
+    <% end %>
+  </div>
+</div>

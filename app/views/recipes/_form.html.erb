@@ -1,0 +1,71 @@
+<%= form_with(model: @recipe) do |f| %>
+  <%= render "shared/errors", model: @recipe %>
+
+  <div class="box">
+    <div class="field">
+      <%= f.label :name, class: "label" %>
+      <div class="control">
+        <%= f.text_field :name, class: "input", required: true, placeholder: t(".name_placeholder") %>
+      </div>
+    </div>
+
+    <div class="field">
+      <%= f.label :category_id, class: "label" %>
+      <div class="control">
+        <div class="select is-fullwidth">
+          <%= f.collection_select :category_id, active_categories, :id, :name,
+                                  { include_blank: t(".select_category") }, required: true %>
+        </div>
+      </div>
+    </div>
+
+    <fieldset class="mb-4">
+      <legend class="title is-6 mb-2"><%= t('recipes.details.nutrition') %></legend>
+      <div class="columns">
+        <div class="column">
+          <%= f.label :kj, t("recipes.details.kj"), class: "label" %>
+          <%= f.number_field :kj, in: Recipe::NUMBERS, class: "input" %>
+        </div>
+        <div class="column">
+          <%= f.label :kcal, t("recipes.details.kcal"), class: "label" %>
+          <%= f.number_field :kcal, in: Recipe::NUMBERS, class: "input" %>
+        </div>
+        <div class="column">
+          <%= f.label :fe, t("recipes.details.fe"), class: "label" %>
+          <%= f.number_field :fe, in: Recipe::NUMBERS, class: "input" %>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="mb-4">
+      <legend class="title is-6 mb-2"><%= t('.time') %></legend>
+      <div class="columns">
+        <div class="column">
+          <%= f.label :time_prep, t(".time_prep"), class: "label" %>
+          <%= f.number_field :time_prep, in: Recipe::NUMBERS, class: "input" %>
+        </div>
+        <div class="column">
+          <%= f.label :time_work, t(".time_work"), class: "label" %>
+          <%= f.number_field :time_work, in: Recipe::NUMBERS, class: "input" %>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="field">
+      <label class="checkbox">
+        <%= f.check_box :freezeable %> <%= t('recipes.details.freezeable') %>
+      </label>
+    </div>
+
+    <%= render "shared/description_field", f: f %>
+
+    <div class="buttons is-right">
+      <%= action_button(:cancel, recipes_path, variant: :form_action, color: :secondary) %>
+      <% submit_label = @recipe.persisted? ? t('.update') : t('.create') %>
+      <%= f.button type: "submit", class: "button is-primary" do %>
+        <%= lucide_icon(@recipe.persisted? ? 'save' : 'plus', class: 'icon-sm') %>
+        <span><%= submit_label %></span>
+      <% end %>
+    </div>
+  </div>
+<% end %>

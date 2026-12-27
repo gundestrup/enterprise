@@ -1,0 +1,14 @@
+<%= content_for :head do %>
+  <%= auto_feed_links_with_styles(rss: feeds_url(format: :xml), atom: feeds_url(format: :atom)) %>
+<% end %>
+
+<%= render layout: "shared/page_header", locals: { icon: "rss", title: t("feeds.index.title") } do %>
+  <% if current_user_admin? %>
+    <%= action_button(:add, new_feed_path, variant: :headline, label: t('feeds.index.new'),
+                      tooltip: t('feeds.index.new_tooltip'), data: { turbo_frame: 'edit_feed_frame' }) %>
+  <% end %>
+<% end %>
+
+<%= turbo_frame_tag 'edit_feed_frame', class: "is-block mb-4" %>
+
+<%= render 'feeds/feeds', feeds: @feeds %>

@@ -1,0 +1,7 @@
+<%= render layout: "shared/page_header", locals: { icon: "carrot", title: @ingredient.name } do %>
+  <%= action_button(:back, ingredients_path, variant: :form_action, color: :secondary) %>
+<% end %>
+
+<div class="box">
+  <%= render "ingredient_details", ingredient: @ingredient %>
+</div>

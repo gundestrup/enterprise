@@ -1,0 +1,28 @@
+<%= render layout: "shared/page_header", locals: { icon: "ruler", title: t("units.index.title") } do %>
+  <% if current_user_admin? %>
+    <%= action_button(:view, deleted_units_path, variant: :headline, label: t('units.index.view_deleted'), tooltip: t('units.index.view_deleted_tooltip'), color: :secondary) %>
+    <%= action_button(:add, new_unit_path, variant: :headline, label: t('units.index.new'), tooltip: t('units.index.new_tooltip'), data: { turbo_frame: 'new_unit' }) %>
+  <% end %>
+<% end %>
+
+<%= turbo_frame_tag 'new_unit', class: "is-block mb-4" %>
+<%= turbo_frame_tag 'edit_unit', class: "is-block mb-4" %>
+
+<div class="table-container">
+  <table class="table is-fullwidth is-hoverable">
+    <thead>
+      <tr>
+        <th scope="col"><%= t('common.name') %></th>
+        <th scope="col"><%= t('common.description') %></th>
+        <% if current_user_admin? %>
+          <th scope="col"><span class="is-sr-only"><%= t('common.actions') %></span></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody id="units-list">
+      <%= render partial: 'unit', collection: @units, as: :unit %>
+    </tbody>
+  </table>
+</div>
+
+<%= render "shared/pagination", pagy: @pagy, item_name: "unit" %>

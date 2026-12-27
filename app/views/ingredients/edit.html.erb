@@ -1,0 +1,6 @@
+<%= render layout: "shared/page_header", locals: { icon: "square-pen", title: t("ingredients.edit.title") } do %>
+  <%= action_button(:view, @ingredient, variant: :form_action, color: :primary) %>
+  <%= action_button(:back, ingredients_path, variant: :form_action, color: :secondary, label: t('ingredients.edit.back')) %>
+<% end %>
+
+<%= render 'form', ingredient: @ingredient %>

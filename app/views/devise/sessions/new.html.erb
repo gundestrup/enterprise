@@ -1,0 +1,33 @@
+<%# A signed-out frame request cannot show this page inside its frame, so Turbo
+    reloads it in full. Keep the message for that reload. %>
+<% if turbo_frame_request? %>
+  <% turbo_page_requires_reload %>
+  <% flash.keep %>
+<% end %>
+
+<div class="columns is-centered">
+  <div class="column is-5">
+    <h1 class="title is-3"><%= page_title t('.sign_in') %></h1>
+
+    <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+      <div class="field">
+        <%= f.label :email, class: "label" %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "input" %>
+      </div>
+      <div class="field">
+        <%= f.label :password, class: "label" %>
+        <%= f.password_field :password, autocomplete: "current-password", class: "input" %>
+      </div>
+      <% if devise_mapping.rememberable? %>
+        <div class="field">
+          <label class="checkbox"><%= f.check_box :remember_me %> <%= t('activerecord.attributes.user.remember_me', default: t("common.remember_me")) %></label>
+        </div>
+      <% end %>
+      <button type="submit" class="button is-primary is-fullwidth">
+        <%= lucide_icon('log-in', class: 'icon-sm') %> <span><%= t('.sign_in') %></span>
+      </button>
+    <% end %>
+
+    <div class="mt-5"><%= render "devise/shared/links" %></div>
+  </div>
+</div>
