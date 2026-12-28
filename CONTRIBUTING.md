@@ -42,11 +42,18 @@ Versions follow [Semantic Versioning](https://semver.org/): the first number goe
 someone who runs the site must do something by hand, the second for new features and the
 third for fixes.
 
-1. Put the new number in `VERSION`.
-2. In `CHANGELOG.md`, move the lines under Unreleased to a heading with the number and the
-   date, and update the links at the bottom. A test checks that the number matches.
+1. Raise the number with `patch`, `minor` or `major`. This changes `VERSION`, and moves the
+   lines under Unreleased in `CHANGELOG.md` to a heading with the number and the date:
+
+   ```bash
+   bin/rails 'version:bump[patch]'
+   ```
+
+2. Commit both files as `chore: release` and the number, and push.
 3. When CI has passed on `main`, publish a GitHub release with the tag `v` and the number,
    such as `v1.0.0`.
+
+`bin/rails version:show` shows the current number.
 
 ## Tests
 

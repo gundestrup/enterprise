@@ -6,6 +6,11 @@ Notable changes to this project, following
 
 ## [Unreleased]
 
+### Added
+
+- `bin/rails 'version:bump[patch]'` (or `minor`, `major`) raises the version and dates the
+  changelog.
+
 ## [1.0.0] - 2026-12-27
 
 The first release of the rebuilt Enterprise, on Rails 8.1 and SQLite. The original Rails 2
