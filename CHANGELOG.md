@@ -6,6 +6,25 @@ Notable changes to this project, following
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-28
+
+### Added
+
+- Cloudflare Turnstile on the sign-up form, on only when `TURNSTILE_SITE_KEY` and
+  `TURNSTILE_SECRET_KEY` are set ([steps](docs/INSTALLATION.md#cloudflare-turnstile)).
+- A hidden field on the sign-up form that catches programs, and limits of 5 sign-ups an hour
+  from one address and 100 a day in all.
+- The cleanup removes accounts that were not confirmed within 31 days. Administrators,
+  disabled accounts and anyone with recipes are kept.
+- `users.disabled_at`: a disabled account cannot sign in, not even after confirming its
+  address again. The migration, which runs when the new version starts, disables the accounts
+  that were never confirmed and are older than 31 days. The import from the original program
+  disables the accounts that were disabled there.
+
+### Changed
+
+- The dashboard button "Cleanup Old Softdeletions" is now "Clean Up Old Records".
+
 ## [1.1.0] - 2026-12-28
 
 ### Added
@@ -246,6 +265,7 @@ and its data can be [moved over](docs/INSTALLATION.md#moving-from-mysql).
 - `bootsnap` 1.27.1 (GHSA-g89x-j74c-fw84).
 - Gem updates for CVE-2026-132825 (Ruby) and GHSA-xw3h-pgr9-3vg7 (Puma).
 
-[Unreleased]: https://github.com/gundestrup/enterprise/compare/v1.1.0...main
+[Unreleased]: https://github.com/gundestrup/enterprise/compare/v1.2.0...main
+[1.2.0]: https://github.com/gundestrup/enterprise/releases/tag/v1.2.0
 [1.1.0]: https://github.com/gundestrup/enterprise/releases/tag/v1.1.0
 [1.0.0]: https://github.com/gundestrup/enterprise/releases/tag/v1.0.0
