@@ -1,6 +1,11 @@
 # Enterprise <a href="https://gundestrup.github.io/flow/"><img align="right" src="https://gundestrup.github.io/flow/assets/badges/part-of-flow.svg?v=2" alt="Part of Flow software" height="40"></a>
 
 [![CI](https://github.com/gundestrup/enterprise/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/gundestrup/enterprise/actions/workflows/ci.yml)
+[![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=gundestrup_enterprise&metric=alert_status)](https://sonarcloud.io/dashboard?id=gundestrup_enterprise)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=gundestrup_enterprise&metric=coverage)](https://sonarcloud.io/dashboard?id=gundestrup_enterprise)
+[![Codecov](https://codecov.io/gh/gundestrup/enterprise/graph/badge.svg)](https://codecov.io/gh/gundestrup/enterprise)
+[![CodeFactor](https://www.codefactor.io/repository/github/gundestrup/enterprise/badge)](https://www.codefactor.io/repository/github/gundestrup/enterprise)
+[![Semgrep](https://img.shields.io/badge/security-Semgrep-informational)](https://semgrep.dev/)
 [![Version](https://img.shields.io/github/v/release/gundestrup/enterprise?label=version)](CHANGELOG.md)
 [![Ruby 3.4](https://img.shields.io/badge/ruby-3.4-cc342d?logo=ruby&logoColor=white)](https://www.ruby-lang.org/)
 [![Rails 8.1](https://img.shields.io/badge/rails-8.1-d30001?logo=rubyonrails&logoColor=white)](https://rubyonrails.org/)

@@ -47,13 +47,30 @@ jobs:
       - name: Gem audit
         run: bin/bundler-audit check --update
 
+  semgrep:
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep:1.182.0@sha256:4a34048c04fef049f71665047f074cffb00cc3d89482f965a5cd151d589237af
+    env:
+      # No token in pull requests from forks and for release tags: see the test job.
+      SCAN: ${{ secrets.SEMGREP_APP_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      # Which rules may stop the build is set in the Semgrep account.
+      - name: Semgrep scan
+        if: env.SCAN == 'true'
+        env:
+          SEMGREP_APP_TOKEN: ${{ secrets.SEMGREP_APP_TOKEN }}
+        run: semgrep ci
+
   test:
     runs-on: ubuntu-latest
     container:
       image: ruby:3.4.13
     env:
       RAILS_ENV: test
-      # Pull requests from forks and release tags have no token, so they skip the scan.
+      # Pull requests from forks and release tags have no token, so they send nothing.
       SCAN: ${{ secrets.SONAR_TOKEN != '' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -73,6 +90,15 @@ jobs:
 
       - name: Tests
         run: bin/rails test
+
+      - name: Send the coverage to Codecov
+        if: env.SCAN == 'true'
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: coverage/.resultset.json
+          disable_search: true
+          fail_ci_if_error: false
 
       # A new version starts a new period of "new code" there.
       - name: Give SonarQube the version

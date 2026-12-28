@@ -92,7 +92,8 @@ bin/ci                                           # everything CI checks
   one. Selenium downloads a matching Chrome driver on first use. For your own
   Chromium set `CHROME_BIN` and `SE_CHROMEDRIVER`.
 - Coverage is written to `coverage/index.html`. CI also sends it to
-  [SonarQube Cloud](https://sonarcloud.io/project/overview?id=gundestrup_enterprise).
+  [SonarQube Cloud](https://sonarcloud.io/project/overview?id=gundestrup_enterprise) and
+  [Codecov](https://codecov.io/gh/gundestrup/enterprise).
 
 ## Translations
 

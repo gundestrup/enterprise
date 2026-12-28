@@ -127,7 +127,7 @@ bin/rails 'version:bump[patch]'  # or minor, major: only for a release, when ask
 ## CI
 
 `.github/workflows/ci.yml` runs Markdown lint, RuboCop, Brakeman, both
-dependency audits, the tests and the browser tests. After the tests it sends the code and its
-coverage to SonarQube Cloud (`sonar-project.properties`).
+dependency audits, Semgrep, the tests and the browser tests. After the tests it sends the code
+and its coverage to SonarQube Cloud (`sonar-project.properties`), and the coverage to Codecov.
 `.github/workflows/release.yml` runs the same for a pushed version tag and then publishes the
 release. Tag only when asked.

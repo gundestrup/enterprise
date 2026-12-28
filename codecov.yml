@@ -1,0 +1,9 @@
+# Shown in Codecov, but never a reason to stop a change.
+coverage:
+  status:
+    project:
+      default:
+        informational: true
+    patch:
+      default:
+        informational: true
