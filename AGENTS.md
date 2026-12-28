@@ -33,6 +33,7 @@ bin/install-hooks.sh      # once per clone: pre-commit and pre-push hooks
 bin/rails db:dump         # copy of the database in storage/dumps/ (real data)
 bin/rails db:backup       # copy in storage/backups/, made before each deploy (real data)
 bin/rails db:dump_anonymized  # same as db:dump, with users made anonymous (read the texts before sharing)
+bin/rails 'version:bump[patch]'  # or minor, major: only for a release, when asked
 ```
 
 ## Testing
@@ -126,3 +127,5 @@ bin/rails db:dump_anonymized  # same as db:dump, with users made anonymous (read
 
 `.github/workflows/ci.yml` runs Markdown lint, RuboCop, Brakeman, both
 dependency audits, the tests and the browser tests.
+`.github/workflows/release.yml` runs the same for a pushed version tag and then publishes the
+release. Tag only when asked.

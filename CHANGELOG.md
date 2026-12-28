@@ -9,7 +9,7 @@ Notable changes to this project, following
 ### Added
 
 - `bin/rails 'version:bump[patch]'` (or `minor`, `major`) raises the version and dates the
-  changelog.
+  changelog. Pushing the tag of the version publishes a GitHub release when all checks pass.
 
 ## [1.0.0] - 2026-12-27
 

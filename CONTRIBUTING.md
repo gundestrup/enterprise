@@ -16,7 +16,7 @@ Contributions are accepted under the project's licence, [AGPL-3.0-or-later](LICE
 | `app/services` | Work across models: cleanup, counters, user deletion |
 | `app/views/shared` | Page header, errors, pagination, flash, navigation |
 | `app/javascript` | Stimulus controllers and Alpine components |
-| `lib` | Data import from MySQL; backups, dumps and anonymised dumps |
+| `lib` | Data import from MySQL; backups, dumps and anonymised dumps; the version |
 | `test` | Minitest, see below |
 
 ## Workflow
@@ -50,8 +50,20 @@ third for fixes.
    ```
 
 2. Commit both files as `chore: release` and the number, and push.
-3. When CI has passed on `main`, publish a GitHub release with the tag `v` and the number,
-   such as `v1.0.0`.
+3. Tag that commit on `main` with `v` and the number, and push the tag:
+
+   ```bash
+   git tag v1.2.0
+   ```
+
+   ```bash
+   git push origin v1.2.0
+   ```
+
+GitHub then checks that the tag, `VERSION` and the changelog agree, runs everything CI
+checks and publishes the release (`.github/workflows/release.yml`). Its notes are the
+changelog of that version. If a check fails, nothing is published: delete the tag, fix the
+problem and tag again. A release does not deploy anything.
 
 `bin/rails version:show` shows the current number.
 
