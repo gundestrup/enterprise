@@ -65,5 +65,7 @@ en:
       remove_admin:
         alert: Could not remove admin rights from %{email}.
         notice: Admin rights removed from %{email}.
+      sign_up_not_verified: We could not check that you are not a program. Please try again.
+      sign_up_refused: Sign-up could not be completed. Leave the hidden field empty and try again.
       too_many_attempts: Too many attempts. Please try again in a few minutes.
       unauthorized: You can only view your own profile.

@@ -66,6 +66,9 @@ class OriginalImportTest < ActiveSupport::TestCase
 
     assert_equal [ true, true ], [ ann.admin?, ann.active_for_authentication? ]
     assert_equal [ false, false ], [ bo.admin?, bo.active_for_authentication? ]
+    bo.confirm
+    assert_not bo.active_for_authentication?, "confirming must not reopen a disabled account"
+    assert_equal [ nil, true ], [ ann.disabled_at, bo.disabled_at.present? ]
     assert_difference("ActionMailer::Base.deliveries.size") { User.send_reset_password_instructions(email: ann.email) }
   end
 

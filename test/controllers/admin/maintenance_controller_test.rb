@@ -12,7 +12,7 @@ class Admin::MaintenanceControllerTest < ActionDispatch::IntegrationTest
 
     post admin_cleanup_path
 
-    assert_redirected_with admin_root_path, notice: "Records deleted over 30 days ago have been removed."
+    assert_redirected_with admin_root_path, notice: "Old deleted records and unconfirmed accounts have been removed."
     assert_not Category.unscoped.exists?(old.id)
     assert Category.unscoped.exists?(recent.id)
   end

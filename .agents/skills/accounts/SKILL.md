@@ -42,6 +42,10 @@ changed nothing.
   be restored: ask `Recipe.unscoped`. `Users::DeletionService` moves or removes them
   first; use it, not `user.destroy`.
 - `SiteSetting.allow_signups?` closes both the sign-up page and its form.
+- Sign-up is guarded in `Users::RegistrationsController`: a hidden `website` field,
+  `Turnstile` (only with both keys) and two rate limits, the site-wide one last.
+- `User.delete_unconfirmed` runs with the cleanup. A disabled account (`disabled_at`) is
+  kept by it and cannot sign in.
 - `UsersController#create` never shows or mails a password. The new user chooses one
   through the reset link.
 - Never permit `role` from a form. `make_admin` and `remove_admin` are separate actions.
@@ -72,7 +76,7 @@ Read-only checks first, in `bin/rails console`:
 
 ```ruby
 user = User.find_by(email: "you@example.com")
-user&.slice(:confirmed_at, :locked_at, :failed_attempts, :role)
+user&.slice(:confirmed_at, :disabled_at, :locked_at, :failed_attempts, :role)
 ```
 
 `user.confirm` and `user.unlock_access!` solve the first two.

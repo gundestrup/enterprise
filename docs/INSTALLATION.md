@@ -113,6 +113,7 @@ in `storage/`.
 | `SMTP_ADDRESS` | Mail server | `localhost:25` |
 | `SMTP_PORT` | Mail server port. 465 is encrypted from the start, other ports with STARTTLS when offered | 587 |
 | `SMTP_USERNAME`, `SMTP_PASSWORD` | Mail server login, if needed | |
+| `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | [Cloudflare Turnstile](#cloudflare-turnstile) on the sign-up form; on when both are set | |
 | `MAX_UPLOAD_MB` | Largest picture in a description, in whole megabytes. A proxy in front can have a lower limit of its own | 10 |
 | `SEED_LANGUAGE` | Language of the [first records](#first-records) of a new database: `en`, `da` or `none` | `en` |
 | `IMPORT_FILE` | The file for [moving from the original program](#moving-from-mysql). `FILE=` in the command wins | `storage/original.sqlite` |
@@ -171,6 +172,21 @@ DNS):
 
 For another service, use its address, port and login, and add the SPF and DKIM records
 it gives you to the DNS. Replies need an MX record, which sending does not.
+
+### Cloudflare Turnstile
+
+Optional. It tells people from programs on the sign-up form, and is only of use when sign-up
+is open. It needs no Cloudflare proxy in front of the site.
+
+1. In the Cloudflare dashboard, add a Turnstile widget for your domain.
+2. Put its two keys in `.env.local` as `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`.
+3. Deploy or restart.
+
+Cloudflare then receives the visitor's IP address and browser details when the sign-up form
+is used; the form says so. No account is created while Cloudflare cannot be asked.
+
+Without keys the form still has a hidden field that catches programs, and sign-ups are
+limited to 5 an hour from one address and 100 a day in all.
 
 ### Docker
 
@@ -292,23 +308,28 @@ written, and its size on the dashboard stays empty.
 
 ### Scheduled cleanup
 
-To remove records deleted more than 30 days ago every week, and update the
-statistics SQLite uses to choose indexes, let the host's scheduler run:
+The cleanup permanently removes records deleted more than 30 days ago and accounts not
+confirmed within 31 days, and updates the statistics SQLite uses to choose indexes. Nothing
+runs it by itself. It is a button on the dashboard, and a command for the host's scheduler:
 
 ```bash
 bin/rails maintenance:cleanup_old_deletions
 ```
 
 With Docker: `docker exec enterprise ./bin/rails maintenance:cleanup_old_deletions`.
-With Kamal: `bin/kamal cleanup` from your machine; nothing on the server runs it on
-a schedule yet.
+With Kamal: `bin/kamal cleanup` from your machine, or every night from the server's crontab
+(`crontab -e`), where `enterprise` is your `SERVICE`:
+
+```text
+30 3 * * * docker exec $(docker ps -qf label=service=enterprise -f label=role=web | head -1) bin/rails maintenance:cleanup_old_deletions
+```
 
 ## Maintenance
 
 | Task | Command |
 | ---- | ------- |
 | Recalculate counters | `bin/rails maintenance:update_counters` |
-| Remove old deleted records, update SQLite's statistics | `bin/rails maintenance:cleanup_old_deletions` |
+| Remove old deleted records and unconfirmed accounts, update SQLite's statistics | `bin/rails maintenance:cleanup_old_deletions` |
 | Regenerate slugs | `bin/rails maintenance:regenerate_slugs:all` |
 | Rebuild the search index | `bin/rails runner Recipe.reindex_all` |
 | Set a user's password | `bin/rails db:set_password EMAIL=you@example.com` |

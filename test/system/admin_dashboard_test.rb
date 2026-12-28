@@ -13,10 +13,10 @@ class AdminDashboardTest < ApplicationSystemTestCase
     old.destroy
     old.update_columns(deleted_at: 40.days.ago)
 
-    dismiss_confirm { click_button "Cleanup Old Softdeletions" }
+    dismiss_confirm { click_button "Clean Up Old Records" }
     assert Recipe.unscoped.exists?(old.id)
 
-    accept_confirm { click_button "Cleanup Old Softdeletions" }
+    accept_confirm { click_button "Clean Up Old Records" }
     assert_text "have been removed."
     assert_not Recipe.unscoped.exists?(old.id)
 

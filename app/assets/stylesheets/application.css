@@ -144,3 +144,10 @@ trix-editor.textarea {
 /* Add-ingredient toggle: a button, so hide the default disclosure marker. */
 #new-ingredient > summary { list-style: none; }
 #new-ingredient > summary::-webkit-details-marker { display: none; }
+
+/* A field that only programs fill in (sign-up). Off the screen rather than hidden,
+   which some of them notice. */
+.leave-empty {
+  position: absolute;
+  left: -100vw;
+}

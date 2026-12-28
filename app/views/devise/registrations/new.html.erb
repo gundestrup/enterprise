@@ -1,9 +1,22 @@
+<% if Turnstile.enabled? %>
+  <%# The widget is only found on a page loaded in full, which also gets this page's
+      Content Security Policy. So this page and its form skip Turbo. %>
+  <% content_for :head do %>
+    <meta name="turbo-visit-control" content="reload">
+    <%= javascript_include_tag Turnstile::SCRIPT_URL, async: true, defer: true %>
+  <% end %>
+<% end %>
+
 <div class="columns is-centered">
   <div class="column is-5">
     <h1 class="title is-3"><%= page_title t('.sign_up') %></h1>
 
-    <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+    <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { data: { turbo: (false if Turnstile.enabled?) } }) do |f| %>
       <%= render "devise/shared/error_messages", resource: resource %>
+      <div class="leave-empty" aria-hidden="true">
+        <%= label_tag :website, t(".leave_empty") %>
+        <%= text_field_tag :website, nil, tabindex: -1, autocomplete: "off" %>
+      </div>
       <div class="field">
         <%= f.label :email, class: "label" %>
         <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "input" %>
@@ -23,6 +36,10 @@
         <%= f.label :password_confirmation, class: "label" %>
         <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "input" %>
       </div>
+      <% if Turnstile.enabled? %>
+        <div class="field cf-turnstile" data-sitekey="<%= Turnstile.site_key %>" data-language="<%= I18n.locale %>"></div>
+        <p class="help mb-3"><%= t(".turnstile_notice") %></p>
+      <% end %>
       <button type="submit" class="button is-primary is-fullwidth">
         <%= lucide_icon('user-plus', class: 'icon-sm') %> <span><%= t('.sign_up') %></span>
       </button>

@@ -7,7 +7,7 @@
   service = setting.("SERVICE", "enterprise")
   host = setting.("APP_HOST", "app.example.invalid")
   extra_hosts = setting.("ALLOWED_HOSTS").split(",").map(&:strip).reject(&:empty?)
-  optional = %w[DEFAULT_FROM_EMAIL SMTP_ADDRESS SMTP_PORT SMTP_USERNAME MAX_UPLOAD_MB SEED_LANGUAGE RAILS_LOG_LEVEL RAILS_MAX_THREADS].reject { |key| setting.(key).empty? }
+  optional = %w[DEFAULT_FROM_EMAIL SMTP_ADDRESS SMTP_PORT SMTP_USERNAME TURNSTILE_SITE_KEY MAX_UPLOAD_MB SEED_LANGUAGE RAILS_LOG_LEVEL RAILS_MAX_THREADS].reject { |key| setting.(key).empty? }
 %>
 service: <%= service %>
 image: <%= service %>
@@ -42,6 +42,9 @@ env:
     - SECRET_KEY_BASE
 <% unless setting.("SMTP_PASSWORD").empty? %>
     - SMTP_PASSWORD
+<% end %>
+<% unless setting.("TURNSTILE_SECRET_KEY").empty? %>
+    - TURNSTILE_SECRET_KEY
 <% end %>
   clear:
     FORCE_SSL: <%= setting.("FORCE_SSL", "true").to_json %>

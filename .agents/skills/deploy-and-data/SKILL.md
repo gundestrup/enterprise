@@ -73,8 +73,8 @@ bin/rails maintenance:update_counters
 bin/rails runner Recipe.reindex_all
 ```
 
-`maintenance:cleanup_old_deletions` removes records deleted more than 30 days ago **for
-good**. `maintenance:regenerate_slugs:all` changes the public address of every record
+`maintenance:cleanup_old_deletions` removes records deleted more than 30 days ago, and
+accounts not confirmed within 31 days, **for good**. `maintenance:regenerate_slugs:all` changes the public address of every record
 whose slug does not follow its name ([records](../records/SKILL.md#slugs)).
 
 ## Updating gems

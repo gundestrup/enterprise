@@ -1,0 +1,9 @@
+---
+da:
+  devise:
+    failure:
+      disabled: Denne konto er deaktiveret.
+    registrations:
+      new:
+        leave_empty: Lad feltet være tomt
+        turnstile_notice: Cloudflare Turnstile tjekker, at du ikke er et program. Cloudflare modtager da din IP-adresse og oplysninger om din browser.

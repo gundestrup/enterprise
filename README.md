@@ -19,6 +19,7 @@ Rails 8.1 app on SQLite, using Hotwire, Bulma and a little Alpine.js.
 - Search in names, descriptions and ingredients, also inside compound words.
 - Deleted records can be restored before they are removed for good.
 - Accounts with e-mail confirmation, and administrators who manage the content.
+- Protection against false sign-ups, with Cloudflare Turnstile as an option.
 - English and Danish, chosen by the browser's language or with a flag in the menu.
 - RSS and Atom list of feeds, light, dark and LCARS themes, and a button that
   keeps the screen on while cooking.

@@ -26,8 +26,8 @@ da:
       database_maintenance_card:
         all: Kør alle opgaver
         all_confirm: Det kører oprydning, opdaterer tællere og genskaber slugs. Fortsæt?
-        cleanup: Ryd op i gamle slettede poster
-        cleanup_confirm: Er du sikker på, at du vil rydde op i gamle slettede poster?
+        cleanup: Ryd op i gamle poster
+        cleanup_confirm: Det fjerner permanent poster slettet for over 30 dage siden og konti, der ikke er bekræftet inden for 31 dage. Vil du fortsætte?
         counters: Opdatér tællere
         counters_confirm: Det genberegner alle tællere. Fortsæt?
         intro: Kør oprydning og optimering uden at forlade siden.
@@ -224,7 +224,7 @@ da:
   flash:
     admin:
       all_done: Oprydning, tællere og slugs er opdateret.
-      cleanup_done: Poster slettet for over 30 dage siden er fjernet.
+      cleanup_done: Gamle slettede poster og ubekræftede konti er fjernet.
       counters_updated: Tællerne er opdateret.
       failed: Opgaven mislykkedes. Se i logfilerne.
       logs_truncated: Logfilerne er tømt.

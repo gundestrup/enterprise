@@ -5,9 +5,9 @@ namespace :maintenance do
     puts "Counter caches updated."
   end
 
-  desc "Permanently delete soft-deleted records older than 30 days"
+  desc "Permanently delete records soft-deleted over 30 days ago, and accounts not confirmed in 31 days"
   task cleanup_old_deletions: :environment do
-    Admin::Cleanup.call.each { |name, count| puts "Removed #{count} old soft-deleted #{name}" }
+    Admin::Cleanup.call.each { |name, count| puts "Removed #{count} old #{name}" }
   end
 
   namespace :regenerate_slugs do

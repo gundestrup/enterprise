@@ -93,8 +93,7 @@ class OriginalImport
 
   # Old passwords are SHA-1 digests Devise cannot check, so every account gets a
   # random one; set a new one with "bin/rails db:set_password". Accounts that
-  # were disabled stay unconfirmed, which keeps them from signing in. Existing
-  # accounts are left alone.
+  # were disabled stay disabled. Existing accounts are left alone.
   # @return [Array<User>] in the old order
   def import_users
     # The only old role is administrator.
@@ -108,7 +107,8 @@ class OriginalImport
   def old_user(row, admin:)
     user = User.new(email: row["email"], login: row["login"], name: row["name"].presence || row["login"],
       password: SecureRandom.base58(24), role: admin ? :admin : :standard,
-      confirmed_at: (time(row["activated_at"]) if row["enabled"] == "1"), **times(row))
+      confirmed_at: (time(row["activated_at"]) if row["enabled"] == "1"),
+      disabled_at: (Time.current unless row["enabled"] == "1"), **times(row))
     user.skip_confirmation_notification!
     user
   end

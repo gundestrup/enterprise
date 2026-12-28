@@ -1,5 +1,6 @@
 module Admin
-  # Permanently removes records that were soft deleted more than 30 days ago.
+  # Permanently removes records that were soft deleted more than 30 days ago, and
+  # accounts that were not confirmed in time.
   # Then updates the row statistics SQLite uses to choose indexes.
   # Used by the cleanup job and the maintenance rake task.
   class Cleanup
@@ -10,6 +11,7 @@ module Admin
         count = model.unscoped.deleted.where(deleted_at: ...30.days.ago).to_a.count(&:permanent_delete)
         [ model.model_name.plural.to_sym, count ]
       end
+      removed[:users] = User.delete_unconfirmed
       update_query_statistics
       removed
     end

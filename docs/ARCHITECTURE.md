@@ -236,7 +236,13 @@ Views show the links with `shared/_pagination`. Do not use legacy Kaminari APIs 
 there are log files, their sizes, runs the maintenance tasks and turns public sign-up on or off
 (`SiteSetting`). The tasks run in the request. `CleanupJob` wraps
 `Admin::Cleanup` and e-mails the administrators; its mails go through the
-default in-memory queue, which a restart empties.
+default in-memory queue, which a restart empties. The cleanup also runs
+`User.delete_unconfirmed`, which leaves administrators, disabled accounts and owners of
+recipes alone.
+
+The sign-up form has a hidden field, rate limits and, when its keys are set, Cloudflare
+Turnstile (`app/services/turnstile.rb`). Only that page's Content Security Policy allows
+Cloudflare, so the page is loaded without Turbo.
 
 `Users::DeletionService` deletes a user, after moving or permanently deleting
 their recipes. It saves recipes one by one so the stored counts follow.

@@ -26,8 +26,8 @@ en:
       database_maintenance_card:
         all: Run All Tasks
         all_confirm: This will run cleanup, update counters, and regenerate slugs. Continue?
-        cleanup: Cleanup Old Softdeletions
-        cleanup_confirm: Are you sure you want to clean up old deletions?
+        cleanup: Clean Up Old Records
+        cleanup_confirm: This permanently removes records deleted over 30 days ago, and accounts not confirmed within 31 days. Continue?
         counters: Update Counter Caches
         counters_confirm: This will recalculate all counter caches. Continue?
         intro: Run cleanup and optimisation tasks without leaving the dashboard.
@@ -224,7 +224,7 @@ en:
   flash:
     admin:
       all_done: Cleanup, counter caches, and slugs have been updated successfully.
-      cleanup_done: Records deleted over 30 days ago have been removed.
+      cleanup_done: Old deleted records and unconfirmed accounts have been removed.
       counters_updated: Counter caches have been updated successfully.
       failed: The task failed. Please check the logs.
       logs_truncated: Log files have been truncated successfully.

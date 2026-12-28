@@ -65,5 +65,7 @@ da:
       remove_admin:
         alert: Administratorrettighederne kunne ikke fjernes fra %{email}.
         notice: "%{email} er ikke længere administrator."
+      sign_up_not_verified: Vi kunne ikke bekræfte, at du ikke er et program. Prøv igen.
+      sign_up_refused: Oprettelsen kunne ikke gennemføres. Lad det skjulte felt være tomt, og prøv igen.
       too_many_attempts: For mange forsøg. Prøv igen om et par minutter.
       unauthorized: Du kan kun se din egen profil.
