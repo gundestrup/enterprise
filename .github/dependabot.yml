@@ -1,0 +1,23 @@
+# Suggests newer versions in pull requests, which CI checks. Nothing is merged by itself, and
+# security fixes come at once. By hand: Ruby, Alpine and Bulma (docs/DEPENDENCIES.md).
+version: 2
+updates:
+  - package-ecosystem: bundler
+    directory: /
+    schedule:
+      interval: weekly
+    # A harmful release is often found and withdrawn within days.
+    cooldown:
+      default-days: 7
+    groups:
+      small-updates:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]

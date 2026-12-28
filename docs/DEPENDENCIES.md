@@ -99,6 +99,10 @@ For Alpine, run `bin/importmap pin @alpinejs/csp@<version>`, which downloads it
 to `vendor/javascript`. For Bulma, replace
 `vendor/assets/stylesheets/bulma.min.css` with the file from a release.
 
+Dependabot suggests newer gems and GitHub Actions once a week in pull requests
+(`.github/dependabot.yml`), and security fixes at once.
+
 After an update run `bin/ci`, update this page and record notable changes in the
 [changelog](../CHANGELOG.md). A new Ruby version goes in `.ruby-version`,
-`Gemfile`, `Dockerfile` and the CI workflow.
+`Gemfile`, `Dockerfile` and the CI workflow. `test/lib/documentation_test.rb` fails when
+this list of gems, or a Ruby or Rails version in the documentation, is not up to date.
