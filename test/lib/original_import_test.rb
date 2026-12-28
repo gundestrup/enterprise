@@ -2,10 +2,9 @@
 
 require "test_helper"
 
-# A made-up database in the layout of the original program. A second SQLite file
-# stands in for MySQL.
+# A made-up database in the layout that DBeaver gives the original program's.
 class OriginalImportTest < ActiveSupport::TestCase
-  MADE = "'2012-05-01 10:00:00'"
+  MADE = "'2012-05-01 10:00:00.0'"
 
   setup do
     @path = Rails.root.join("tmp/original_source_#{Process.pid}.sqlite3")
@@ -29,7 +28,7 @@ class OriginalImportTest < ActiveSupport::TestCase
       INSERT INTO units VALUES (106, 'g.', 'gram', 0, 1, 1, #{MADE}, #{MADE}), (999, 'dl.', 'deciliter', 0, 1, 1, #{MADE}, #{MADE});
       CREATE TABLE recipes (id INTEGER PRIMARY KEY, title TEXT, description TEXT, category_id INTEGER, created_at DATETIME,
         updated_at DATETIME, kj INTEGER, fe INTEGER, kcal INTEGER, time_prep INTEGER, time_work INTEGER, freezeable BOOLEAN);
-      INSERT INTO recipes VALUES (5, 'Porridge', 'Stir it', 9, #{MADE}, '2013-01-02 03:04:05', NULL, NULL, 250, 5, 10, 1),
+      INSERT INTO recipes VALUES (5, 'Porridge', 'Stir it', 9, #{MADE}, '2013-01-02 03:04:05.0', NULL, NULL, 250, 5, 10, 1),
         (12, 'Øllebrød', '<p>Old bread</p>', 10, #{MADE}, #{MADE}, NULL, NULL, NULL, NULL, NULL, 0);
       CREATE TABLE meals (id INTEGER PRIMARY KEY, recipe_id INTEGER, quantity TEXT, ingredience_id INTEGER, unit_id INTEGER);
       INSERT INTO meals VALUES (1, 5, '200', 4, 106), (2, 5, '1,5', 7, 999), (3, 12, '1', 6, 106);
@@ -44,7 +43,6 @@ class OriginalImportTest < ActiveSupport::TestCase
 
   def after_teardown
     super
-    MysqlImport::Source.remove_connection
     FileUtils.rm_f(Dir.glob("#{@path}*"))
   end
 
@@ -71,18 +69,28 @@ class OriginalImportTest < ActiveSupport::TestCase
     assert_difference("ActionMailer::Base.deliveries.size") { User.send_reset_password_instructions(email: ann.email) }
   end
 
-  test "adds two lines of one ingredient together and skips one in another unit" do
+  test "keeps amounts that do not fit one line and one number in the recipe's text" do
     write_source <<~SQL
-      INSERT INTO ingrediences VALUES (8, ' flour', '', NULL, #{MADE}, #{MADE});
-      INSERT INTO meals VALUES (4, 5, '1/2', 8, 106), (5, 5, '3', 4, 999);
+      INSERT INTO ingrediences VALUES (8, ' flour', '', NULL, #{MADE}, #{MADE}), (9, 'Eggs & <b>', '', NULL, #{MADE}, #{MADE});
+      INSERT INTO meals VALUES (4, 5, '1/2', 8, 106), (5, 5, '3', 4, 999), (6, 5, '1-2', 9, 106);
     SQL
     warnings = import[:warnings]
+    porridge = Recipe.find(5)
 
-    assert_equal [ [ "Flour", "g.", "200.5" ], [ "Milk", "dl.", "1.5" ] ],
-      Recipe.find(5).meals.map { [ it.ingredient.name, it.unit.name, it.quantity ] }.sort
+    assert_equal [ [ "Eggs & <b>", "g.", "1.0" ], [ "Flour", "g.", "200.5" ], [ "Milk", "dl.", "1.5" ] ],
+      porridge.meals.map { [ it.ingredient.name, it.unit.name, it.quantity ] }.sort
     assert_equal 1, Ingredient.where(name: "flour").count
-    assert_includes warnings, "Added together two lines: Porridge: Flour"
-    assert_includes warnings, "Skipped line 4: Porridge already has Flour in another unit"
+    assert_equal "Stir it\n\nFlour: 200 g. + 1/2 g. + 3 dl.\nEggs & <b>: 1-2 g.", porridge.description.to_plain_text
+    assert_equal Time.utc(2013, 1, 2, 3, 4, 5), porridge.updated_at
+    assert_includes warnings, 'Old amounts added to the text of "Porridge": Flour: 200 g. + 1/2 g. + 3 dl.; Eggs & <b>: 1-2 g.'
+  end
+
+  test "keeps the stored counts right" do
+    import
+
+    assert_equal [ 2, 2 ], Recipe.find(5).values_at(:ingredients_count, :ingredients_active_count)
+    assert_equal [ 1, 1 ], Ingredient.find(4).values_at(:recipes_count, :recipes_active_count)
+    assert_equal 1, Category.find_by!(name: "Supper").recipes_count
   end
 
   test "reads quantities the way people wrote them" do
@@ -90,7 +98,7 @@ class OriginalImportTest < ActiveSupport::TestCase
   end
 
   test "says what it leaves behind" do
-    assert_equal [ "Not imported: movies (1 rows)", "Skipped line 2: Øllebrød: unknown ingredient 6, g." ], import[:warnings].sort
+    assert_equal [ "Not imported: movies (1 rows)", %(Skipped an ingredient of "Øllebrød": 1 g. unknown ingredient 6) ], import[:warnings].sort
   end
 
   test "a dry run saves nothing" do
@@ -101,13 +109,23 @@ class OriginalImportTest < ActiveSupport::TestCase
   test "refuses a database that already has data" do
     create_category
 
-    assert_match "already has: categories", assert_raises(RuntimeError) { import }.message
+    assert_match "already has: categories", assert_raises(ArgumentError) { import }.message
+  end
+
+  test "refuses a file that is not the whole database" do
+    write_source "DROP TABLE meals; DROP TABLE permissions;"
+    assert_match "missing: meals, permissions", assert_raises(ArgumentError) { import }.message
+
+    @path.write("MySQL dump" * 100)
+    assert_equal "This is not a SQLite file", assert_raises(ArgumentError) { import }.message
+    @path.delete
+    assert_match "There is no file", assert_raises(ArgumentError) { import }.message
   end
 
   private
 
   def import(**)
-    MysqlImport.call("sqlite3:#{@path}", **)
+    OriginalImport.new(@path).call(**)
   end
 
   def write_source(sql)

@@ -11,6 +11,19 @@ Notable changes to this project, following
 - `bin/rails 'version:bump[patch]'` (or `minor`, `major`) raises the version and dates the
   changelog. Pushing the tag of the version publishes a GitHub release when all checks pass.
 
+### Changed
+
+- Moving from the original program needs no MySQL connection: copy its database to a SQLite
+  file with DBeaver, then run `bin/rails db:import_original FILE=storage/original.sqlite`
+  ([steps](docs/INSTALLATION.md#moving-from-mysql)).
+- The import adds old amounts that do not fit one line and one number, such as "1-2" or the
+  same ingredient in two units, to the recipe's text. A second unit was dropped before.
+
+### Removed
+
+- `bin/rails db:import_mysql`, with the `mysql2` gem, and with it the import from a MySQL
+  database that has today's tables. Version 1.0.0 still has it.
+
 ## [1.0.0] - 2026-12-27
 
 The first release of the rebuilt Enterprise, on Rails 8.1 and SQLite. The original Rails 2

@@ -61,8 +61,8 @@ A rollback brings back the code, not the data. To restore the data, follow
 - Do not copy a `.sqlite3` file while the app runs: recent changes are in the `-wal` file.
   Use `db:dump`, or `.backup` in the `sqlite3` command.
 - `.dockerignore` must keep `storage/`, `.env*` and the keys out of the image.
-- `db:import_mysql` needs an empty database (`SEED_LANGUAGE=none`). It takes `DRY_RUN=1`
-  only for the original program's database.
+- `db:import_original FILE=storage/original.sqlite` fills an empty database from a SQLite copy of the
+  original program's; `DRY_RUN=1` saves nothing. The file holds real users: never commit it.
 
 ## After changing data by hand
 

@@ -1,15 +1,13 @@
-# Imports the MySQL database of the original program (Rails 2, migration 26) into an
-# empty SQLite database. The old database is only read.
+# Imports the database of the original program (Rails 2, migration 26) into an empty one,
+# from a SQLite file that DBeaver made of the MySQL database. The file is only read.
 class OriginalImport
   include ActionView::Helpers::TextHelper
 
   TARGETS = [ Recipe, Ingredient, Category, Unit, Meal, Feed ].freeze
   IGNORED = %w[schema_migrations schema_info sessions roles permissions].freeze
   IMPORTED = %w[users recipes ingrediences categories units meals feeds].freeze
-
-  def self.original?(connection)
-    connection.table_exists?("ingrediences") && connection.column_exists?("ingrediences", "title")
-  end
+  # A whole or decimal number, or a fraction: what an amount can hold without loss.
+  NUMBER = %r{\A\d+([.,]\d+)?\z|\A\d+\s*/\s*[1-9]\d*\z}
 
   # "1,5" and "1/2" are numbers; "2-3" keeps the lower one.
   # @return [Float]
@@ -20,8 +18,12 @@ class OriginalImport
     value[/\d+(\.\d+)?/].to_f
   end
 
-  def initialize(connection)
-    @connection = connection
+  # @param path [String, Pathname] the SQLite file
+  def initialize(path)
+    path = File.expand_path(path)
+    raise ArgumentError, "There is no file #{path}" unless File.file?(path)
+
+    @source = SQLite3::Database.new(path, readonly: true, results_as_hash: true)
     @warnings = []
     @saved = []
   end
@@ -31,8 +33,11 @@ class OriginalImport
   # @param dry_run [Boolean] do everything, then roll back
   # @return [Hash] counts per model and the warnings
   def call(owner: nil, dry_run: false)
+    missing = IMPORTED + [ "permissions" ] - tables
+    raise ArgumentError, "Not the whole database of the original program; missing: #{missing.join(', ')}" if missing.any?
+
     used = TARGETS.select { it.unscoped.exists? }
-    raise "The database already has: #{used.map { it.model_name.plural }.join(', ')}" if used.any?
+    raise ArgumentError, "The database already has: #{used.map { it.model_name.plural }.join(', ')}" if used.any?
 
     left_behind
     counts = nil
@@ -42,32 +47,29 @@ class OriginalImport
       raise ActiveRecord::Rollback if dry_run
     end
     { counts:, warnings: @warnings }
+  ensure
+    @source.close
   end
 
   private
 
+  def tables
+    @source.execute("SELECT name FROM sqlite_master WHERE type = 'table'").map { it["name"] }
+  rescue SQLite3::NotADatabaseException
+    raise ArgumentError, "This is not a SQLite file"
+  end
+
   def left_behind
-    (@connection.tables - IMPORTED - IGNORED).each do |table|
-      count = @connection.select_value("SELECT COUNT(*) FROM #{@connection.quote_table_name(table)}").to_i
+    (tables - IMPORTED - IGNORED).each do |table|
+      count = @source.get_first_value("SELECT COUNT(*) FROM \"#{table.gsub('"', '""')}\"")
       @warnings << "Not imported: #{table} (#{count} rows)" if count.positive?
     end
   end
 
   # @return [Array<Hash>] the rows with every value as a String, or nil
   def rows(table)
-    (@rows ||= {})[table] ||= @connection
-      .select_all("SELECT * FROM #{@connection.quote_table_name(table)} ORDER BY id")
-      .map { |row| row.transform_values { text(it) } }
-  end
-
-  def text(value)
-    case value
-    when nil then nil
-    when true then "1"
-    when false then "0"
-    when Time, DateTime then value.to_time.utc.strftime("%F %T.%6N")
-    else value.to_s
-    end
+    (@rows ||= {})[table] ||= @source.execute("SELECT * FROM #{table} ORDER BY id")
+      .map { |row| row.transform_values { it&.to_s } }
   end
 
   def import(owner)
@@ -150,29 +152,41 @@ class OriginalImport
     end
   end
 
+  # A recipe has one line per ingredient, with a number. When that cannot hold what the
+  # old recipe said, such as "1-2" or a second line in another unit, the old amounts are
+  # added to its text.
   def import_meals(recipes, ingredients, units)
-    sources = rows("recipes").index_by { it["id"] }
-    meals = {}
-    rows("meals").each_with_index do |row, index|
-      recipe, ingredient, unit = recipes[row["recipe_id"]], ingredients[row["ingredience_id"]], units[row["unit_id"]]
-      unless recipe && ingredient && unit
-        @warnings << "Skipped line #{index}: #{recipe&.name}: #{ingredient&.name || "unknown ingredient #{row['ingredience_id']}"}, " \
-          "#{unit&.name || "unknown unit #{row['unit_id']}"}"
-        next
-      end
+    times = rows("recipes").to_h { [ recipes[it["id"]], times(it) ] }
+    old_amounts = Hash.new { |hash, recipe| hash[recipe] = [] }
 
-      quantity = self.class.quantity(row["quantity"])
-      if (twin = meals[[ recipe.id, ingredient.id ]])
-        if twin.unit_id == unit.id
-          twin.update_columns(quantity: (twin.quantity.to_f + quantity).round(2).to_s)
-          @warnings << "Added together two lines: #{recipe.name}: #{ingredient.name}"
-        else
-          @warnings << "Skipped line #{index}: #{recipe.name} already has #{ingredient.name} in another unit"
-        end
-        next
-      end
-      meals[[ recipe.id, ingredient.id ]] = save(Meal.new(recipe:, ingredient:, unit:, quantity:, **times(sources[row["recipe_id"]])))
+    meal_lines(recipes, ingredients, units).group_by { it.values_at(:recipe, :ingredient) }.each do |(recipe, ingredient), lines|
+      unit = lines.first[:unit]
+      quantity = lines.select { it[:unit] == unit }.sum { self.class.quantity(it[:quantity]) }.round(2)
+      save(Meal.new(recipe:, ingredient:, unit:, quantity:, **times[recipe]))
+      next if lines.one? && lines.first[:quantity].match?(NUMBER)
+
+      old_amounts[recipe] << "#{ingredient.name}: #{lines.map { "#{it[:quantity]} #{it[:unit].name}".strip }.join(' + ')}"
     end
+    old_amounts.each { |recipe, amounts| add_to_text(recipe, amounts) }
+  end
+
+  def meal_lines(recipes, ingredients, units)
+    rows("meals").filter_map do |row|
+      line = { recipe: recipes[row["recipe_id"]], ingredient: ingredients[row["ingredience_id"]],
+        unit: units[row["unit_id"]], quantity: row["quantity"].to_s.squish }
+      next line if line.values.all?
+
+      @warnings << "Skipped an ingredient of \"#{line[:recipe]&.name || "unknown recipe #{row['recipe_id']}"}\": " \
+        "#{line[:quantity]} #{line[:unit]&.name || "unknown unit #{row['unit_id']}"} " \
+        "#{line[:ingredient]&.name || "unknown ingredient #{row['ingredience_id']}"}"
+      nil
+    end
+  end
+
+  def add_to_text(recipe, amounts)
+    recipe.description = "#{recipe.description&.body&.to_html}#{tag.p(safe_join(amounts, tag.br))}"
+    recipe.save!(validate: false)
+    @warnings << "Old amounts added to the text of \"#{recipe.name}\": #{amounts.join('; ')}"
   end
 
   def import_feeds

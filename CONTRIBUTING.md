@@ -16,7 +16,7 @@ Contributions are accepted under the project's licence, [AGPL-3.0-or-later](LICE
 | `app/services` | Work across models: cleanup, counters, user deletion |
 | `app/views/shared` | Page header, errors, pagination, flash, navigation |
 | `app/javascript` | Stimulus controllers and Alpine components |
-| `lib` | Data import from MySQL; backups, dumps and anonymised dumps; the version |
+| `lib` | Import from the original program; backups, dumps and anonymised dumps; the version |
 | `test` | Minitest, see below |
 
 ## Workflow

@@ -1,6 +1,9 @@
 namespace :db do
-  # Runs an import with OWNER and DRY_RUN, and reports what it did.
-  import = lambda do |&run|
+  desc "Fill an empty database from the original program's (FILE=storage/original.sqlite; OWNER=email owns the recipes, DRY_RUN=1 changes nothing)"
+  task :import_original do
+    ENV["SEED_LANGUAGE"] = "none" # a database made here must stay empty
+    Rake::Task["db:prepare"].invoke
+    Rake::Task["environment"].invoke
     email = ENV["OWNER"].presence
     dry_run = ENV["DRY_RUN"] == "1"
     result = nil
@@ -8,18 +11,15 @@ namespace :db do
       owner = email && (User.find_by(email: email) || User.create!(email: email, name: email.split("@").first,
         password: (dry_run || !$stdin.tty?) ? SecureRandom.base58(24) : $stdin.getpass("New password for #{email}: "),
         role: :admin, confirmed_at: Time.current))
-      result = run.call(owner:, dry_run:)
+      result = OriginalImport.new(ENV.fetch("FILE")).call(owner:, dry_run:)
       # A dry run also removes the owner created above.
       raise ActiveRecord::Rollback if dry_run
     end
     puts "Dry run, nothing saved." if dry_run
     result[:counts].each { |name, count| puts "#{count.to_s.rjust(6)}  #{name}" }
     result[:warnings].each { puts "  #{it}" }
-  end
-
-  desc "Fill an empty SQLite database from an old MySQL one (MYSQL_URL=mysql2://user:password@host/database; for the original program OWNER=email owns the recipes and DRY_RUN=1 changes nothing)"
-  task import_mysql: :environment do
-    import.call { |**options| MysqlImport.call(ENV.fetch("MYSQL_URL"), **options) }
+  rescue ArgumentError, KeyError => error
+    abort error.message
   end
 
   desc "Set a user's password, asked for on the terminal (EMAIL=address)"

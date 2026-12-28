@@ -63,9 +63,6 @@ updating it.
 `brakeman` and `bundler-audit` are tools that are not shipped with the app; read
 their licences before redistributing them.
 
-The optional group `import` has `mysql2` (MIT), only for
-[moving from MySQL](INSTALLATION.md#moving-from-mysql).
-
 ## JavaScript and CSS
 
 There is no `package.json` and no Node build.

@@ -439,40 +439,61 @@ Docker, build the new image and replace the container; the volume stays.
 
 ## Moving from MySQL
 
-For anyone who ran an earlier version of this program. `db:import_mysql` fills an
-empty SQLite database from the MySQL one, which it only reads. It recognises:
+For anyone who ran the original program (Rails 2). Copy its MySQL database to a SQLite
+file with [DBeaver](https://dbeaver.io/), which is free, and import that file. Other
+versions of the database are refused.
 
-- **The original program** (its last migration is number 26; the table of
-  ingredients is called `ingrediences`). Users, recipes, ingredients, food
-  categories, units and feeds are converted. Movies, programs, purchases and other
-  tables are not; the import names those that hold something.
-- **A later version with today's tables.** Every row is copied, with its id and
-  password.
+### 1. Copy the database to a file
 
-A version in between is refused, and nothing is changed.
+1. Stop the old program and back up its database.
+2. Make an empty file in `storage/` of a checkout, which git and the Docker image leave out:
 
-Work from a checkout, with the old program stopped and a backup of its database. The
-MySQL server must be one that Rails 8.1 supports (5.6.4 or later); from an older one,
-load a `mysqldump` file into a newer server first. Building the `mysql2` gem needs the
-MySQL client library. `DRY_RUN=1` shows what would happen (original program only):
+   ```bash
+   touch storage/original.sqlite
+   ```
+
+3. In DBeaver, make a connection to the MySQL database, and one of the type SQLite with
+   that file as its path.
+4. Select all tables of the MySQL database, right-click and choose **Export Data**.
+5. Choose **Database** as the target, and the SQLite connection as the **Target container**.
+   Every table must say **Create** under Mapping. Keep the names of tables and columns.
+6. Finish, and disconnect the SQLite connection.
+
+The file holds e-mail addresses and old password hashes: keep it private.
+
+### 2. Import the file
+
+The import makes the new database if there is none, and refuses one
+that already has recipes or other content. The file is only read. See first what would happen:
 
 ```bash
-bundle config set --local with import
-bundle install
-export RAILS_ENV=production
-export MYSQL_URL=mysql2://user:password@host/database
-export SEED_LANGUAGE=none # the import needs an empty database
-bin/rails db:prepare
-bin/rails db:import_mysql DRY_RUN=1
-bin/rails db:import_mysql
-bin/rails maintenance:update_counters
+RAILS_ENV=production bin/rails db:import_original FILE=storage/original.sqlite DRY_RUN=1
 ```
 
-Read the warnings: they list lines that were skipped and data that today's rules would
-refuse. Copy `storage/production.sqlite3` and uploaded files to the server, and keep
-the MySQL database until you have checked the result.
+Then import:
 
-The original program did not record who wrote a recipe, so all of them go to its first
+```bash
+RAILS_ENV=production bin/rails db:import_original FILE=storage/original.sqlite
+```
+
+Users, recipes, ingredients, food categories, units and feeds are imported. Compare the
+counts with DBeaver and read the notes below them:
+
+- **Not imported**: tables the program no longer has, such as movies and programs.
+- **Old amounts added to the text**: a recipe now has one line per ingredient, with one
+  number. Where the old one had "1-2", or the same ingredient twice, the line has the lowest
+  number, or the sum of the lines in the first unit, and the old amounts are at the end
+  of the recipe's text.
+- **Skipped an ingredient**: the old line pointed to something that no longer exists.
+- Names that today's rules would refuse are kept; the rules apply when you edit them.
+
+The old program did not record who wrote a recipe, so all of them go to its first
 administrator, or to `OWNER=you@example.com`. Its passwords cannot be carried over:
 people choose a new one with **Forgot your password?**, or you set it with
 `bin/rails db:set_password EMAIL=you@example.com`. Accounts that were disabled stay locked out.
+
+### 3. Put it on the server
+
+Without Kamal, put `storage/production.sqlite3` in `storage/` on the server. With Kamal, follow
+step 3 of [Kamal](#kamal), with `RAILS_ENV=production` before `bin/rails db:dump`. Keep the MySQL
+database and the file until you have checked the result.

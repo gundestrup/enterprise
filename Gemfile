@@ -16,11 +16,6 @@ gem "friendly_id", "~> 5.7"
 # Use sqlite3 as the database for Active Record
 gem "sqlite3", ">= 2.1"
 
-# Only for copying data out of the old MySQL database (bin/rails db:import_mysql).
-group :import, optional: true do
-  gem "mysql2", "~> 0.5.7"
-end
-
 # Authentication
 gem "devise", "~> 5.0"
 ## Device translations

@@ -67,8 +67,8 @@ adds `unicode_lower`, used by `ApplicationRecord.containing` and by
 case. The schema does not depend on it, so the `sqlite3` command can open the
 files. `db/migrate` starts with one migration that creates the whole schema of
 December 2026; the 78 before it, written for MySQL, are gone.
-`lib/mysql_import.rb` copies data from an earlier MySQL version, with
-`lib/original_import.rb` for the original program's tables.
+`lib/original_import.rb` imports the original program's data from a SQLite copy of its
+MySQL database (`db:import_original`).
 `lib/dump_anonymizer.rb` writes a consistent copy of the database
 (`db:dump`, `VACUUM INTO`) and a copy with e-mail addresses, names, tokens,
 and IP addresses replaced (`db:dump_anonymized`); the files go to

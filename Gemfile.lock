@@ -200,8 +200,6 @@ GEM
       drb (~> 2.0)
       prism (>= 1.5, < 3)
     msgpack (1.8.8)
-    mysql2 (0.5.7)
-      bigdecimal
     net-imap (0.7.0)
       date
       net-protocol
@@ -433,7 +431,6 @@ DEPENDENCIES
   importmap-rails (>= 2.2.3)
   kamal (>= 2.13.0)
   lucide-rails (~> 0.7.4)
-  mysql2 (~> 0.5.7)
   pagy (>= 43.6.0)
   positioning (~> 0.4.8)
   propshaft
