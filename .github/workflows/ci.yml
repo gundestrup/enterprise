@@ -15,7 +15,7 @@ jobs:
     container:
       image: node:22-trixie-slim
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Lint Markdown
         run: npx --yes --ignore-scripts markdownlint-cli2@0.23.2
 
@@ -24,7 +24,7 @@ jobs:
     container:
       image: ruby:3.4.13
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # The importmap audit starts the app, which loads ruby-vips.
       - name: Install system deps (ruby-vips)
@@ -55,7 +55,7 @@ jobs:
       # No token in pull requests from forks and for release tags: see the test job.
       SCAN: ${{ secrets.SEMGREP_APP_TOKEN != '' }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Which rules may stop the build is set in the Semgrep account.
       - name: Semgrep scan
@@ -73,7 +73,7 @@ jobs:
       # Pull requests from forks and release tags have no token, so they send nothing.
       SCAN: ${{ secrets.SONAR_TOKEN != '' }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0 # SonarQube tells new code from old by its history
 
@@ -107,7 +107,7 @@ jobs:
 
       - name: SonarQube Cloud scan
         if: env.SCAN == 'true'
-        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: https://sonarcloud.io
@@ -121,7 +121,7 @@ jobs:
       CHROME_BIN: /usr/bin/chromium
       SE_CHROMEDRIVER: /usr/bin/chromedriver
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install system deps (ruby-vips and Chromium)
         run: apt-get update -qq && apt-get install -y -qq build-essential libvips chromium chromium-driver
