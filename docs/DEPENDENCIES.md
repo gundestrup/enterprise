@@ -67,6 +67,7 @@ chartkick, highlight.js and Stimulus from cdn.jsdelivr.net.
 | `capybara` | Browser tests | MIT |
 | `selenium-webdriver` | Drives Chrome | Apache-2.0 |
 | `simplecov` | Coverage | MIT |
+| `simplecov-cobertura` | Coverage in the format Codecov reads | Apache-2.0 |
 
 `brakeman` and `bundler-audit` are tools that are not shipped with the app; read
 their licences before redistributing them.

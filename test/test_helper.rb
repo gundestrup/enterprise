@@ -2,7 +2,13 @@
 
 ENV["RAILS_ENV"] ||= "test"
 require "simplecov"
-SimpleCov.start "rails"
+require "simplecov-cobertura"
+SimpleCov.start "rails" do
+  # To read, and for SonarQube (coverage.json); the second is for Codecov (coverage.xml).
+  formatter SimpleCov::Formatter::MultiFormatter.new([
+    SimpleCov::Formatter::HTMLFormatter, SimpleCov::Formatter::CoberturaFormatter
+  ])
+end
 
 require_relative "../config/environment"
 require "rails/test_help"

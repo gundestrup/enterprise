@@ -87,6 +87,7 @@ end
 group :test do
   # Coverage report in coverage/index.html
   gem "simplecov", "~> 1.1", require: false
+  gem "simplecov-cobertura", "~> 4.0", require: false
   # Browser tests (bin/rails test:system), driving headless Chrome
   gem "capybara", "~> 3.40"
   gem "selenium-webdriver", "~> 4.0"
