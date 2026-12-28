@@ -6,6 +6,8 @@ Notable changes to this project, following
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-28
+
 ### Added
 
 - `bin/rails 'version:bump[patch]'` (or `minor`, `major`) raises the version and dates the
@@ -244,5 +246,6 @@ and its data can be [moved over](docs/INSTALLATION.md#moving-from-mysql).
 - `bootsnap` 1.27.1 (GHSA-g89x-j74c-fw84).
 - Gem updates for CVE-2026-132825 (Ruby) and GHSA-xw3h-pgr9-3vg7 (Puma).
 
-[Unreleased]: https://github.com/gundestrup/enterprise/compare/v1.0.0...main
+[Unreleased]: https://github.com/gundestrup/enterprise/compare/v1.1.0...main
+[1.1.0]: https://github.com/gundestrup/enterprise/releases/tag/v1.1.0
 [1.0.0]: https://github.com/gundestrup/enterprise/releases/tag/v1.0.0
