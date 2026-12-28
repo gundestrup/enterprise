@@ -103,6 +103,8 @@ bin/rails 'version:bump[patch]'  # or minor, major: only for a release, when ask
   Keep its number: databases that ran those skip it.
 - `SoftDeletable` overrides `destroy` and saves `deleted_at` with callbacks.
   Default scopes hide deleted records; use `unscoped` to restore or remove one.
+- There are two databases: `primary` and `error_dashboard` (errors, shown at `/red`). Name
+  one for a single step, as in `bin/rails db:rollback:primary`.
 - No Active Job queue adapter or Action Cable broadcasting is in use. Where a
   generic skill assumes PostgreSQL, Solid Queue or Sidekiq, this file wins.
 

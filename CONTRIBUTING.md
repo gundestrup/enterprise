@@ -11,7 +11,7 @@ Contributions are accepted under the project's licence, [AGPL-3.0-or-later](LICE
 
 | Path | Contents |
 | ---- | -------- |
-| `app/controllers` | One controller per resource; `admin/` for the dashboard |
+| `app/controllers` | One controller per resource; `admin/` for the dashboard, `api/` for the [API](docs/API.md) |
 | `app/models` | Records; `concerns/` has soft delete and slugs |
 | `app/services` | Work across models: cleanup, counters, user deletion |
 | `app/views/shared` | Page header, errors, pagination, flash, navigation |

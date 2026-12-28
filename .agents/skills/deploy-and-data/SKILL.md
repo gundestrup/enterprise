@@ -48,6 +48,8 @@ A rollback brings back the code, not the data. To restore the data, follow
   by default), in `config/deploy.yml` and `.kamal/hooks/pre-deploy`.
 - `APP_HOST` is the name in e-mailed links and the only host the app answers to. Others
   go in `ALLOWED_HOSTS`. A wrong one gives a bare `403`, though `/up` still answers.
+- A new secret goes in four places: `.env.example`, `config/boot.rb`, `config/deploy.yml` and
+  `.kamal/secrets`.
 - The Ruby version is in `.ruby-version`, `Gemfile`, `Dockerfile` and the CI workflow.
 
 ## Copies of the database
@@ -73,8 +75,8 @@ bin/rails maintenance:update_counters
 bin/rails runner Recipe.reindex_all
 ```
 
-`maintenance:cleanup_old_deletions` removes records deleted more than 30 days ago, and
-accounts not confirmed within 31 days, **for good**. `maintenance:regenerate_slugs:all` changes the public address of every record
+`maintenance:cleanup_old_deletions` removes records deleted more than 30 days ago,
+accounts not confirmed within 31 days and errors not seen for 90 days, **for good**. `maintenance:regenerate_slugs:all` changes the public address of every record
 whose slug does not follow its name ([records](../records/SKILL.md#slugs)).
 
 ## Updating gems

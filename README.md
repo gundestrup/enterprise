@@ -21,6 +21,7 @@ Rails 8.1 app on SQLite, using Hotwire, Bulma and a little Alpine.js.
 - Accounts with e-mail confirmation, and administrators who manage the content.
 - Protection against false sign-ups, with Cloudflare Turnstile as an option.
 - English and Danish, chosen by the browser's language or with a flag in the menu.
+- An [API](docs/API.md) that lets other programs read the recipes, with keys from an administrator.
 - RSS and Atom list of feeds, light, dark and LCARS themes, and a button that
   keeps the screen on while cooking.
 
@@ -44,6 +45,7 @@ administrator](docs/INSTALLATION.md#first-administrator).
 | [Installation](docs/INSTALLATION.md) | Setting up, deploying, data, backup and upgrades |
 | [Contributing](CONTRIBUTING.md) | Developers: tests, style and workflow |
 | [Architecture](docs/ARCHITECTURE.md) | How the application is built |
+| [API](docs/API.md) | Reading the recipes from another program |
 | [Caching](docs/CACHING.md) | Caching public pages in the reverse proxy |
 | [Dependencies](docs/DEPENDENCIES.md) | What it relies on, licences and updates |
 | [Changelog](CHANGELOG.md) | What has changed |

@@ -46,6 +46,9 @@ env:
 <% unless setting.("TURNSTILE_SECRET_KEY").empty? %>
     - TURNSTILE_SECRET_KEY
 <% end %>
+<% unless setting.("HEALTH_CHECK_API_KEY").empty? %>
+    - HEALTH_CHECK_API_KEY
+<% end %>
   clear:
     FORCE_SSL: <%= setting.("FORCE_SSL", "true").to_json %>
     APP_HOST: <%= host.to_json %>

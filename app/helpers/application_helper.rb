@@ -22,7 +22,7 @@ module ApplicationHelper
   # @return [String] the rendered block
   def hashed_inline_scripts(&block)
     html = capture(&block)
-    hashes = html.scan(%r{<script\b[^>]*>(.*?)</script>}m).flatten.map { "'sha256-#{Digest::SHA256.base64digest(it)}'" }
+    hashes = html.scan(%r{<script\b[^>]*>(.*?)</script[^>]*>}mi).flatten.map { "'sha256-#{Digest::SHA256.base64digest(it)}'" }
     policy = request.content_security_policy&.clone
     if policy && hashes.any?
       policy.script_src(*policy.directives["script-src"], *hashes)

@@ -25,6 +25,8 @@ namespace :db do
   desc "Set a user's password, asked for on the terminal (EMAIL=address)"
   task set_password: :environment do
     user = User.find_by!(email: ENV.fetch("EMAIL"))
+    # Works without a mail server, and whoever runs this knows.
+    user.skip_password_change_notification!
     user.update!(password: $stdin.getpass("New password for #{user.email}: "))
     puts "Password changed."
   end

@@ -2,11 +2,11 @@ module Users
   class RegistrationsController < Devise::RegistrationsController
     before_action :ensure_signups_allowed, only: %i[new create]
     before_action :refuse_filled_trap, only: :create
-    rate_limit to: 5, within: 1.hour, name: "signups-address", only: :create, with: :refuse_repeated_attempts
+    rate_limit to: 5, within: 1.hour, name: "signups-address", only: :create, with: :refuse_until_later
     before_action :check_turnstile, only: :create
     # Every sign-up sends an e-mail, so the whole site has a limit too. It comes last, so
     # that refused attempts do not use it up.
-    rate_limit to: 100, within: 1.day, name: "signups-site", only: :create, with: :refuse_repeated_attempts,
+    rate_limit to: 100, within: 1.day, name: "signups-site", only: :create, with: :refuse_until_later,
       by: -> { "everyone" }
     # Only the sign-up form may load the widget from Cloudflare.
     content_security_policy only: %i[new create], if: -> { Turnstile.enabled? } do |policy|
@@ -38,7 +38,7 @@ module Users
 
     def check_turnstile
       return unless Turnstile.enabled?
-      return if Turnstile.passed?(params["cf-turnstile-response"], request.remote_ip)
+      return if Turnstile.passed?(params["cf-turnstile-response"].to_s, ip: request.remote_ip, host: request.host)
 
       refuse_sign_up(:sign_up_not_verified)
     end

@@ -1,6 +1,24 @@
 ---
 da:
   admin:
+    api_keys:
+      index:
+        copy_now: Kopiér nøglen nu. Den bliver ikke vist igen.
+        expired: Udløbet
+        intro: Med en nøgle kan et andet program læse sidens opskrifter. Programmet handler som nøglens bruger og kan aldrig mere end den bruger.
+        key: Nøgle
+        never_used: Aldrig
+        new: Ny nøgle
+        no_end: Ingen slutdato
+        none: Der er ingen nøgler.
+        revoke: Spær %{name}
+        revoke_confirm: Programmer, der bruger nøglen %{name}, holder op med at virke med det samme. Vil du spærre den?
+        title: API-nøgler
+      new:
+        create: Opret nøgle
+        expires_hint: Lad feltet være tomt for en nøgle uden slutdato.
+        hint: Lav en nøgle til hvert program, så du kan spærre én uden at stoppe de andre.
+        title: Ny API-nøgle
     dashboard:
       index:
         title: Administration
@@ -23,11 +41,15 @@ da:
         review: Se programmets logfiler for flere oplysninger, og løs problemet.
         subject: Oprydningen mislykkedes
     site_settings:
+      api_card:
+        intro: Lad andre programmer læse opskrifterne.
+        title: API
+        view: Se API-nøgler
       database_maintenance_card:
         all: Kør alle opgaver
         all_confirm: Det kører oprydning, opdaterer tællere og genskaber slugs. Fortsæt?
         cleanup: Ryd op i gamle poster
-        cleanup_confirm: Det fjerner permanent poster slettet for over 30 dage siden og konti, der ikke er bekræftet inden for 31 dage. Vil du fortsætte?
+        cleanup_confirm: Det fjerner permanent poster slettet for over 30 dage siden, konti, der ikke er bekræftet inden for 31 dage, og fejl, der ikke er set i 90 dage. Vil du fortsætte?
         counters: Opdatér tællere
         counters_confirm: Det genberegner alle tællere. Fortsæt?
         intro: Kør oprydning og optimering uden at forlade siden.
@@ -39,9 +61,15 @@ da:
         intro: Se og gendan slettede poster.
         recent: "%{count} under 30 d."
         title: Slettede poster
+      errors_card:
+        intro: Se hvad der gik galt, hvor i koden og hvor ofte.
+        title: Fejl
+        view: Se fejl
       log_files_card:
         confirm: Er du sikker på, at du vil tømme alle logfiler? Det kan ikke fortrydes.
+        file: Fil
         intro: Se logfilernes størrelse og tøm alle logs.
+        size: Størrelse
         title: Logfiler
         truncate: Tøm alle logs
       signup_card:
@@ -199,6 +227,7 @@ da:
       invalid_unit_name: må kun indeholde bogstaver, tal, mellemrum, bindestreger og punktummer
       invalid_url: skal være en gyldig adresse
       quantity_range: skal være mellem 0 og 1.000.000
+      too_many_bytes: er for lang (højst %{count} bytes, og bogstaver som å tæller for to)
       used_by_deleted_recipes: 'Kategorien kan ikke fjernes: slettede opskrifter bruger den stadig'
       used_by_recipes: Ingrediensen kan ikke slettes, mens opskrifter bruger den
   feeds:

@@ -84,6 +84,9 @@ negative numbers while it works, so do not validate or write `position` yourself
   seconds. Remove a column one deploy after the code stops using it.
 - Give a name column `collation: "NOCASE"` and a unique index, as in the others.
   There are no foreign keys between the app's own tables.
+- `db/error_dashboard_migrate` and `db/error_dashboard_schema.rb` belong to the
+  `rails_error_dashboard` gem and its own database. Do not edit them; new
+  ones come with an update of the gem ([steps](../../../docs/DEPENDENCIES.md#ruby-gems-runtime)).
 - `db/schema.rb` cannot hold a trigger or a custom SQL function. Do not use
   `unicode_lower` in an index.
 

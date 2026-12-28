@@ -24,6 +24,11 @@ module EnterpriceRails
     # Directory the admin dashboard reports on and truncates.
     config.x.log_dir = root.join("log")
 
+    # Browser features the site never uses, also not in anything it embeds. Rails' own
+    # permissions_policy still sends the old header name, which browsers ignore.
+    config.action_dispatch.default_headers["Permissions-Policy"] =
+      "camera=(), geolocation=(), microphone=(), payment=(), usb=(), screen-wake-lock=(self)"
+
     # Configuration for the application, engines, and railties goes here.
     #
     # These settings can be overridden in specific environments using the files

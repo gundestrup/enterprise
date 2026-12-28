@@ -16,6 +16,12 @@
   <div class="column is-half-tablet is-one-third-desktop">
     <%= render "admin/site_settings/units_card" %>
   </div>
+  <div class="column is-half-tablet is-one-third-desktop">
+    <%= render "admin/site_settings/api_card" %>
+  </div>
+  <div class="column is-half-tablet is-one-third-desktop">
+    <%= render "admin/site_settings/errors_card" %>
+  </div>
   <% if @log_files.any? %>
     <div class="column is-half-tablet is-one-third-desktop">
       <%= render "admin/site_settings/log_files_card", log_files: @log_files %>

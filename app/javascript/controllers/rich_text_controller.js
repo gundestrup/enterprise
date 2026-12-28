@@ -7,8 +7,8 @@ export default class extends Controller {
   static values = { maxSize: Number, types: Array }
 
   connect() {
-    import("trix")
-    import("@rails/actiontext")
+    Promise.all([import("trix"), import("@rails/actiontext")])
+      .catch(error => console.error("The editor did not load:", error))
   }
 
   accept(event) {

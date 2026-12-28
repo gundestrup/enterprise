@@ -10,7 +10,7 @@ export default class extends Controller {
   }
 
   disconnect() {
-    this.wakeLock?.release()
+    this.wakeLock?.release().catch(error => console.error("Wake Lock error:", error))
   }
 
   async toggle() {

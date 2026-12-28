@@ -87,4 +87,10 @@ ENTRYPOINT ["/rails/bin/docker-entrypoint"]
 
 # Start the server by default, this can be overwritten at runtime
 EXPOSE 3000
+
+# For plain Docker and Compose; Kamal's proxy asks /up itself. The first start also
+# prepares the database.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s \
+  CMD ["curl", "--fail", "--silent", "--output", "/dev/null", "http://localhost:3000/up"]
+
 CMD ["./bin/rails", "server"]

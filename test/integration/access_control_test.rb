@@ -13,6 +13,7 @@ class AccessControlTest < ActionDispatch::IntegrationTest
     @meal = @recipe.meals.create!(ingredient: @ingredient, unit: @unit, quantity: 1)
     @feed = Feed.create!(name: "News", link: "https://example.com/feed", description: "Feed")
     @member = create_user(confirmed_at: Time.current)
+    @api_key = ApiKey.create!(name: "Script", user: @owner)
   end
 
   test "visitors are sent to sign in" do
@@ -120,7 +121,11 @@ class AccessControlTest < ActionDispatch::IntegrationTest
       [ :post, admin_update_counters_path ],
       [ :post, admin_regenerate_slugs_path ],
       [ :post, admin_run_all_tasks_path ],
-      [ :patch, admin_site_setting_path, { site_setting: { allow_signups: "0" } } ]
+      [ :patch, admin_site_setting_path, { site_setting: { allow_signups: "0" } } ],
+      [ :get, admin_api_keys_path ],
+      [ :get, new_admin_api_key_path ],
+      [ :post, admin_api_keys_path, { api_key: { name: "Intruder", user_id: @owner.id } } ],
+      [ :delete, admin_api_key_path(@api_key) ]
     ]
   end
 
@@ -134,7 +139,7 @@ class AccessControlTest < ActionDispatch::IntegrationTest
   end
 
   def snapshot
-    records = [ Category, Recipe, Unit, Ingredient, Meal, Feed ].map { it.unscoped.order(:id).pluck(:id, :updated_at) }
+    records = [ Category, Recipe, Unit, Ingredient, Meal, Feed, ApiKey ].map { it.unscoped.order(:id).pluck(:id, :updated_at) }
     records + [ User.order(:id).pluck(:id, :role), SiteSetting.allow_signups? ]
   end
 end

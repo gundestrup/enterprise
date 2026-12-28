@@ -129,10 +129,10 @@ Devise.setup do |config|
   # config.pepper = 'f0911be77bf4098eecebb4f8ffd9f470fee5b72986865923a4861806cfcea3a856d0ea357a18126fe373143bfd79b19662d9cee66f58203972043945fb9b464c'
 
   # Send a notification to the original email when the user's email is changed.
-  # config.send_email_changed_notification = false
+  config.send_email_changed_notification = true
 
   # Send a notification email when the user's password is changed.
-  # config.send_password_change_notification = false
+  config.send_password_change_notification = true
 
   # ==> Configuration for :confirmable
   # A period that the user is allowed to access the website even without
@@ -177,8 +177,9 @@ Devise.setup do |config|
   # config.rememberable_options = {}
 
   # ==> Configuration for :validatable
-  # Range for password length.
-  config.password_length = 6..128
+  # Range for password length. bcrypt ignores everything after 72 bytes, so User also
+  # counts bytes. Only new passwords are checked.
+  config.password_length = 12..72
 
   # Email regex used to validate email formats. It simply asserts that
   # one (and only one) @ exists in the given string. This is mainly

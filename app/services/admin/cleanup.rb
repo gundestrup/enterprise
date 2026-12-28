@@ -1,6 +1,6 @@
 module Admin
   # Permanently removes records that were soft deleted more than 30 days ago, and
-  # accounts that were not confirmed in time.
+  # accounts that were not confirmed in time, and errors not seen for 90 days.
   # Then updates the row statistics SQLite uses to choose indexes.
   # Used by the cleanup job and the maintenance rake task.
   class Cleanup
@@ -12,6 +12,7 @@ module Admin
         [ model.model_name.plural.to_sym, count ]
       end
       removed[:users] = User.delete_unconfirmed
+      removed[:errors] = RailsErrorDashboard::RetentionCleanupJob.perform_now.to_i
       update_query_statistics
       removed
     end

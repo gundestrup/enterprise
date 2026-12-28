@@ -110,16 +110,6 @@ class AuthenticationTest < ActionDispatch::IntegrationTest
 
   private
 
-  # The test environment has no cache to count in. Minitest 6 has no built-in stub.
-  def counting_requests
-    counts = ActiveSupport::Cache::MemoryStore.new
-    store = ApplicationController.cache_store
-    store.define_singleton_method(:increment) { |*args, **options| counts.increment(*args, **options) }
-    yield
-  ensure
-    store.singleton_class.remove_method(:increment)
-  end
-
   def signup
     { email: "new@example.com", password: TestFactory::PASSWORD, password_confirmation: TestFactory::PASSWORD }
   end

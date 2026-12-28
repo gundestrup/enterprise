@@ -7,6 +7,12 @@
   <div class="card-content">
     <p class="mb-4"><%= t('.intro') %></p>
     <table class="table is-fullwidth">
+      <thead>
+        <tr>
+          <th scope="col"><%= t('.file') %></th>
+          <th scope="col" class="has-text-right"><%= t('.size') %></th>
+        </tr>
+      </thead>
       <tbody>
         <% log_files.each do |name, size| %>
           <tr>

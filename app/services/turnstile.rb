@@ -8,6 +8,9 @@ module Turnstile
   ORIGIN = "https://challenges.cloudflare.com"
   VERIFY_URL = URI("#{ORIGIN}/turnstile/v0/siteverify")
   SCRIPT_URL = "#{ORIGIN}/turnstile/v0/api.js"
+  # Names our form in the widget and in Cloudflare's answer.
+  ACTION = "signup"
+  MAX_TOKEN_LENGTH = 2048
 
   class << self
     def enabled?
@@ -20,16 +23,23 @@ module Turnstile
 
     # Whether Cloudflare accepts the token the widget put in the form. No answer counts
     # as no: programs must not get in just when they cannot be checked.
-    def passed?(token, ip)
-      return false if token.blank?
+    def passed?(token, ip:, host:)
+      return false if token.blank? || token.length > MAX_TOKEN_LENGTH
 
-      verify(secret: ENV.fetch("TURNSTILE_SECRET_KEY"), response: token, remoteip: ip)["success"] == true
+      answer = verify(secret: ENV.fetch("TURNSTILE_SECRET_KEY"), response: token, remoteip: ip)
+      answer["success"] == true && ours?(answer, host)
     rescue StandardError => error
       Rails.logger.error "Turnstile could not check: #{error.class}: #{error.message}"
       false
     end
 
     private
+
+    # A token from another form or site does not count. Only checked in production,
+    # because Cloudflare's test keys answer with made-up values.
+    def ours?(answer, host)
+      !Rails.env.production? || (answer["action"] == ACTION && answer["hostname"] == host)
+    end
 
     def verify(fields)
       Net::HTTP.start(VERIFY_URL.host, VERIFY_URL.port, use_ssl: true, open_timeout: 5, read_timeout: 5) do |http|

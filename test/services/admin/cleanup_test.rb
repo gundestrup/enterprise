@@ -9,7 +9,7 @@ class Admin::CleanupTest < ActiveSupport::TestCase
     old.update_columns(deleted_at: 31.days.ago)
     recent.update_columns(deleted_at: 29.days.ago)
 
-    assert_equal({ recipes: 0, ingredients: 0, categories: 1, units: 0, users: 0 }, Admin::Cleanup.call)
+    assert_equal({ recipes: 0, ingredients: 0, categories: 1, units: 0, users: 0, errors: 0 }, Admin::Cleanup.call)
     assert_not Category.unscoped.exists?(old.id)
     assert Category.unscoped.exists?(recent.id)
   end

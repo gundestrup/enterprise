@@ -39,11 +39,19 @@ What the application relies on, and why. Versions are not repeated here: see
 | `image_processing` | Picture variants | MIT |
 | `ruby-vips` | libvips binding | MIT |
 | `bootsnap` | Faster boot | MIT |
+| `rails_error_dashboard` | Keeps errors and shows them at `/red` | MIT |
 | `dotenv` | Reads the production settings in `.env.local` | MIT |
 
 `activerecord-searchable` is young. `config/initializers/searchable.rb` corrects
 its handling of non-English letters; check that file and run the tests when
 updating it.
+
+After updating `rails_error_dashboard`, copy its new migrations with
+`DATABASE=error_dashboard bin/rails rails_error_dashboard:install:migrations`, then run
+`bin/rails db:migrate`. Its installer would overwrite our settings. When it loads other
+scripts than before, `test/integration/error_dashboard_test.rb` fails: correct the addresses
+in `config/initializers/rails_error_dashboard.rb`. Its pages load Bootstrap, Chart.js,
+chartkick, highlight.js and Stimulus from cdn.jsdelivr.net.
 
 ## Ruby gems: development and test
 

@@ -14,6 +14,14 @@ class ApplicationController < ActionController::Base
   rate_limit to: 10, within: 3.minutes, with: :refuse_repeated_attempts,
     if: -> { devise_controller? && action_name == "create" }
 
+  # Password, confirmation and unlock e-mails: a flood would cost money and get the site
+  # marked as a sender of spam. The limit for the whole site comes last, so that one
+  # address cannot use it up.
+  with_options within: 1.day, scope: "account-emails", with: :refuse_until_later, if: :requests_account_email? do
+    rate_limit to: 10, name: "address"
+    rate_limit to: 100, name: "site", by: -> { "everyone" }
+  end
+
   helper_method :current_user_admin?
 
   private
@@ -58,6 +66,14 @@ class ApplicationController < ActionController::Base
 
   def refuse_repeated_attempts
     redirect_to({ action: :new }, status: :see_other, alert: t("flash.user.too_many_attempts"))
+  end
+
+  def refuse_until_later
+    redirect_to({ action: :new }, status: :see_other, alert: t("flash.user.too_many_requests"))
+  end
+
+  def requests_account_email?
+    devise_controller? && action_name == "create" && controller_name.in?(%w[passwords confirmations unlocks])
   end
 
   def configure_permitted_parameters

@@ -5,6 +5,12 @@ da:
       cleanup:
         alert: Ingen adgang.
         notice: Oprydningen er sat i gang. Du får besked, når den er færdig.
+    api_key:
+      create:
+        alert: Nøglen kunne ikke oprettes.
+        notice: Nøglen blev oprettet.
+      destroy:
+        notice: Nøglen er spærret.
     category:
       destroy:
         alert: Kategorien har opskrifter og kan ikke slettes.
@@ -68,4 +74,5 @@ da:
       sign_up_not_verified: Vi kunne ikke bekræfte, at du ikke er et program. Prøv igen.
       sign_up_refused: Oprettelsen kunne ikke gennemføres. Lad det skjulte felt være tomt, og prøv igen.
       too_many_attempts: For mange forsøg. Prøv igen om et par minutter.
+      too_many_requests: For mange forsøg. Prøv igen senere.
       unauthorized: Du kan kun se din egen profil.

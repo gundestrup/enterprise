@@ -16,6 +16,12 @@ class PageHeadTest < ActionDispatch::IntegrationTest
     assert_select "title", "Log in · Enterprise NCC-1701-D"
   end
 
+  test "tells browsers which features the site never uses" do
+    get root_path
+
+    assert_match(/camera=\(\).*microphone=\(\).*screen-wake-lock=\(self\)/, response.headers["permissions-policy"])
+  end
+
   test "heads the profile page" do
     sign_in_admin
 

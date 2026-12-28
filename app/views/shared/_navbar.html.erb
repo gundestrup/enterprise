@@ -58,7 +58,7 @@
             <% end %>
             <% if current_user_admin? %>
               <hr class="navbar-divider">
-              <%= link_to admin_root_path, class: nav_link_class('dashboard') do %>
+              <%= link_to admin_root_path, class: nav_link_class(%w[dashboard api_keys]) do %>
                 <%= lucide_icon('wrench', class: 'icon-sm mr-2') %> <%= t('.admin') %>
               <% end %>
             <% end %>

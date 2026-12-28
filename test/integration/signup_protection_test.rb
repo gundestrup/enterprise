@@ -24,7 +24,7 @@ class SignupProtectionTest < ActionDispatch::IntegrationTest
     with_turnstile do
       get new_user_registration_path
 
-      assert_select "form[data-turbo=false] .cf-turnstile[data-sitekey=site-key]"
+      assert_select "form[data-turbo=false] .cf-turnstile[data-sitekey=site-key][data-action=signup]"
       assert_select "head script[src='#{Turnstile::SCRIPT_URL}']"
       assert_select "head meta[name=turbo-visit-control][content=reload]"
       assert_match(/script-src [^;]*#{Turnstile::ORIGIN}/, response.headers["content-security-policy"])
@@ -48,7 +48,21 @@ class SignupProtectionTest < ActionDispatch::IntegrationTest
 
   test "no answer from Cloudflare counts as no" do
     with_turnstile do
-      answering(Timeout::Error) { assert_not Turnstile.passed?("token", "127.0.0.1") }
+      answering(Timeout::Error) { assert_not Turnstile.passed?("token", ip: "127.0.0.1", host: "www.example.com") }
+    end
+  end
+
+  test "in production, only an answer from our own form and domain counts" do
+    ours = { "success" => true, "action" => "signup", "hostname" => "www.example.com" }
+
+    with_turnstile do
+      in_production do
+        assert turnstile_accepts?(ours)
+        assert_not turnstile_accepts?(ours.merge("hostname" => "other.example.com"))
+        assert_not turnstile_accepts?(ours.merge("action" => "login"))
+        assert_not turnstile_accepts?(ours.except("action"))
+      end
+      assert_not turnstile_accepts?(ours, token: "x" * 2049)
     end
   end
 
@@ -60,7 +74,7 @@ class SignupProtectionTest < ActionDispatch::IntegrationTest
       assert_no_difference("User.count") { post user_registration_path, params: { user: NEW_USER } }
     end
 
-    assert_redirected_with new_user_registration_path, alert: "Too many attempts. Please try again in a few minutes."
+    assert_redirected_with new_user_registration_path, alert: "Too many requests. Please try again later."
   end
 
   private
@@ -74,6 +88,18 @@ class SignupProtectionTest < ActionDispatch::IntegrationTest
     %w[TURNSTILE_SITE_KEY TURNSTILE_SECRET_KEY].each { ENV[it] = before[it] }
   end
 
+  def turnstile_accepts?(answer, token: "token")
+    answering(answer) { Turnstile.passed?(token, ip: "127.0.0.1", host: "www.example.com") }
+  end
+
+  def in_production
+    before = Rails.env
+    Rails.env = "production"
+    yield
+  ensure
+    Rails.env = before
+  end
+
   # Minitest 6 has no built-in stub. +answer+ is what Cloudflare says, or the error it raises.
   def answering(answer)
     original = Turnstile.method(:verify)
@@ -82,15 +108,5 @@ class SignupProtectionTest < ActionDispatch::IntegrationTest
   ensure
     Turnstile.define_singleton_method(:verify, original)
     Turnstile.singleton_class.send(:private, :verify)
-  end
-
-  # The test environment has no cache to count in.
-  def counting_requests
-    counts = ActiveSupport::Cache::MemoryStore.new
-    store = ApplicationController.cache_store
-    store.define_singleton_method(:increment) { |*args, **options| counts.increment(*args, **options) }
-    yield
-  ensure
-    store.singleton_class.remove_method(:increment)
   end
 end

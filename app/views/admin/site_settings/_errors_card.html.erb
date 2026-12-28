@@ -1,0 +1,14 @@
+<div class="card">
+  <header class="card-header">
+    <h2 class="card-header-title">
+      <span class="has-text-primary"><%= lucide_icon("bug", class: "icon-md") %></span> <%= t(".title") %>
+    </h2>
+  </header>
+  <div class="card-content">
+    <p class="mb-4"><%= t(".intro") %></p>
+    <%# The gem's pages have their own scripts and styles, so Turbo must not swap them in. %>
+    <%= link_to rails_error_dashboard.root_path, class: "button is-fullwidth", data: { turbo: false } do %>
+      <%= lucide_icon("arrow-right", class: "icon-sm") %> <span><%= t(".view") %></span>
+    <% end %>
+  </div>
+</div>

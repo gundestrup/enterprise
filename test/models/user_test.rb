@@ -26,4 +26,31 @@ class UserTest < ActiveSupport::TestCase
     assert_not user.active_for_authentication?
     assert_equal :disabled, user.inactive_message
   end
+
+  test "a new password has 12 characters to 72 bytes" do
+    assert password_errors("a" * 11).any?
+    assert_empty password_errors("a" * 12)
+    assert_empty password_errors("a" * 72)
+    assert_equal 1, password_errors("a" * 73).size
+    assert_empty password_errors("å" * 36)
+    assert_equal [ "is too long (maximum is 72 bytes, and letters such as å count as two)" ], password_errors("å" * 37)
+  end
+
+  test "an account with an older, shorter password still works" do
+    user = create_user(confirmed_at: Time.current)
+    user.password = "short1"
+    user.save!(validate: false)
+    user = User.find(user.id)
+
+    assert user.valid_password?("short1")
+    assert user.update(name: "Robin")
+  end
+
+  private
+
+  def password_errors(password)
+    user = User.new(email: "cook@example.com", password:, password_confirmation: password)
+    user.validate
+    user.errors[:password]
+  end
 end

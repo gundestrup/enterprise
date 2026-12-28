@@ -34,7 +34,8 @@ To change a password in development:
 
 - Signed in: open your profile, choose edit and enter the current and the new
   password.
-- Forgotten: `bin/rails db:set_password EMAIL=you@example.com` asks for a new one.
+- Forgotten: `bin/rails db:set_password EMAIL=you@example.com` asks for a new one, of at
+  least 12 characters.
 - Through the e-mail link: ask for it on the sign-in page and find the line
   `Links in` in `log/development.log`. Do not copy the link from the e-mail itself in
   the log, where it is cut in two.
@@ -114,6 +115,7 @@ in `storage/`.
 | `SMTP_PORT` | Mail server port. 465 is encrypted from the start, other ports with STARTTLS when offered | 587 |
 | `SMTP_USERNAME`, `SMTP_PASSWORD` | Mail server login, if needed | |
 | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | [Cloudflare Turnstile](#cloudflare-turnstile) on the sign-up form; on when both are set | |
+| `HEALTH_CHECK_API_KEY` | Key for [`/health`](#health-checks), which answers nobody without one | |
 | `MAX_UPLOAD_MB` | Largest picture in a description, in whole megabytes. A proxy in front can have a lower limit of its own | 10 |
 | `SEED_LANGUAGE` | Language of the [first records](#first-records) of a new database: `en`, `da` or `none` | `en` |
 | `IMPORT_FILE` | The file for [moving from the original program](#moving-from-mysql). `FILE=` in the command wins | `storage/original.sqlite` |
@@ -136,8 +138,8 @@ name. A visit by IP address is refused too: add the address to `ALLOWED_HOSTS`
 if you need it. Your reverse proxy must pass the original `Host` header.
 
 The proxy must also pass the visitor's address in `X-Forwarded-For`. The app allows 10
-sign-ins, sign-ups or account e-mails in 3 minutes from one address, and would otherwise
-count all visitors as one. Rails trusts proxies on private addresses. Behind Cloudflare's
+sign-ins, sign-ups or account e-mails in 3 minutes from one address, and 10 account e-mails
+a day, and would otherwise count all visitors as one. Rails trusts proxies on private addresses. Behind Cloudflare's
 proxy the app sees Cloudflare's address, unless the proxy after it passes on the
 visitor's from `CF-Connecting-IP`. The lines `Started GET ... for <address>` in the log
 show what the app sees.
@@ -173,17 +175,23 @@ DNS):
 For another service, use its address, port and login, and add the SPF and DKIM records
 it gives you to the DNS. Replies need an MX record, which sending does not.
 
+The site sends at most 100 password, confirmation and unlock e-mails a day, and 10 a day to
+requests from one address. This keeps programs from using up your mail quota. When the limit
+is reached, nobody can ask for one until the day has passed or the app is restarted.
+
 ### Cloudflare Turnstile
 
 Optional. It tells people from programs on the sign-up form, and is only of use when sign-up
 is open. It needs no Cloudflare proxy in front of the site.
 
-1. In the Cloudflare dashboard, add a Turnstile widget for your domain.
+1. In the Cloudflare dashboard, add a Turnstile widget for the domain in `APP_HOST`, and any
+   in `ALLOWED_HOSTS` that show the site.
 2. Put its two keys in `.env.local` as `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`.
 3. Deploy or restart.
 
 Cloudflare then receives the visitor's IP address and browser details when the sign-up form
-is used; the form says so. No account is created while Cloudflare cannot be asked.
+is used; the form says so. No account is created while Cloudflare cannot be asked, or when its
+answer is for another form or domain.
 
 Without keys the form still has a hidden field that catches programs, and sign-ups are
 limited to 5 an hour from one address and 100 a day in all.
@@ -298,7 +306,27 @@ RAILS_ENV=production bin/rails server
 The app reads `.env.local` when it starts in production. It does not build assets then. Run one application server on one
 machine, because the database is a file.
 
-`/up` answers when the app has started, for health checks.
+### Health checks
+
+- `/up` answers 200 when the app has started. It needs no key; Kamal uses it,
+  and so does the image's own health check, which `docker ps` shows as `healthy`.
+- `/health` also reads the database, tries the cache and checks that the storage folder can be
+  written to. It answers 200 when all of it works and 503 when something fails, so a monitor
+  only has to look at the status. The reason for a failure is in the log.
+
+`/health` is for a monitor that sends `HEALTH_CHECK_API_KEY` in the `X-API-Key` header; anyone
+else gets 401. Make a key of your own for each site, with `openssl rand -hex 32`, put it in
+`.env.local` and deploy or restart. To try it, without the key ending up in the shell's history:
+
+```bash
+read -rs KEY && curl -H "X-API-Key: $KEY" https://recipes.example.com/health
+```
+
+The answer names the version and each part:
+
+```json
+{"status":"ok","version":"1.2.0","database":"ok","cache":"ok","storage":"ok"}
+```
 
 ### Logs
 
@@ -306,10 +334,24 @@ In production the app logs to standard output, so read the log with
 `bin/kamal logs`, `docker logs enterprise` or your service manager. No `log/production.log` is
 written, and its size on the dashboard stays empty.
 
+### Errors
+
+Errors are kept and shown to administrators at `/red`, or **Admin → View Errors**. It needs
+no settings and no second password. An error is stored with its page address, form values,
+the visitor's IP address and browser; passwords, tokens, keys and e-mail fields are left out.
+Pages that do not exist are not counted as errors.
+
+They are in `storage/production_errors.sqlite3`, apart from the recipes, so `db:backup` and
+`db:dump` do not copy them. A copy of the whole `storage/` folder does. To start afresh, stop
+the app, delete the file and start the app.
+
+The pages load scripts and icons from cdn.jsdelivr.net. More, such as an e-mail for each new
+error, can be turned on in `config/initializers/rails_error_dashboard.rb`.
+
 ### Scheduled cleanup
 
-The cleanup permanently removes records deleted more than 30 days ago and accounts not
-confirmed within 31 days, and updates the statistics SQLite uses to choose indexes. Nothing
+The cleanup permanently removes records deleted more than 30 days ago, accounts not
+confirmed within 31 days and errors not seen for 90 days, and updates the statistics SQLite uses to choose indexes. Nothing
 runs it by itself. It is a button on the dashboard, and a command for the host's scheduler:
 
 ```bash
@@ -329,7 +371,7 @@ With Kamal: `bin/kamal cleanup` from your machine, or every night from the serve
 | Task | Command |
 | ---- | ------- |
 | Recalculate counters | `bin/rails maintenance:update_counters` |
-| Remove old deleted records and unconfirmed accounts, update SQLite's statistics | `bin/rails maintenance:cleanup_old_deletions` |
+| Remove old deleted records, unconfirmed accounts and old errors, update SQLite's statistics | `bin/rails maintenance:cleanup_old_deletions` |
 | Regenerate slugs | `bin/rails maintenance:regenerate_slugs:all` |
 | Rebuild the search index | `bin/rails runner Recipe.reindex_all` |
 | Set a user's password | `bin/rails db:set_password EMAIL=you@example.com` |

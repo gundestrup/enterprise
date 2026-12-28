@@ -70,7 +70,8 @@ class EveryControlTest < ApplicationSystemTestCase
       end
       # One page of each kind of search result and feed format is enough.
       # An ingredient row's form is a piece of the recipe page, not a page itself.
-      queue.concat(execute_script(LINKS).reject { it.include?("#") || it.match?(/\.(xml|atom)|\/meals\//) })
+      # The error dashboard's pages (/red) belong to a gem.
+      queue.concat(execute_script(LINKS).reject { it.include?("#") || it.match?(/\.(xml|atom)|\/meals\/|\A\/red\b/) })
     end
     assert_operator visited.size, :>=, 10, "expected to reach more pages"
     assert_empty problems.uniq { it.sub(/\A\S+ /, "") }, "controls without a name or tooltip"

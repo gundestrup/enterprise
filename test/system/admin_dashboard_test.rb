@@ -8,6 +8,44 @@ class AdminDashboardTest < ApplicationSystemTestCase
     visit admin_root_path
   end
 
+  test "makes an API key, shows it once and revokes it" do
+    click_link "View API Keys"
+    assert_text "There are no keys."
+    click_link "New Key"
+    fill_in "Name", with: "Phone"
+    click_button "Create key"
+    assert_flash "The key was created."
+    assert ApiKey.authenticate(find_field("Copy the key now. It is not shown again.", readonly: true).value)
+
+    visit admin_api_keys_path
+    assert_text "Phone"
+    assert_no_field "Copy the key now. It is not shown again.", readonly: true
+
+    dismiss_confirm { click_button "Revoke Phone" }
+    assert_equal 1, ApiKey.count
+    accept_confirm { click_button "Revoke Phone" }
+    assert_flash "The key was revoked."
+    assert_text "There are no keys."
+  end
+
+  test "opens the errors and resolves one" do
+    RailsErrorDashboard::Commands::LogError.call(RuntimeError.new("the oven is off"), {})
+    click_link "View Errors"
+    assert_text "the oven is off"
+    click_link "the oven is off"
+    click_button "Resolve", match: :first
+    within(".modal.show") do
+      fill_in "resolved_by_name", with: "Ada"
+      click_button "Mark as Resolved"
+    end
+    assert_no_selector ".modal.show"
+    assert RailsErrorDashboard::ErrorLog.sole.resolved?
+
+    # Google's fonts are blocked on purpose; anything else still fails the test.
+    blocked = page.driver.browser.logs.get(:browser).select { it.level == "SEVERE" }.map(&:message)
+    assert_empty blocked.grep_v(/fonts\.googleapis\.com/)
+  end
+
   test "runs each maintenance task after asking" do
     old = create_recipe
     old.destroy

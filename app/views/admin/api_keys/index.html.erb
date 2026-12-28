@@ -1,0 +1,53 @@
+<%= render layout: "shared/page_header", locals: { icon: "key-round", title: t("admin.api_keys.index.title") } do %>
+  <%= action_button(:back, admin_root_path, variant: :headline) %>
+  <%= action_button(:add, new_admin_api_key_path, variant: :headline, label: t("admin.api_keys.index.new"),
+                    tooltip: t("admin.api_keys.index.new")) %>
+<% end %>
+
+<p class="mb-4"><%= t(".intro") %></p>
+
+<% if @new_token %>
+  <div class="notification is-warning is-light" data-turbo-temporary>
+    <label class="label" for="new_api_key"><%= t(".copy_now") %></label>
+    <input id="new_api_key" class="input is-family-monospace" type="text" readonly value="<%= @new_token %>"
+           x-data="{}" x-on:focus="$el.select()">
+  </div>
+<% end %>
+
+<div class="table-container">
+  <table class="table is-fullwidth is-hoverable">
+    <thead>
+      <tr>
+        <th scope="col"><%= ApiKey.human_attribute_name(:name) %></th>
+        <th scope="col"><%= ApiKey.human_attribute_name(:user) %></th>
+        <th scope="col"><%= t(".key") %></th>
+        <th scope="col"><%= ApiKey.human_attribute_name(:last_used_at) %></th>
+        <th scope="col"><%= ApiKey.human_attribute_name(:expires_on) %></th>
+        <th scope="col"><span class="is-sr-only"><%= t("common.actions") %></span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @api_keys.each do |api_key| %>
+        <tr id="<%= dom_id(api_key) %>">
+          <td><%= api_key.name %></td>
+          <td><%= api_key.user.email %></td>
+          <td class="is-family-monospace">…<%= api_key.token_hint %></td>
+          <td><%= api_key.last_used_at ? l(api_key.last_used_at, format: :short) : t(".never_used") %></td>
+          <td>
+            <% if api_key.expired? %>
+              <span class="tag is-danger is-light"><%= t(".expired") %></span>
+            <% end %>
+            <%= api_key.expires_on ? l(api_key.expires_on) : t(".no_end") %>
+          </td>
+          <td>
+            <%= action_button(:delete, admin_api_key_path(api_key), method: :delete, color: :danger,
+                              tooltip: t(".revoke", name: api_key.name), confirm: t(".revoke_confirm", name: api_key.name)) %>
+          </td>
+        </tr>
+      <% end %>
+      <% if @api_keys.empty? %>
+        <tr><td colspan="6" class="has-text-centered"><%= t(".none") %></td></tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

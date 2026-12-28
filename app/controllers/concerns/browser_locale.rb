@@ -48,8 +48,9 @@ module BrowserLocale
   def browser_locale
     header = request.headers["Accept-Language"].to_s
     preferred = header.split(",").filter_map do |part|
-      tag, quality = part.strip.split(/\s*;\s*q=/)
-      [ tag.to_s.downcase.split("-").first, (quality || 1).to_f ] if tag.present?
+      tag, *options = part.split(";").map(&:strip)
+      quality = options.find { it.start_with?("q=") }&.delete_prefix("q=") || 1
+      [ tag.downcase.split("-").first, quality.to_f ] if tag.present?
     end
     preferred.sort_by { |_, quality| -quality }.each do |language, quality|
       next if quality.zero?

@@ -6,6 +6,33 @@ Notable changes to this project, following
 
 ## [Unreleased]
 
+### Added
+
+- An API that lets other programs read recipes, categories, ingredients and units
+  ([how](docs/API.md)). Administrators make and revoke its keys from the dashboard. Each key
+  belongs to a user, can have an end date and is only stored as a fingerprint.
+- An error dashboard at `/red` for administrators, from
+  [rails_error_dashboard](https://github.com/AnjanJ/rails_error_dashboard): what went wrong,
+  where in the code and how often ([how](docs/INSTALLATION.md#errors)). Errors are kept in a
+  database file of their own, `storage/production_errors.sqlite3`, which the new version makes
+  when it starts. The cleanup removes those not seen for 90 days.
+- `/health` for a monitor: tries the database, cache and storage, and answers 503 when one
+  fails. Only with the key in `HEALTH_CHECK_API_KEY`
+  ([how](docs/INSTALLATION.md#health-checks)).
+- An e-mail to the user when the password or the e-mail address of the account changes.
+- A limit on password, confirmation and unlock e-mails: 10 a day from one address and 100 a
+  day in all.
+- A health check in the Docker image, so `docker ps` shows whether the app answers.
+- A `Permissions-Policy` header, which tells browsers that the site never uses the camera,
+  microphone, location, payment or USB.
+
+### Changed
+
+- A new password must have at least 12 characters, and at most 72 bytes, because the rest was
+  silently ignored. Existing passwords keep working.
+- In production a Turnstile answer only counts when it is for the site's own sign-up form and
+  domain.
+
 ## [1.2.0] - 2026-12-28
 
 ### Added

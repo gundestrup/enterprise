@@ -1,6 +1,6 @@
 ---
 name: accounts
-description: Work on users and sign-in in this app - Devise 5 (sign-up, confirmation, password reset, lockout, session timeout), roles and who may do what, the last administrator, opening and closing sign-up, deleting users and their recipes, account e-mails and the user's saved language. Use when changing authentication, authorization, registration, user pages, the User model or mail delivery, or when someone cannot sign in or gets no e-mail.
+description: Work on users and sign-in in this app - Devise 5 (sign-up, confirmation, password reset, lockout, session timeout), roles and who may do what, the last administrator, opening and closing sign-up, API keys, deleting users and their recipes, account e-mails and the user's saved language. Use when changing authentication, authorization, registration, user pages, the User model or mail delivery, or when someone cannot sign in or gets no e-mail.
 ---
 
 # Accounts
@@ -28,6 +28,10 @@ There is no Pundit. `User#role` is `standard` or `admin`.
 | `authorize_admin` | Administrator; asks a visitor to sign in first |
 | `authorize_owner_or_admin(recipe)` | The recipe's owner or an administrator |
 | `current_user_admin?` | For showing or hiding a button. Never the only check |
+
+In the API (`app/controllers/api`), `authenticate_key` takes the place of the first row and
+`current_user` is the owner of the `ApiKey`. Nothing there redirects or uses a session. A new
+action that changes data must check the owner's rights and gets its own tests.
 
 `before_action` runs in the order written: load the record before a check that needs it.
 Every action that changes data needs a row in
@@ -58,7 +62,11 @@ changed nothing.
   address is taken.
 - `rate_limit` in `ApplicationController` covers `create` in every Devise controller, per
   `request.remote_ip`. It counts in the cache, which the test environment does not have:
-  see `counting_requests` in `test/integration/authentication_test.rb`.
+  see `counting_requests` in `test/test_helper.rb`. Two more limits, per day, cover the
+  password, confirmation and unlock e-mails together (`scope: "account-emails"`).
+- A new password has 12 characters to 72 bytes, because bcrypt ignores the rest. Older,
+  shorter passwords keep working.
+- Devise mails the user when the password or address changes. `db:set_password` does not.
 - Uploads from the text editor go through Rails' own controller. Its sign-in check is in
   `config/initializers/active_storage.rb`.
 

@@ -62,7 +62,17 @@ Rails.application.routes.draw do
     post "regenerate_slugs", to: "maintenance#regenerate_slugs", as: :regenerate_slugs
     post "run_all_tasks", to: "maintenance#run_all", as: :run_all_tasks
     resource :site_setting, only: :update
+    resources :api_keys, only: %i[index new create destroy]
   end
+
+  namespace :api do
+    namespace :v1 do
+      resources :recipes, :categories, :ingredients, :units, only: %i[index show]
+    end
+  end
+
+  # The errors that happened, for administrators (config/initializers/rails_error_dashboard.rb)
+  mount RailsErrorDashboard::Engine => "/red"
 
   # Category management with soft delete support
   resources :categories do
@@ -81,6 +91,7 @@ Rails.application.routes.draw do
   get "sitemap.xml" => "sitemaps#show", defaults: { format: :xml }, as: :sitemap
 
   # Health check endpoint
+  get "health" => "health#show"
   get "up" => "rails/health#show", :as => :rails_health_check
 
   # For API versioning (if needed in the future)

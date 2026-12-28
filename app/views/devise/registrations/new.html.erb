@@ -37,7 +37,7 @@
         <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "input" %>
       </div>
       <% if Turnstile.enabled? %>
-        <div class="field cf-turnstile" data-sitekey="<%= Turnstile.site_key %>" data-language="<%= I18n.locale %>"></div>
+        <div class="field cf-turnstile" data-sitekey="<%= Turnstile.site_key %>" data-action="<%= Turnstile::ACTION %>" data-language="<%= I18n.locale %>"></div>
         <p class="help mb-3"><%= t(".turnstile_notice") %></p>
       <% end %>
       <button type="submit" class="button is-primary is-fullwidth">

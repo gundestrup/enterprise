@@ -1,21 +1,39 @@
 # SQLite. The files live in storage/, which must survive deploys.
+# Errors have a file of their own: they hold visitors' addresses, which do not belong in
+# backups and copies of the recipes, and recording one never waits for the main database.
 default: &default
   adapter: sqlite3
   max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
   timeout: 5000
 
-development:
+errors: &errors
   <<: *default
-  database: storage/development.sqlite3
+  migrations_paths: db/error_dashboard_migrate
+
+development:
+  primary:
+    <<: *default
+    database: storage/development.sqlite3
+  error_dashboard:
+    <<: *errors
+    database: storage/development_errors.sqlite3
 
 # Warning: The database defined as "test" will be erased and
 # re-generated from your development database when you run "rake".
 # Do not set this db to the same as development or production.
 test:
-  <<: *default
-  database: storage/test.sqlite3
-  seeds: false # tests expect an empty database
+  primary:
+    <<: *default
+    database: storage/test.sqlite3
+    seeds: false # tests expect an empty database
+  error_dashboard:
+    <<: *errors
+    database: storage/test_errors.sqlite3
 
 production:
-  <<: *default
-  database: storage/production.sqlite3
+  primary:
+    <<: *default
+    database: storage/production.sqlite3
+  error_dashboard:
+    <<: *errors
+    database: storage/production_errors.sqlite3

@@ -27,11 +27,13 @@ cleanup.
 
 ## Accounts
 
-- **Sign up** with e-mail, password (6 characters or more) and a name if you like,
+- **Sign up** with e-mail, password (at least 12 characters) and a name if you like,
   then follow the link in the confirmation e-mail. An account that is not confirmed within 31
   days is deleted by the next cleanup. Some sites also check with Cloudflare Turnstile that
   you are not a program. An administrator can close sign-up, and can create accounts from the
   user list.
+- **When your password or e-mail address changes**, you get an e-mail about it. If it was not
+  you, ask for a new password and tell an administrator.
 - **Sign in** with **Login** in the top bar. "Remember me" keeps you signed in.
   Without it, the session ends after 30 minutes without activity.
 - **Forgot the password:** use the link on the sign-in page. The e-mailed link
@@ -119,10 +121,12 @@ browser with the Screen Wake Lock API, over HTTPS or on `localhost`.
 
 | Card | What it does |
 | ---- | ------------ |
-| Database Maintenance | Removes old deleted records and unconfirmed accounts, recounts, or rebuilds web addresses |
+| Database Maintenance | Removes old deleted records, unconfirmed accounts and old errors, recounts, or rebuilds web addresses |
 | Soft-Deleted Records | Counts and opens the deleted lists |
 | User Management | Opens the user list and turns sign-up on or off |
 | Units Management | Opens the units |
+| API | Makes and revokes the keys that let other programs [read the recipes](API.md) |
+| Errors | Opens what went wrong on the site, where in the code and how often; mark an error as resolved when it is fixed |
 | Log Files | Shows log sizes and empties the logs. Only there when there are log files, so not in production |
 
 Rebuilding web addresses (slugs) or renaming a record can change its address. Links to

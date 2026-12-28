@@ -8,6 +8,7 @@ class User < ApplicationRecord
   has_many :recipes,
     dependent: :restrict_with_error,
     inverse_of: :user
+  has_many :api_keys, dependent: :destroy
 
   # == Validations ==========================================================
   validates :email, presence: true, uniqueness: { case_sensitive: false }
@@ -30,6 +31,12 @@ class User < ApplicationRecord
   def active_for_authentication? = super && disabled_at.nil?
 
   def inactive_message = disabled_at ? :disabled : super
+
+  # Letters such as "å" take more than one byte (see password_length in devise.rb).
+  validate do
+    limit = Devise.password_length.max
+    errors.add(:password, :too_many_bytes, count: limit) if password && password.length <= limit && password.bytesize > limit
+  end
 
   # Without an administrator nobody can reach the admin pages again.
   def last_admin?

@@ -2,6 +2,12 @@
 da:
   activerecord:
     attributes:
+      api_key:
+        expires_on: Virker til og med
+        last_used_at: Sidst brugt
+        name: Navn
+        user: Bruger
+        user_id: Bruger
       category:
         description: Beskrivelse
         friendly_id: Navn
@@ -52,6 +58,9 @@ da:
         locale: Sprog
         name: Navn
     models:
+      api_key:
+        one: API-nøgle
+        other: API-nøgler
       category:
         one: Kategori
         other: Kategorier

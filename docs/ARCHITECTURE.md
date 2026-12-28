@@ -99,7 +99,8 @@ visitor -> reverse proxy (TLS, compression) -> kamal-proxy -> app
 ```
 
 Kamal deploys one container to one server, because SQLite is a file. kamal-proxy
-picks the app by hostname and switches to a new version when its `/up` answers.
+picks the app by hostname and switches to a new version when its `/up` answers. `/health`
+(`HealthController`) also tries the database, cache and storage, for a monitor with a key.
 The database, uploads and pre-deploy backups are in the `enterprise_storage`
 volume. The app side is `config/deploy.yml` and `.kamal/`. Steps are in [Installation](INSTALLATION.md#kamal).
 
@@ -238,14 +239,31 @@ there are log files, their sizes, runs the maintenance tasks and turns public si
 `Admin::Cleanup` and e-mails the administrators; its mails go through the
 default in-memory queue, which a restart empties. The cleanup also runs
 `User.delete_unconfirmed`, which leaves administrators, disabled accounts and owners of
-recipes alone.
+recipes alone, and removes errors not seen for 90 days.
+
+Errors go to the `rails_error_dashboard` engine, mounted at `/red`, through Rails' own error
+reporter. It has a second SQLite database (`error_dashboard` in `config/database.yml`), with
+its migrations in `db/error_dashboard_migrate` and its schema in
+`db/error_dashboard_schema.rb`. The settings, the administrator check and the wider Content
+Security Policy for its pages are in `config/initializers/rails_error_dashboard.rb`. An error
+the app handles itself is only kept when reported with `severity: :error`:
+`Rails.error.report(error, severity: :error)`.
 
 The sign-up form has a hidden field, rate limits and, when its keys are set, Cloudflare
 Turnstile (`app/services/turnstile.rb`). Only that page's Content Security Policy allows
-Cloudflare, so the page is loaded without Turbo.
+Cloudflare, so the page is loaded without Turbo. The `Permissions-Policy` header is set in
+`config/application.rb`, because Rails still sends it under its old name.
 
 `Users::DeletionService` deletes a user, after moving or permanently deleting
 their recipes. It saves recipes one by one so the stored counts follow.
+
+## API
+
+`/api/v1` answers with JSON ([API](API.md)). `Api::BaseController` builds on
+`ActionController::API`: no session, no language and no HTML. `ApiKey` stores a SHA-256
+fingerprint, which is enough for a long random key, and belongs to the user it acts as.
+The key for `/health` is a setting instead, because `/health` must answer when the database
+does not.
 
 ## Feeds
 

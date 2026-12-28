@@ -1,6 +1,24 @@
 ---
 en:
   admin:
+    api_keys:
+      index:
+        copy_now: Copy the key now. It is not shown again.
+        expired: Expired
+        intro: A key lets another program read the site's recipes. The program acts as the key's user and can never do more than that user.
+        key: Key
+        never_used: Never
+        new: New Key
+        no_end: No end date
+        none: There are no keys.
+        revoke: Revoke %{name}
+        revoke_confirm: Programs that use the key %{name} stop working at once. Revoke it?
+        title: API Keys
+      new:
+        create: Create key
+        expires_hint: Leave empty for a key without an end date.
+        hint: Make one key for each program, so that you can revoke one without stopping the others.
+        title: New API Key
     dashboard:
       index:
         title: Admin Dashboard
@@ -23,11 +41,15 @@ en:
         review: Please review the application logs for more detailed information and take the necessary action to resolve this issue.
         subject: Cleanup Job Failed
     site_settings:
+      api_card:
+        intro: Let other programs read the recipes.
+        title: API
+        view: View API Keys
       database_maintenance_card:
         all: Run All Tasks
         all_confirm: This will run cleanup, update counters, and regenerate slugs. Continue?
         cleanup: Clean Up Old Records
-        cleanup_confirm: This permanently removes records deleted over 30 days ago, and accounts not confirmed within 31 days. Continue?
+        cleanup_confirm: This permanently removes records deleted over 30 days ago, accounts not confirmed within 31 days, and errors not seen for 90 days. Continue?
         counters: Update Counter Caches
         counters_confirm: This will recalculate all counter caches. Continue?
         intro: Run cleanup and optimisation tasks without leaving the dashboard.
@@ -39,9 +61,15 @@ en:
         intro: View and restore soft-deleted records.
         recent: "%{count} under 30d"
         title: Soft-Deleted Records
+      errors_card:
+        intro: See what went wrong, where in the code and how often.
+        title: Errors
+        view: View Errors
       log_files_card:
         confirm: Are you sure you want to truncate all log files? This cannot be undone.
+        file: File
         intro: View log file sizes and truncate all logs.
+        size: Size
         title: Log Files
         truncate: Truncate All Logs
       signup_card:
@@ -199,6 +227,7 @@ en:
       invalid_unit_name: can only contain letters, numbers, spaces, hyphens, and periods
       invalid_url: must be a valid URL
       quantity_range: must be between 0 and 1,000,000
+      too_many_bytes: is too long (maximum is %{count} bytes, and letters such as å count as two)
       used_by_deleted_recipes: 'Cannot remove the category: deleted recipes still use it'
       used_by_recipes: Cannot delete ingredient with associated recipes
   feeds:

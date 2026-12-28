@@ -5,6 +5,12 @@ en:
       cleanup:
         alert: Not authorized.
         notice: Cleanup job has been queued. You'll be notified when it's complete.
+    api_key:
+      create:
+        alert: The key could not be created.
+        notice: The key was created.
+      destroy:
+        notice: The key was revoked.
     category:
       destroy:
         alert: Cannot delete category with associated recipes.
@@ -68,4 +74,5 @@ en:
       sign_up_not_verified: We could not check that you are not a program. Please try again.
       sign_up_refused: Sign-up could not be completed. Leave the hidden field empty and try again.
       too_many_attempts: Too many attempts. Please try again in a few minutes.
+      too_many_requests: Too many requests. Please try again later.
       unauthorized: You can only view your own profile.

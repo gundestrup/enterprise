@@ -35,7 +35,7 @@ module Admin
       yield
       done message
     rescue ActiveRecord::ActiveRecordError => e
-      Rails.error.report(e)
+      Rails.error.report(e, severity: :error)
       redirect_to admin_root_path, status: :see_other, alert: t("flash.admin.failed")
     end
 

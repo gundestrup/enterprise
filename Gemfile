@@ -41,7 +41,7 @@ gem "stimulus-rails", "~> 1.3", ">= 1.3.4"
 
 # position gem for feeds
 # https://github.com/brendon/positioning
-gem "positioning", "~> 0.4.8"
+gem "positioning", "~> 0.5.1"
 
 # caching counter
 gem "counter_culture", "~> 3.14"
@@ -58,6 +58,9 @@ gem "ruby-vips", "~> 2.3"
 
 # Full-text search with SQLite FTS5
 gem "activerecord-searchable", "~> 0.1.2"
+
+# Keeps the errors that happen, for administrators at /red
+gem "rails_error_dashboard", "~> 0.18.1"
 
 group :development, :test do
   # Finds missing and unused translations (test/i18n_test.rb)

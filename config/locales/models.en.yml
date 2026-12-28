@@ -2,6 +2,12 @@
 en:
   activerecord:
     attributes:
+      api_key:
+        expires_on: Works until
+        last_used_at: Last used
+        name: Name
+        user: User
+        user_id: User
       category:
         description: Description
         friendly_id: Name
@@ -52,6 +58,9 @@ en:
         locale: Language
         name: Name
     models:
+      api_key:
+        one: API key
+        other: API keys
       category:
         one: Category
         other: Categories
