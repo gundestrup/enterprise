@@ -97,6 +97,19 @@ class OriginalImportTest < ActiveSupport::TestCase
     assert_equal [ 1.5, 0.5, 2.0, 0.0 ], [ "1,5", "1/2", "2-3", "" ].map { OriginalImport.quantity(it) }
   end
 
+  test "the file comes from the command, then from .env.local, then the default" do
+    settings = "#{@path}.env"
+    assert_equal "storage/original.sqlite", OriginalImport.file(settings:)
+    File.write(settings, "IMPORT_FILE=\n")
+    assert_equal "storage/original.sqlite", OriginalImport.file(settings:)
+    File.write(settings, "IMPORT_FILE=~/old.sqlite\n")
+    assert_equal "~/old.sqlite", OriginalImport.file(settings:)
+    ENV["FILE"] = "other.sqlite"
+    assert_equal "other.sqlite", OriginalImport.file(settings:)
+  ensure
+    ENV.delete("FILE")
+  end
+
   test "says what it leaves behind" do
     assert_equal [ "Not imported: movies (1 rows)", %(Skipped an ingredient of "Øllebrød": 1 g. unknown ingredient 6) ], import[:warnings].sort
   end

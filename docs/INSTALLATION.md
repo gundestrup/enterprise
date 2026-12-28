@@ -44,7 +44,7 @@ To develop with the data of the original program, make `storage/original.sqlite`
 with its `-wal` and `-shm` files, and run:
 
 ```bash
-bin/rails db:import_original FILE=storage/original.sqlite
+bin/rails db:import_original
 ```
 
 The users are the real ones, each with a new random password; set one with
@@ -115,6 +115,7 @@ in `storage/`.
 | `SMTP_USERNAME`, `SMTP_PASSWORD` | Mail server login, if needed | |
 | `MAX_UPLOAD_MB` | Largest picture in a description, in whole megabytes. A proxy in front can have a lower limit of its own | 10 |
 | `SEED_LANGUAGE` | Language of the [first records](#first-records) of a new database: `en`, `da` or `none` | `en` |
+| `IMPORT_FILE` | The file for [moving from the original program](#moving-from-mysql). `FILE=` in the command wins | `storage/original.sqlite` |
 | `PORT` | Port the server listens on | 3000 |
 | `RAILS_MAX_THREADS` | Threads per server process | 3 |
 | `WEB_CONCURRENCY` | Server processes, at most one per core; each has its own memory and list cache | one process |
@@ -455,7 +456,8 @@ versions of the database are refused.
    Every table must say **Create** under Mapping. Keep the names of tables and columns.
 6. Finish, and disconnect the SQLite connection.
 
-The file holds e-mail addresses and old password hashes: keep it private.
+The file holds e-mail addresses and old password hashes: keep it private. If it is somewhere
+else, set `IMPORT_FILE` in [`.env.local`](#configuration), such as `~/Downloads/old.sqlite`.
 
 ### 2. Import the file
 
@@ -463,13 +465,13 @@ The import makes the new database if there is none, and refuses one
 that already has recipes or other content. The file is only read. See first what would happen:
 
 ```bash
-RAILS_ENV=production bin/rails db:import_original FILE=storage/original.sqlite DRY_RUN=1
+RAILS_ENV=production bin/rails db:import_original DRY_RUN=1
 ```
 
 Then import:
 
 ```bash
-RAILS_ENV=production bin/rails db:import_original FILE=storage/original.sqlite
+RAILS_ENV=production bin/rails db:import_original
 ```
 
 Users, recipes, ingredients, food categories, units and feeds are imported. Compare the

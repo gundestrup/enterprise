@@ -1,5 +1,5 @@
 namespace :db do
-  desc "Fill an empty database from the original program's (FILE=storage/original.sqlite; OWNER=email owns the recipes, DRY_RUN=1 changes nothing)"
+  desc "Fill an empty database from the original program's (IMPORT_FILE in .env.local; DRY_RUN=1 changes nothing, OWNER=email owns the recipes)"
   task :import_original do
     ENV["SEED_LANGUAGE"] = "none" # a database made here must stay empty
     Rake::Task["db:prepare"].invoke
@@ -11,14 +11,14 @@ namespace :db do
       owner = email && (User.find_by(email: email) || User.create!(email: email, name: email.split("@").first,
         password: (dry_run || !$stdin.tty?) ? SecureRandom.base58(24) : $stdin.getpass("New password for #{email}: "),
         role: :admin, confirmed_at: Time.current))
-      result = OriginalImport.new(ENV.fetch("FILE")).call(owner:, dry_run:)
+      result = OriginalImport.new(OriginalImport.file).call(owner:, dry_run:)
       # A dry run also removes the owner created above.
       raise ActiveRecord::Rollback if dry_run
     end
     puts "Dry run, nothing saved." if dry_run
     result[:counts].each { |name, count| puts "#{count.to_s.rjust(6)}  #{name}" }
     result[:warnings].each { puts "  #{it}" }
-  rescue ArgumentError, KeyError => error
+  rescue ArgumentError => error
     abort error.message
   end
 

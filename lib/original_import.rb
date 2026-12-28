@@ -9,6 +9,13 @@ class OriginalImport
   # A whole or decimal number, or a fraction: what an amount can hold without loss.
   NUMBER = %r{\A\d+([.,]\d+)?\z|\A\d+\s*/\s*[1-9]\d*\z}
 
+  # The file to import: FILE of the command, else IMPORT_FILE of .env.local, which only production loads.
+  # @return [String]
+  def self.file(settings: Rails.root.join(".env.local"))
+    require "dotenv"
+    ENV["FILE"].presence || ENV["IMPORT_FILE"].presence || Dotenv.parse(settings)["IMPORT_FILE"].presence || "storage/original.sqlite"
+  end
+
   # "1,5" and "1/2" are numbers; "2-3" keeps the lower one.
   # @return [Float]
   def self.quantity(text)

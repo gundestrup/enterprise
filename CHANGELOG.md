@@ -14,8 +14,8 @@ Notable changes to this project, following
 ### Changed
 
 - Moving from the original program needs no MySQL connection: copy its database to a SQLite
-  file with DBeaver, then run `bin/rails db:import_original FILE=storage/original.sqlite`
-  ([steps](docs/INSTALLATION.md#moving-from-mysql)).
+  file with DBeaver, then run `bin/rails db:import_original`
+  ([steps](docs/INSTALLATION.md#moving-from-mysql)). `IMPORT_FILE` in `.env.local` names the file.
 - The import adds old amounts that do not fit one line and one number, such as "1-2" or the
   same ingredient in two units, to the recipe's text. A second unit was dropped before.
 
