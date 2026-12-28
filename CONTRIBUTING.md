@@ -91,7 +91,8 @@ bin/ci                                           # everything CI checks
 - The browser tests use up to four browsers; set `PARALLEL_WORKERS=1` to follow
   one. Selenium downloads a matching Chrome driver on first use. For your own
   Chromium set `CHROME_BIN` and `SE_CHROMEDRIVER`.
-- Coverage is written to `coverage/index.html`.
+- Coverage is written to `coverage/index.html`. CI also sends it to
+  [SonarQube Cloud](https://sonarcloud.io/project/overview?id=gundestrup_enterprise).
 
 ## Translations
 

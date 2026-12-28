@@ -53,8 +53,12 @@ jobs:
       image: ruby:3.4.13
     env:
       RAILS_ENV: test
+      # Pull requests from forks and release tags have no token, so they skip the scan.
+      SCAN: ${{ secrets.SONAR_TOKEN != '' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0 # SonarQube tells new code from old by its history
 
       - name: Install system deps (ruby-vips)
         run: apt-get update -qq && apt-get install -y -qq build-essential libvips
@@ -69,6 +73,18 @@ jobs:
 
       - name: Tests
         run: bin/rails test
+
+      # A new version starts a new period of "new code" there.
+      - name: Give SonarQube the version
+        if: env.SCAN == 'true'
+        run: printf '\nsonar.projectVersion=%s\n' "$(cat VERSION)" >> sonar-project.properties
+
+      - name: SonarQube Cloud scan
+        if: env.SCAN == 'true'
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: https://sonarcloud.io
 
   system-test:
     runs-on: ubuntu-latest
