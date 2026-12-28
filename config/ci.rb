@@ -4,7 +4,7 @@ CI.run do
   step "Setup", "bin/setup --skip-server"
 
   step "Style: Ruby", "bin/rubocop"
-  step "Style: Markdown", "npx --yes markdownlint-cli2@0.23.2"
+  step "Style: Markdown", "npx --yes --ignore-scripts markdownlint-cli2@0.23.2"
 
   step "Security: Importmap vulnerability audit", "bin/importmap audit"
   step "Security: bundler-audit dependency scan", "bin/bundler-audit check --update"

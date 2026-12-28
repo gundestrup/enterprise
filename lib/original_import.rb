@@ -81,7 +81,7 @@ class OriginalImport
 
   def import(owner)
     users = import_users
-    owner ||= users.find(&:admin?) or raise "No administrator in the old data; name one with OWNER=you@example.com"
+    owner ||= users.find(&:admin?) || raise("No administrator in the old data; name one with OWNER=you@example.com")
     units = import_units
     ingredients = import_ingredients
     recipes = import_recipes(import_categories, owner)
