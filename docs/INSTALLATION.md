@@ -39,6 +39,17 @@ To change a password in development:
   `Links in` in `log/development.log`. Do not copy the link from the e-mail itself in
   the log, where it is cut in two.
 
+To develop with the data of the original program, make `storage/original.sqlite` as in
+[Moving from MySQL](#moving-from-mysql). Stop the app, remove `storage/development.sqlite3`
+with its `-wal` and `-shm` files, and run:
+
+```bash
+bin/rails db:import_original FILE=storage/original.sqlite
+```
+
+The users are the real ones, each with a new random password; set one with
+`db:set_password`. The automated tests use made-up data and never read this file.
+
 ## First administrator
 
 There is no seeded account. Sign up in the app, then in `bin/rails console` (add
@@ -410,21 +421,6 @@ the volume as `storage/production.sqlite3`, remove any `-wal` and `-shm` files
 next to it and start the app, as in "Backup and restore". Run
 `docker exec enterprise ./bin/rails db:migrate` if the code is newer than the dump.
 The users keep their passwords.
-
-```bash
-bin/rails db:dump_anonymized
-```
-
-makes a copy with no personal data for tests, demos or a bug report. The first
-administrator becomes **Test Admin** and the others **Test User 2**, **Test User 3** and so
-on, each with a random address at `example.test`, where no mail can arrive. The command
-prints the addresses. All share one password (`PASSWORD=` sets it; otherwise a random one is
-printed). Roles, recipes and everything else stay. Free text in recipe descriptions is not
-checked, so read it before sharing the file outside the project.
-
-To develop with such a copy, stop the app, remove `storage/development.sqlite3` with its
-`-wal` and `-shm` files, copy the file there and run `bin/rails db:migrate`. Uploaded
-pictures are not in it.
 
 ## Upgrading
 

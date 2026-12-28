@@ -1,6 +1,6 @@
 ---
 name: deploy-and-data
-description: Deploy this app with Kamal and handle its data safely - deploy, rollback, backups, restore, database dumps, the anonymised copy, maintenance tasks, production settings and the Docker image. Use when deploying or rolling back, copying, restoring, importing or sharing the database, running a task or console on the server, changing config/deploy.yml, .kamal, the Dockerfile, production.rb or an environment variable, or updating gems and Ruby.
+description: Deploy this app with Kamal and handle its data safely - deploy, rollback, backups, restore, database dumps, maintenance tasks, production settings and the Docker image. Use when deploying or rolling back, copying, restoring, importing or sharing the database, running a task or console on the server, changing config/deploy.yml, .kamal, the Dockerfile, production.rb or an environment variable, or updating gems and Ruby.
 ---
 
 # Deploy and data
@@ -56,7 +56,6 @@ A rollback brings back the code, not the data. To restore the data, follow
 | ---- | ------ | ------------- |
 | `db:dump` | `storage/dumps/`, real users and password hashes | **No** |
 | `db:backup` | `storage/backups/`, the newest 20 | **No** |
-| `db:dump_anonymized` | `storage/dumps/`, users replaced | After reading the recipe texts |
 
 - Do not copy a `.sqlite3` file while the app runs: recent changes are in the `-wal` file.
   Use `db:dump`, or `.backup` in the `sqlite3` command.

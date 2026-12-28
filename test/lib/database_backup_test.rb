@@ -32,6 +32,14 @@ class DatabaseBackupTest < ActiveSupport::TestCase
     assert_path_exists old.second
   end
 
+  test "a dump does not replace a file" do
+    file = @directory.join("mine.sqlite3")
+    file.write("mine")
+
+    assert_raises(RuntimeError) { DatabaseBackup.dump(to: file) }
+    assert_equal "mine", file.read
+  end
+
   test "does nothing when there is no database yet" do
     assert_nil DatabaseBackup.create(database: "storage/none.sqlite3", directory: @directory)
     assert_empty @directory.children

@@ -69,10 +69,9 @@ files. `db/migrate` starts with one migration that creates the whole schema of
 December 2026; the 78 before it, written for MySQL, are gone.
 `lib/original_import.rb` imports the original program's data from a SQLite copy of its
 MySQL database (`db:import_original`).
-`lib/dump_anonymizer.rb` writes a consistent copy of the database
-(`db:dump`, `VACUUM INTO`) and a copy with e-mail addresses, names, tokens,
-and IP addresses replaced (`db:dump_anonymized`); the files go to
-`storage/dumps/`, which git ignores. Recipe text is not checked.
+`lib/database_backup.rb` writes consistent copies of the database (`VACUUM INTO`): `db:dump`
+to `storage/dumps/` and `db:backup`, before each deploy, to `storage/backups/`. Git ignores
+both.
 
 Recipe search is full text (FTS5) through `activerecord-searchable`. The index,
 `recipe_search_index`, holds each recipe's name, description and ingredient

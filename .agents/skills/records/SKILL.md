@@ -94,8 +94,7 @@ negative numbers while it works, so do not validate or write `position` yourself
 3. Its name in both `config/locales/models.*.yml` files. `test/i18n_test.rb` fails
    when a validated field has no name.
 4. The page that shows it. If that part is cached, check the key.
-5. If it holds personal data, `lib/dump_anonymizer.rb` must clear it.
-6. If recipes should be found by it, see [recipe-search](../recipe-search/SKILL.md).
+5. If recipes should be found by it, see [recipe-search](../recipe-search/SKILL.md).
 
 ## Adding a model with soft delete
 

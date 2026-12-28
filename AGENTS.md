@@ -32,7 +32,6 @@ bin/ci                    # everything above and Markdown lint
 bin/install-hooks.sh      # once per clone: pre-commit and pre-push hooks
 bin/rails db:dump         # copy of the database in storage/dumps/ (real data)
 bin/rails db:backup       # copy in storage/backups/, made before each deploy (real data)
-bin/rails db:dump_anonymized  # same as db:dump, with users made anonymous (read the texts before sharing)
 bin/rails 'version:bump[patch]'  # or minor, major: only for a release, when asked
 ```
 
@@ -84,8 +83,8 @@ bin/rails 'version:bump[patch]'  # or minor, major: only for a release, when ask
 - Never commit or show `.env.local`: it holds the server's address and the secrets.
 - Files in `storage/dumps/` from `db:dump` and in `storage/backups/` hold real
   users and password hashes:
-  never commit, quote or send them. Share only `db:dump_anonymized` output, and
-  read recipe text first, which is not anonymised.
+  never commit, quote or send them. The same goes for `storage/original.sqlite`, the
+  original program's database.
 - Deploys (`bin/kamal deploy`) must never replace the production data. Deploy only
   when asked.
 - There is no Pundit. Set `authenticate_user!`, `authorize_admin` or an owner

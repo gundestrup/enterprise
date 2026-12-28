@@ -21,6 +21,8 @@ Notable changes to this project, following
 
 ### Removed
 
+- `bin/rails db:dump_anonymized`. Development data now comes from the original program's file
+  ([steps](docs/INSTALLATION.md#development)); `db:dump` and `db:backup` stay.
 - `bin/rails db:import_mysql`, with the `mysql2` gem, and with it the import from a MySQL
   database that has today's tables. Version 1.0.0 still has it.
 

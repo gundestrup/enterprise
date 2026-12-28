@@ -46,8 +46,6 @@ changed nothing.
   through the reset link.
 - Never permit `role` from a form. `make_admin` and `remove_admin` are separate actions.
 - A new Devise field needs `configure_permitted_parameters` in `ApplicationController`.
-- A new column with personal data must be cleared in `lib/dump_anonymizer.rb`, with a
-  test in `test/lib/dump_anonymizer_test.rb`.
 - A secret or token in a parameter must be covered by
   `config/initializers/filter_parameter_logging.rb`.
 
