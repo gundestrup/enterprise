@@ -23,6 +23,26 @@ class ErrorDashboardTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "the oven is off"
   end
 
+  test "an e-mail address inside a text is not kept" do
+    failed = assert_raises(RuntimeError) do
+      raise IOError, "550 <søren.b+x@mail.example.com> user unknown"
+    rescue IOError
+      raise "Could not write to someone@example.com, try again"
+    end
+
+    show_error_pages do
+      failing_with(failed) { get recipes_path(q: "from visitor@example.com", note: "soup") }
+    end
+
+    error = ErrorLog.sole
+    assert_equal "Could not write to [FILTERED], try again", error.message
+    assert_equal "550 <[FILTERED]> user unknown", JSON.parse(error.exception_cause).sole["message"]
+    assert_includes error.request_url, "note=soup"
+    assert_equal "from [FILTERED]", JSON.parse(error.request_params)["q"]
+    kept = [ error, *error.error_occurrences ].map { it.attributes.to_json }.join
+    assert_no_match(/example|søren|visitor|someone/, kept.gsub("www.example.com", ""))
+  end
+
   test "a missing page is not kept as an error" do
     show_error_pages do
       get "/no-such-page"

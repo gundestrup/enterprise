@@ -6,6 +6,11 @@ Notable changes to this project, following
 
 ## [Unreleased]
 
+### Fixed
+
+- The error dashboard no longer keeps an e-mail address that is part of an error's text, such
+  as a mail server's answer.
+
 ## [1.3.0] - 2026-12-28
 
 ### Added

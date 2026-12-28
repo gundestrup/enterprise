@@ -26,6 +26,22 @@ RailsErrorDashboard.configure do |config|
   config.enable_source_code_integration = true
 end
 
+# The gem leaves out fields named email, but not an address inside a text, such as a mail
+# server's "550 <someone@example.com> user unknown". Two of the fields are JSON, which writes
+# "<" as "\u003c": such codes are kept whole. The lengths are limited, so that a long text
+# without an address costs no time.
+RailsErrorDashboard::Services::SensitiveDataFilter.singleton_class.prepend(Module.new do
+  def filter_attributes(attributes)
+    address = /(?<code>\\u\h{4}|\\.)|[[:word:].+%-]{1,64}(?:@|%40)[[:word:]-]{1,63}(?:\.[[:word:]-]{1,63})+/
+
+    super.to_h do |field, value|
+      next [ field, value ] unless self::FILTERED_FIELDS.include?(field) && value.is_a?(String)
+
+      [ field, value.gsub(address) { $~[:code] || self::FILTERED_REPLACEMENT } ]
+    end
+  end
+end)
+
 # The gem's pages load these from a CDN. They are named one by one, so nothing else there
 # may run, and only on these pages. Google's fonts are left out: the browser's own are used.
 # After updating the gem, test/integration/error_dashboard_test.rb tells what changed.

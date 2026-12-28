@@ -338,7 +338,7 @@ written, and its size on the dashboard stays empty.
 
 Errors are kept and shown to administrators at `/red`, or **Admin → View Errors**. It needs
 no settings and no second password. An error is stored with its page address, form values,
-the visitor's IP address and browser; passwords, tokens, keys and e-mail fields are left out.
+the visitor's IP address and browser; passwords, tokens, keys and e-mail addresses are left out.
 Pages that do not exist are not counted as errors.
 
 They are in `storage/production_errors.sqlite3`, apart from the recipes, so `db:backup` and
