@@ -366,6 +366,46 @@ With Kamal: `bin/kamal cleanup` from your machine, or every night from the serve
 30 3 * * * docker exec $(docker ps -qf label=service=enterprise -f label=role=web | head -1) bin/rails maintenance:cleanup_old_deletions
 ```
 
+A server without cron (`crontab: command not found`) can use a systemd timer of the deploy
+user instead. Create two files in `~/.config/systemd/user/` on the server. In a unit file, `$`
+is written `$$`.
+
+`enterprise-cleanup.service`:
+
+```ini
+[Unit]
+Description=Enterprise cleanup
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'docker exec $$(docker ps -qf label=service=enterprise -f label=role=web | head -1) bin/rails maintenance:cleanup_old_deletions'
+```
+
+`enterprise-cleanup.timer`:
+
+```ini
+[Unit]
+Description=Enterprise cleanup every night
+
+[Timer]
+OnCalendar=*-*-* 03:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+```
+
+Then turn it on, run it once and read what it did. The first command lets the timer run when
+nobody is logged in:
+
+```bash
+loginctl enable-linger
+systemctl --user daemon-reload
+systemctl --user enable --now enterprise-cleanup.timer
+systemctl --user start enterprise-cleanup.service
+journalctl --user -u enterprise-cleanup.service
+```
+
 ## Maintenance
 
 | Task | Command |
