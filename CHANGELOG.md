@@ -10,6 +10,10 @@ Notable changes to this project, following
 
 - The search page shows results while you type.
 
+### Fixed
+
+- The error dashboard records the deployed commit with each error.
+
 ## [1.3.1] - 2026-12-29
 
 ### Fixed

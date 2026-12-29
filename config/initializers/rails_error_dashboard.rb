@@ -22,6 +22,8 @@ RailsErrorDashboard.configure do |config|
 
   config.application_name = "Enterprise"
   config.app_version = Rails.root.join("VERSION").read.chomp
+  # The deployed commit: Kamal sets this in the container, which has no .git to read it from.
+  config.git_sha = ENV["KAMAL_VERSION"]
   # Shows the lines of code around the error.
   config.enable_source_code_integration = true
 end

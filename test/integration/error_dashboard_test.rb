@@ -14,6 +14,7 @@ class ErrorDashboardTest < ActionDispatch::IntegrationTest
     error = ErrorLog.sole
     assert_equal "RuntimeError", error.error_type
     assert_equal AppVersion.new.to_s, error.app_version
+    assert_equal "0123abc", error.git_sha
     assert_includes error.request_url, "q=soup"
     assert_no_match "very-secret", error.attributes.to_json
 

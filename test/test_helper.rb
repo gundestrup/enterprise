@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 ENV["RAILS_ENV"] ||= "test"
+# As in a container that Kamal started. Read when the app boots.
+ENV["KAMAL_VERSION"] = "0123abc"
 require "simplecov"
 require "simplecov-cobertura"
 SimpleCov.start "rails" do
