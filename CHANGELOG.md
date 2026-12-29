@@ -6,6 +6,8 @@ Notable changes to this project, following
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-29
+
 ### Added
 
 - The search page shows results while you type.
@@ -314,7 +316,8 @@ and its data can be [moved over](docs/INSTALLATION.md#moving-from-mysql).
 - `bootsnap` 1.27.1 (GHSA-g89x-j74c-fw84).
 - Gem updates for CVE-2026-132825 (Ruby) and GHSA-xw3h-pgr9-3vg7 (Puma).
 
-[Unreleased]: https://github.com/gundestrup/enterprise/compare/v1.3.1...main
+[Unreleased]: https://github.com/gundestrup/enterprise/compare/v1.4.0...main
+[1.4.0]: https://github.com/gundestrup/enterprise/releases/tag/v1.4.0
 [1.3.1]: https://github.com/gundestrup/enterprise/releases/tag/v1.3.1
 [1.3.0]: https://github.com/gundestrup/enterprise/releases/tag/v1.3.0
 [1.2.0]: https://github.com/gundestrup/enterprise/releases/tag/v1.2.0
