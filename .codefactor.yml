@@ -1,4 +1,0 @@
-# https://docs.codefactor.io/configuration/customization/
-# Copied in by rails_error_dashboard: they have run, and are not ours to tidy.
-exclude:
-  - "db/error_dashboard_migrate/**"
