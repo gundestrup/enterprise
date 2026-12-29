@@ -133,26 +133,20 @@ module ApplicationHelper
   #   action_button(:back, items_path, variant: :headline, label: 'Back to List')
   #   action_button(:delete, @item, method: :delete, confirm: 'Are you sure?', color: :danger)
   #
-  def action_button(action, url = nil, **opts)
+  def action_button(action, url = nil, label: nil, tooltip: nil, variant: :table_icon, color: :primary,
+                    method: nil, confirm: nil, data: {}, **options)
     action_config = BUTTON_ACTIONS[action]
     raise ArgumentError, "Unknown action: #{action}" unless action_config
 
-    # Options are pulled from opts so callers keep the same keyword API.
-    label = opts.delete(:label) || t("buttons.#{action}.label")
-    tooltip = opts.delete(:tooltip) || t("buttons.#{action}.tooltip")
-    variant = opts.delete(:variant) || :table_icon
-    color = opts.delete(:color) || :primary
-    method = opts.delete(:method)
-    confirm = opts.delete(:confirm)
-
-    data = opts.delete(:data) || {}
-    data[:turbo_confirm] = confirm if confirm
+    label ||= t("buttons.#{action}.label")
+    tooltip ||= t("buttons.#{action}.tooltip")
+    data = data.merge(turbo_confirm: confirm) if confirm
 
     html_opts = {
       class: action_button_classes(variant, color),
       "aria-label": tooltip,
       title: tooltip
-    }.merge(opts)
+    }.merge(options)
     content = action_button_content(action_config[:icon], variant, label)
 
     if method && method != :get

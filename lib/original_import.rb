@@ -183,11 +183,17 @@ class OriginalImport
         unit: units[row["unit_id"]], quantity: row["quantity"].to_s.squish }
       next line if line.values.all?
 
-      @warnings << "Skipped an ingredient of \"#{line[:recipe]&.name || "unknown recipe #{row['recipe_id']}"}\": " \
-        "#{line[:quantity]} #{line[:unit]&.name || "unknown unit #{row['unit_id']}"} " \
-        "#{line[:ingredient]&.name || "unknown ingredient #{row['ingredience_id']}"}"
+      @warnings << skipped_line_warning(row, line)
       nil
     end
+  end
+
+  # Names what is there of a line that lacks its recipe, ingredient or unit.
+  def skipped_line_warning(row, line)
+    recipe = line[:recipe]&.name || "unknown recipe #{row['recipe_id']}"
+    unit = line[:unit]&.name || "unknown unit #{row['unit_id']}"
+    ingredient = line[:ingredient]&.name || "unknown ingredient #{row['ingredience_id']}"
+    "Skipped an ingredient of \"#{recipe}\": #{line[:quantity]} #{unit} #{ingredient}"
   end
 
   def add_to_text(recipe, amounts)

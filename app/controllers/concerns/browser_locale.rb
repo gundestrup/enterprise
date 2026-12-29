@@ -34,29 +34,33 @@ module BrowserLocale
 
   # @return [Symbol, nil] the language chosen with the switch, if the app has it
   def chosen_locale
-    cookie = cookies[COOKIE].to_s
-    cookie.to_sym if I18n.available_locales.map(&:to_s).include?(cookie)
+    available_locale(cookies[COOKIE])
   end
 
   # @return [Symbol, nil] the signed in user's saved language
   def user_locale
-    locale = current_user&.locale.to_s
-    locale.to_sym if I18n.available_locales.map(&:to_s).include?(locale)
+    available_locale(current_user&.locale)
   end
 
   # @return [Symbol] the first language in Accept-Language that the app has
   def browser_locale
+    accepted_languages.lazy.filter_map { available_locale(it) }.first || I18n.default_locale
+  end
+
+  # @return [Array<String>] the languages in Accept-Language, the most wanted first,
+  #   without those the browser refuses (q=0)
+  def accepted_languages
     header = request.headers["Accept-Language"].to_s
     preferred = header.split(",").filter_map do |part|
       tag, *options = part.split(";").map(&:strip)
       quality = options.find { it.start_with?("q=") }&.delete_prefix("q=") || 1
       [ tag.downcase.split("-").first, quality.to_f ] if tag.present?
     end
-    preferred.sort_by { |_, quality| -quality }.each do |language, quality|
-      next if quality.zero?
+    preferred.sort_by { |_, quality| -quality }.filter_map { |language, quality| language unless quality.zero? }
+  end
 
-      return language.to_sym if I18n.available_locales.map(&:to_s).include?(language)
-    end
-    I18n.default_locale
+  # @return [Symbol, nil] +name+ as a language of the app, or nil if the app has not got it
+  def available_locale(name)
+    name.to_sym if I18n.available_locales.map(&:to_s).include?(name.to_s)
   end
 end
