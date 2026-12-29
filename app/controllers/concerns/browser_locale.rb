@@ -51,12 +51,18 @@ module BrowserLocale
   #   without those the browser refuses (q=0)
   def accepted_languages
     header = request.headers["Accept-Language"].to_s
-    preferred = header.split(",").filter_map do |part|
-      tag, *options = part.split(";").map(&:strip)
-      quality = options.find { it.start_with?("q=") }&.delete_prefix("q=") || 1
-      [ tag.downcase.split("-").first, quality.to_f ] if tag.present?
-    end
+    preferred = header.split(",").filter_map { language_and_quality(it) }
     preferred.sort_by { |_, quality| -quality }.filter_map { |language, quality| language unless quality.zero? }
+  end
+
+  # @return [Array(String, Float), nil] one entry of Accept-Language, such as
+  #   "da-DK;q=0.8", as ["da", 0.8]
+  def language_and_quality(entry)
+    tag, *options = entry.split(";").map(&:strip)
+    return if tag.blank?
+
+    quality = options.find { it.start_with?("q=") }&.delete_prefix("q=") || 1
+    [ tag.downcase.split("-").first, quality.to_f ]
   end
 
   # @return [Symbol, nil] +name+ as a language of the app, or nil if the app has not got it
