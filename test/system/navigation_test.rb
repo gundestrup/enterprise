@@ -79,6 +79,29 @@ class NavigationTest < ApplicationSystemTestCase
     assert_link "Leek soup"
   end
 
+  test "searches while typing on the search page" do
+    visit search_recipes_path(term: "nothing")
+    field = find("main input[type=search]")
+
+    field.set "lee"
+    assert_link "Leek soup"
+    assert_current_path search_recipes_path(term: "lee")
+
+    # The field kept its focus, so typing goes on where it was.
+    assert_equal "term", evaluate_script("document.activeElement.name")
+    page.driver.browser.action.send_keys("k").perform
+    assert_text "Search results for \"leek\""
+    assert_current_path search_recipes_path(term: "leek")
+
+    field.send_keys [ :backspace ] * 4
+    assert_no_link "Leek soup"
+    assert_no_selector "[role=tab]"
+
+    field.send_keys "leek"
+    click_link "Leek soup"
+    assert_selector "h1", text: "Leek soup"
+  end
+
   test "links the footer to other sites in a new tab" do
     visit root_path
 

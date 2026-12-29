@@ -35,6 +35,7 @@ CSP build does not expose to attributes:
 | ---- | ---- | ------- |
 | `flash` | Alpine | Messages that close after five seconds |
 | `themeToggle` | Alpine | Light, dark and LCARS, kept in `localStorage` |
+| `live-search` | Stimulus | Sends the search while typing; the results are a Turbo Frame |
 | `wake-lock` | Stimulus | Keeps the screen on while cooking |
 | `rich-text` | Stimulus | Loads the Trix editor only on pages that have one, and refuses files that `PictureUploads` would refuse |
 

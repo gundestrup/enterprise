@@ -17,7 +17,8 @@ class RecipesController < ApplicationController
   end
 
   def search
-    return redirect_to recipes_path if params[:term].blank?
+    # Emptying the field while typing stays on the page.
+    return redirect_to recipes_path if params[:term].blank? && !turbo_frame_request?
 
     @pagy, @recipes = pagy(:offset, Recipe.search(params[:term]).includes(:category).order(created_at: :desc), limit: 12)
 

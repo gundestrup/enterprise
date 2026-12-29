@@ -214,4 +214,12 @@ class RecipesControllerTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to recipes_path
   end
+
+  test "empties the results when the field is emptied while typing" do
+    get search_recipes_path(term: ""), headers: { "Turbo-Frame" => "search_results" }
+
+    assert_response :success
+    assert_select "turbo-frame#search_results"
+    assert_select "[role=tab]", count: 0
+  end
 end

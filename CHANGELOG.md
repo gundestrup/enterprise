@@ -6,6 +6,10 @@ Notable changes to this project, following
 
 ## [Unreleased]
 
+### Added
+
+- The search page shows results while you type.
+
 ## [1.3.1] - 2026-12-29
 
 ### Fixed

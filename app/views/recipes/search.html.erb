@@ -1,6 +1,8 @@
 <h1 class="title is-3 has-text-centered"><%= page_title t(".title") %></h1>
 
-<%= form_with url: search_recipes_path, method: :get, class: "mb-5" do %>
+<%= form_with url: search_recipes_path, method: :get, class: "mb-5",
+      data: { controller: "live-search", action: "input->live-search#search submit->live-search#cancel",
+              turbo_frame: "search_results" } do %>
   <div class="field has-addons">
     <div class="control is-expanded">
       <input type="search" name="term" class="input" value="<%= params[:term] %>"
@@ -14,62 +16,65 @@
   </div>
 <% end %>
 
-<% if params[:term].present? %>
-  <div class="level is-mobile">
-    <h2 class="level-left subtitle mb-0"><span><%= t(".results_html", term: tag.strong(params[:term])) %></span></h2>
-    <%= link_to t(".clear"), search_recipes_path, class: "level-right button is-small" %>
-  </div>
+<%# Links in the results lead to other pages, so they leave the frame. %>
+<%= turbo_frame_tag "search_results", target: "_top", data: { turbo_action: "replace" } do %>
+  <% if params[:term].present? %>
+    <div class="level is-mobile">
+      <h2 class="level-left subtitle mb-0"><span><%= t(".results_html", term: tag.strong(params[:term])) %></span></h2>
+      <%= link_to t(".clear"), search_recipes_path, class: "level-right button is-small" %>
+    </div>
 
-  <% current = [ [ "recipes", @recipes ], [ "ingredients", @ingredients ], [ "categories", @categories ] ]
-       .find { |_, found| found.any? }&.first || "recipes" %>
-  <div x-data="{ tab: '<%= current %>' }">
-    <div class="tabs">
-      <ul role="tablist">
-        <% [ [ "recipes", "utensils", @pagy.count ], [ "ingredients", "carrot", @ingredients_pagy.count ],
-             [ "categories", "tags", @categories_pagy.count ] ].each do |name, icon, count| %>
-          <li class="<%= 'is-active' if name == current %>" x-bind:class="{ 'is-active': tab === '<%= name %>' }">
-            <a href="#<%= name %>-panel" role="tab" x-on:click.prevent="tab = '<%= name %>'">
-              <%= lucide_icon(icon, class: 'icon-sm mr-1') %>
-              <%= t(".tabs.#{name}") %>
-              <span class="tag is-rounded ml-2"><%= count %></span>
-            </a>
-          </li>
+    <% current = [ [ "recipes", @recipes ], [ "ingredients", @ingredients ], [ "categories", @categories ] ]
+         .find { |_, found| found.any? }&.first || "recipes" %>
+    <div x-data="{ tab: '<%= current %>' }">
+      <div class="tabs">
+        <ul role="tablist">
+          <% [ [ "recipes", "utensils", @pagy.count ], [ "ingredients", "carrot", @ingredients_pagy.count ],
+               [ "categories", "tags", @categories_pagy.count ] ].each do |name, icon, count| %>
+            <li class="<%= 'is-active' if name == current %>" x-bind:class="{ 'is-active': tab === '<%= name %>' }">
+              <a href="#<%= name %>-panel" role="tab" x-on:click.prevent="tab = '<%= name %>'">
+                <%= lucide_icon(icon, class: 'icon-sm mr-1') %>
+                <%= t(".tabs.#{name}") %>
+                <span class="tag is-rounded ml-2"><%= count %></span>
+              </a>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+
+      <div id="recipes-panel" role="tabpanel" x-show="tab === 'recipes'" <%= 'x-cloak' unless current == 'recipes' %>>
+        <% if @recipes.any? %>
+          <div class="columns is-multiline">
+            <%= render partial: 'recipe', collection: @recipes, as: :recipe %>
+          </div>
+          <%= render "shared/pagination", pagy: @pagy, item_name: "recipe" %>
+        <% else %>
+          <%= render "shared/empty", icon: "utensils", title: t(".no_recipes") %>
         <% end %>
-      </ul>
-    </div>
+      </div>
 
-    <div id="recipes-panel" role="tabpanel" x-show="tab === 'recipes'" <%= 'x-cloak' unless current == 'recipes' %>>
-      <% if @recipes.any? %>
-        <div class="columns is-multiline">
-          <%= render partial: 'recipe', collection: @recipes, as: :recipe %>
-        </div>
-        <%= render "shared/pagination", pagy: @pagy, item_name: "recipe" %>
-      <% else %>
-        <%= render "shared/empty", icon: "utensils", title: t(".no_recipes") %>
-      <% end %>
-    </div>
+      <div id="ingredients-panel" role="tabpanel" x-show="tab === 'ingredients'" <%= 'x-cloak' unless current == 'ingredients' %>>
+        <% if @ingredients.any? %>
+          <%= render 'ingredients_list', ingredients: @ingredients %>
+          <%= render "shared/pagination", pagy: @ingredients_pagy, item_name: "ingredient" %>
+        <% else %>
+          <%= render "shared/empty", icon: "carrot", title: t(".no_ingredients") %>
+        <% end %>
+      </div>
 
-    <div id="ingredients-panel" role="tabpanel" x-show="tab === 'ingredients'" <%= 'x-cloak' unless current == 'ingredients' %>>
-      <% if @ingredients.any? %>
-        <%= render 'ingredients_list', ingredients: @ingredients %>
-        <%= render "shared/pagination", pagy: @ingredients_pagy, item_name: "ingredient" %>
-      <% else %>
-        <%= render "shared/empty", icon: "carrot", title: t(".no_ingredients") %>
-      <% end %>
+      <div id="categories-panel" role="tabpanel" x-show="tab === 'categories'" <%= 'x-cloak' unless current == 'categories' %>>
+        <% if @categories.any? %>
+          <div class="columns is-multiline">
+            <%= render 'categories_list', categories: @categories %>
+          </div>
+          <%= render "shared/pagination", pagy: @categories_pagy, item_name: "category" %>
+        <% else %>
+          <%= render "shared/empty", icon: "tags", title: t(".no_categories") %>
+        <% end %>
+      </div>
     </div>
-
-    <div id="categories-panel" role="tabpanel" x-show="tab === 'categories'" <%= 'x-cloak' unless current == 'categories' %>>
-      <% if @categories.any? %>
-        <div class="columns is-multiline">
-          <%= render 'categories_list', categories: @categories %>
-        </div>
-        <%= render "shared/pagination", pagy: @categories_pagy, item_name: "category" %>
-      <% else %>
-        <%= render "shared/empty", icon: "tags", title: t(".no_categories") %>
-      <% end %>
-    </div>
-  </div>
-<% else %>
-  <%= render "shared/empty", icon: "search", title: t(".title"),
-             hint: t(".hint") %>
+  <% else %>
+    <%= render "shared/empty", icon: "search", title: t(".title"),
+               hint: t(".hint") %>
+  <% end %>
 <% end %>
