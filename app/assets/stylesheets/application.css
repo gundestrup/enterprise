@@ -151,3 +151,6 @@ trix-editor.textarea {
   position: absolute;
   left: -100vw;
 }
+
+/* Borg Collective logo in the footer source link */
+img.borg-logo { height: 1.25rem; width: auto; vertical-align: middle; }

@@ -106,7 +106,7 @@ class NavigationTest < ApplicationSystemTestCase
     visit root_path
 
     within "footer" do
-      [ "CSS Validator", "HTML5 Validator", "Source Code" ].each do |name|
+      [ "CSS Validator", "HTML5 Validator", "Borg-Collective" ].each do |name|
         assert_selector "a[target=_blank][rel='noopener noreferrer'][href^='https://']", text: name
       end
     end

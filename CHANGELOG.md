@@ -10,6 +10,11 @@ Notable changes to this project, following
 
 - The search page shows results while you type.
 
+### Changed
+
+- The footer's source code link now shows the Borg Collective logo and name next to the
+  GitHub icon.
+
 ### Fixed
 
 - The error dashboard records the deployed commit with each error.

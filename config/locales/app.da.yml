@@ -393,10 +393,10 @@ da:
         target_same: Opskrifterne kan ikke overføres til den bruger, der slettes
   shared:
     bottomnav:
+      borg_collective: Borg-Collective
       css_validator: CSS-validator
       html_validator: HTML5-validator
       label: Sidefodsnavigation
-      source: Kildekode
     deleted_actions:
       confirm_delete: Slet %{label} for altid? Det kan ikke fortrydes!
       confirm_restore: Gendan %{label}?

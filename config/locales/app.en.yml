@@ -393,10 +393,10 @@ en:
         target_same: Cannot reassign recipes to the same user being deleted
   shared:
     bottomnav:
+      borg_collective: Borg-Collective
       css_validator: CSS Validator
       html_validator: HTML5 Validator
       label: Footer navigation
-      source: Source Code
     deleted_actions:
       confirm_delete: Are you sure you want to permanently delete this %{label}? This action cannot be undone!
       confirm_restore: Are you sure you want to restore this %{label}?

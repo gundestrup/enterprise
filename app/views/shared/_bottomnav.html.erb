@@ -12,7 +12,9 @@
     <% end %>
     <%= link_to 'https://github.com/gundestrup/enterprise', class: 'button is-ghost is-small',
                 target: '_blank', rel: 'noopener noreferrer' do %>
-      <%= lucide_icon('github', class: 'icon-sm') %> <%= t('.source') %>
+      <%= lucide_icon('github', class: 'icon-sm') %>
+      <%= image_tag 'borg-collective-logo.svg', alt: 'Borg Collective', class: 'borg-logo' %>
+      <%= t('.borg_collective') %>
     <% end %>
   </nav>
 </footer>
