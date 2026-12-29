@@ -67,14 +67,15 @@ module ApplicationHelper
   end
 
   def auto_feed_links_with_styles(feeds = {})
-    feeds.map do |format, url|
+    links = feeds.map do |format, url|
       tag(:link,
         :rel => "alternate",
         :type => ((format == :rss) ? "application/rss+xml" : "application/atom+xml"),
         :title => t("feeds.feed_title", kind: format.to_s.upcase),
         :href => url,
         "data-stylesheet" => asset_path("feeds.xsl"))
-    end.join("\n").html_safe
+    end
+    safe_join(links, "\n")
   end
 
   # Returns CSS classes for navigation links with active state
