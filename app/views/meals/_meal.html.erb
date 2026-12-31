@@ -2,7 +2,7 @@
   <div class="is-flex is-justify-content-space-between is-align-items-center">
     <div>
       <span class="mr-2">
-        <%= number_with_precision(meal.quantity, precision: 2, strip_insignificant_zeros: true) %>
+        <span data-servings-target="amount" data-quantity="<%= meal.quantity.to_f %>"><%= number_with_precision(meal.quantity, precision: 2, strip_insignificant_zeros: true) %></span>
         <span class="has-text-grey"><%= meal.unit&.name %></span>
       </span>
       <%= link_to meal.ingredient.name, ingredient_path(meal.ingredient), data: { turbo_frame: "_top" } %>

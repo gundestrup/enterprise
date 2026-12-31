@@ -277,6 +277,7 @@ da:
       back: Tilbage til listen
       title: Rediger ingrediens
     form:
+      basic_hint: Fx salt eller vand. Tælles ikke som manglende, når man finder opskrifter ud fra ingredienser.
       create: Opret ingrediens
       description_placeholder: Skriv en beskrivelse af ingrediensen (valgfri)
       name_placeholder: Skriv ingrediensens navn
@@ -321,9 +322,34 @@ da:
       update: Opdatér
     meal:
       confirm_remove: Er du sikker på, at du vil fjerne denne ingrediens?
+  recipe_finders:
+    show:
+      add:
+        avoid: Må ikke indeholde
+        must: Skal være med
+        want: Gerne med
+      all_categories: Alle kategorier
+      apply: Vis kategori
+      chosen:
+        avoid: 'Må ikke indeholde:'
+        must: 'Skal være med:'
+        want: 'Gerne med:'
+      has: 'Indeholder:'
+      hint: Vælg ingredienser. Opskrifterne med flest af dem kommer først. Basisvarer som salt og vand tælles ikke som manglende.
+      ingredient: Ingrediens
+      needs: 'Du skal også bruge:'
+      none: Ingen opskrifter passer
+      none_hint: Gør en af dem, der skal være med, til "gerne med", eller fjern den.
+      nothing: ikke andet
+      pick: Mente du en af disse med "%{name}"?
+      remove: Fjern %{name}
+      start: Tilføj en ingrediens for at begynde.
+      title: Find ud fra ingredienser
+      unknown: Ingen ingrediens hedder "%{name}".
   recipe_imports:
     cooking_time: Tilberedningstid
     errors:
+      line: 'Linje %{number}, %{name}: %{message}'
       no_name: En linje uden ingrediens
       no_quantity: mangler en mængde
       twice: står to gange med forskellige enheder
@@ -359,6 +385,7 @@ da:
       add: Tilføj som ny ingrediens
       add_line: Tilføj som ny ingrediens, linje %{number}
       chosen: Kendt ingrediens
+      fix: Ret den, eller fjern fluebenet for at beholde linjen i beskrivelsen.
       hint: Tjek det læste, før du gemmer. Linjer uden flueben går ikke tabt, de sættes ind i beskrivelsen.
       include: Brug
       include_line: Brug linje %{number}
@@ -370,7 +397,7 @@ da:
       pasted: Oprindelig linje
       quantity_line: Mængde, linje %{number}
       save: Gem opskriften
-      similar: 'Lignende navne. Vælg kun en, hvis det er den samme:'
+      similar: 'Mente du en af disse? Vælg den kun, hvis det er den samme:'
       title: Tjek opskriften
       unit_line: Enhed, linje %{number}
       unknown: 'Ikke genkendt: %{names}.'
@@ -410,6 +437,7 @@ da:
       time_work: Arbejdstid (minutter)
       update: Opdatér opskrift
     index:
+      find: Find ud fra ingredienser
       new: Ny opskrift
       new_tooltip: Opret en ny opskrift
       placeholder: Søg i opskrifter...
@@ -433,6 +461,7 @@ da:
       none: Ingen opskrifter fundet
     search:
       clear: Ryd søgning
+      did_you_mean: 'Mente du:'
       hint: Find opskrifter efter navn, ingredienser eller kategorier.
       label: Søg i opskrifter
       no_categories: Ingen kategorier fundet
@@ -445,6 +474,12 @@ da:
         ingredients: Ingredienser
         recipes: Opskrifter
       title: Søg i opskrifter
+    servings:
+      fewer: En portion færre
+      more: En portion mere
+      reset: Nulstil
+      reset_tooltip: Vis opskriftens egne mængder
+      scaled: Mængderne er omregnet fra %{count}. Opskriften er ikke ændret.
   services:
     users:
       deletion_service:

@@ -24,6 +24,13 @@
       <%= link_to t(".clear"), search_recipes_path, class: "level-right button is-small" %>
     </div>
 
+    <% if @did_you_mean %>
+      <p class="notification is-info is-light mt-3" role="status">
+        <%= t(".did_you_mean") %>
+        <%= link_to @did_you_mean, search_recipes_path(term: @did_you_mean), class: "has-text-weight-semibold" %>
+      </p>
+    <% end %>
+
     <% current = [ [ "recipes", @recipes ], [ "ingredients", @ingredients ], [ "categories", @categories ] ]
          .find { |_, found| found.any? }&.first || "recipes" %>
     <div x-data="{ tab: '<%= current %>' }">

@@ -21,7 +21,8 @@ class RecipeMarkupTest < ActiveSupport::TestCase
     assert_equal 65, recipe.time_prep
     assert_equal [ [ 500.0, "g", "fish" ], [ nil, nil, "salt" ] ],
       recipe.ingredients.map { [ it.quantity, it.unit, it.name ] }
-    assert_equal "Serves: 4\nPrep time: 65 min\nCooking time: 20 min\nFish\nFry it.\nServe.", recipe.description
+    assert_equal 4, recipe.servings
+    assert_equal "Prep time: 65 min\nCooking time: 20 min\nFish\nFry it.\nServe.", recipe.description
   end
 
   # The ingredients of such a page may be impossible to select and copy.

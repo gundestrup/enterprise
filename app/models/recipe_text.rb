@@ -35,6 +35,13 @@ class RecipeText
   HOURS = /(#{NUMBER})\s*(?:time|hour|hr|[th]\b)/i
   MINUTES = /(\d+)\s*(?:min|m\b)/i
 
+  # How many the recipe is for: "Antal8 pers.", "Serves: 4" or "Til 4 personer".
+  SERVINGS_LABEL = /\A(?:antal(?: personer| portioner)?|serves|servings|portion(?:er|s)?|yield)\s*:?\s*(?=\d)/i
+  PEOPLE = /(?:pers\b\.?|personer|portioner|portions?|people|servings)/i
+  COUNTED_SERVINGS = /\A(?:(?:nok )?(?:til|for|serves)\s+)?(?=\d{1,3}(?:\s*[-–]\s*\d{1,3})?\s*#{PEOPLE}\s*:?\z)/i
+  # "Ingredienser (4 personer)"
+  HEADING_SERVINGS = /\b(\d{1,3})\s*#{PEOPLE}/i
+
   # Words for a unit, and the unit they mean here. nil: a unit this app does not
   # have, so the user picks one.
   UNITS = {
@@ -60,11 +67,13 @@ class RecipeText
   PIECES = %w[fed clove cloves stængel stængler stalk stalks kvist kviste sprig sprigs blad blade dråbe dråber
     drop drops].freeze
 
-  attr_reader :name, :ingredients, :description, :time_prep, :time_work
+  attr_reader :name, :ingredients, :description, :time_prep, :time_work, :servings
 
   # +name+ is given when it is known, and not to be found in the text.
   def initialize(text, name: nil)
-    before, listed, after = split(clean(text))
+    lines = clean(text)
+    before, listed, after = split(lines)
+    before, listed = read_servings(lines, before, listed)
     listed ? read_list(listed) : before = read_loose(before)
 
     @name = (name.presence || find_name(before))&.first(Recipe::MAX_NAME_LENGTH)
@@ -159,6 +168,25 @@ class RecipeText
   def find_name(lines)
     names = lines.map(&:text).reject { it.match?(LABEL) || it.match?(PREP_TIME) || it.match?(WORK_TIME) }
     names.select { it.length <= Recipe::MAX_NAME_LENGTH }.tally.select { |_, times| times > 1 }.keys.last || names.first
+  end
+
+  # Takes out the lines that only say the number; one that says more stays.
+  def read_servings(lines, before, listed)
+    found = [ *before, *listed ].filter_map { servings_of(it.text) }.first
+    heading = lines.find { it.text.match?(INGREDIENTS_HEADING) }&.text
+    @servings = found&.first || heading&.[](HEADING_SERVINGS, 1)&.to_i
+    @servings = nil unless Recipe::SERVINGS.cover?(@servings)
+
+    [ before, listed ].map { |part| part&.reject { servings_of(it.text)&.last } }
+  end
+
+  # The number, and whether the line says nothing else. nil for other lines.
+  def servings_of(text)
+    found = text.match(SERVINGS_LABEL) || text.match(COUNTED_SERVINGS)
+    return unless found
+
+    count, rest = found.post_match.match(/\A(\d+)(.*)\z/).captures
+    [ count.to_i, rest.strip.match?(/\A(?:#{PEOPLE})?\s*:?\z/) ]
   end
 
   def read_times(lines)

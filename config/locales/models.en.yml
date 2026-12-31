@@ -19,6 +19,7 @@ en:
         name: Name
         position: Position
       ingredient:
+        basic: Basic ingredient
         description: Description
         friendly_id: Name
         name: Name
@@ -41,6 +42,7 @@ en:
         kcal: Calories (kcal)
         kj: Kilojoules (kJ)
         name: Name
+        servings: Servings
         slug: Slug
         time_prep: Preparation time
         time_work: Work time

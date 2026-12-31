@@ -23,7 +23,7 @@ module Api
       def summary(recipe)
         { id: recipe.id, name: recipe.name, url: recipe_url(recipe),
           category: { id: recipe.category_id, name: recipe.category&.name },
-          preparation_minutes: recipe.time_prep, work_minutes: recipe.time_work,
+          preparation_minutes: recipe.time_prep, work_minutes: recipe.time_work, servings: recipe.servings,
           updated_at: recipe.updated_at }
       end
 

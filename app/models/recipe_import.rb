@@ -14,9 +14,19 @@ class RecipeImport
     # With another name, the original wording is kept: "Rosmarin: 4 stængler frisk rosmarin".
     def note = renamed? ? line : detail
     def recognised? = RecipeImport.find_ingredient(ingredient).present?
+
+    # Why saving refused this line, and the fields that are to blame.
+    attr_reader :error
+
+    def refuse(message, *fields)
+      @error = message
+      @fields = fields
+    end
+
+    def invalid?(field) = Array(@fields).include?(field)
   end
 
-  ATTRIBUTES = %i[name category_id time_prep time_work].freeze
+  ATTRIBUTES = %i[name category_id time_prep time_work servings].freeze
 
   # Words that start a remark on an ingredient: how to prepare it, or a choice.
   # Anything else can make it another ingredient: "sukker, brunt" is not "sukker".
@@ -60,7 +70,8 @@ class RecipeImport
     end
 
     new(user:, rows:, description: parsed.description,
-      attributes: { name: parsed.name, time_prep: parsed.time_prep, time_work: parsed.time_work })
+      attributes: { name: parsed.name, time_prep: parsed.time_prep, time_work: parsed.time_work,
+        servings: parsed.servings })
   end
 
   private_class_method :from_parsed
@@ -120,33 +131,41 @@ class RecipeImport
     problems = []
     meals = {}
 
-    rows.select(&:use?).each do |row|
-      name = row.ingredient.to_s.squish
-      quantity = row.quantity.to_s.tr(",", ".")
+    rows.each.with_index(1) do |row, number|
+      next unless row.use?
 
-      if (first = meals[name.downcase])
-        # One ingredient is on a recipe once: amounts in the same unit are added.
-        if first.unit_id.to_s != row.unit_id.to_s
-          problems << problem(name, I18n.t("recipe_imports.errors.twice"))
-        elsif !quantity.to_f.positive?
-          problems << problem(name, I18n.t("recipe_imports.errors.no_quantity"))
-        elsif !first.update(quantity: first.quantity.to_f + quantity.to_f)
-          problems << problem(name, first.errors.full_messages.to_sentence)
-        end
-      elsif !row.create? && !row.recognised?
-        problems << problem(name, I18n.t("recipe_imports.errors.unknown"))
-      elsif (ingredient = ingredient_for(name)).errors.any?
-        problems << problem(name, ingredient.errors.full_messages.to_sentence)
-      else
-        meal = recipe.meals.new(ingredient:, unit: Unit.find_by(id: row.unit_id), quantity:)
-        if meal.save
-          meals[name.downcase] = meal
-        else
-          problems << problem(name, meal.errors.full_messages.to_sentence)
-        end
-      end
+      name = row.ingredient.to_s.squish
+      add_meal(row, name, meals)
+      problems << problem(number, name, row.error) if row.error
     end
     problems
+  end
+
+  def add_meal(row, name, meals)
+    quantity = row.quantity.to_s.tr(",", ".")
+
+    if (first = meals[name.downcase])
+      # One ingredient is on a recipe once: amounts in the same unit are added.
+      if first.unit_id.to_s != row.unit_id.to_s
+        row.refuse(I18n.t("recipe_imports.errors.twice"), :unit_id)
+      elsif !quantity.to_f.positive?
+        row.refuse(I18n.t("recipe_imports.errors.no_quantity"), :quantity)
+      elsif !first.update(quantity: first.quantity.to_f + quantity.to_f)
+        refuse_for(row, first)
+      end
+    elsif !row.create? && !row.recognised?
+      row.refuse(I18n.t("recipe_imports.errors.unknown"), :ingredient)
+    elsif (ingredient = ingredient_for(name)).errors.any?
+      row.refuse(ingredient.errors.full_messages.to_sentence, :ingredient)
+    else
+      meal = recipe.meals.new(ingredient:, unit: Unit.find_by(id: row.unit_id), quantity:)
+      meal.save ? meals[name.downcase] = meal : refuse_for(row, meal)
+    end
+  end
+
+  def refuse_for(row, meal)
+    fields = { quantity: :quantity, unit: :unit_id, ingredient: :ingredient, ingredient_id: :ingredient }
+    row.refuse(meal.errors.full_messages.to_sentence, *fields.values_at(*meal.errors.attribute_names).compact)
   end
 
   def ingredient_for(name)
@@ -161,8 +180,9 @@ class RecipeImport
     ingredient
   end
 
-  def problem(name, message)
-    "#{name.presence || I18n.t("recipe_imports.errors.no_name")}: #{message}"
+  def problem(number, name, message)
+    name = name.presence || I18n.t("recipe_imports.errors.no_name")
+    I18n.t("recipe_imports.errors.line", number:, name:, message:)
   end
 
   # Nothing that was read is lost: a line that is left out stays in the text, and

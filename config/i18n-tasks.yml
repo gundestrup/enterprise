@@ -183,6 +183,8 @@ ignore_unused:
 - '*.search.tabs.*'
 - '*.show.systems.*'
 - '*.show.roles.*'
+- 'recipe_finders.show.add.*'
+- 'recipe_finders.show.chosen.*'
 # - 'simple_form.{yes,no}'
 # - 'simple_form.{placeholders,hints,labels}.*'
 # - 'simple_form.{error_notification,required}.:'

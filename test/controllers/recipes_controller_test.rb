@@ -83,7 +83,7 @@ class RecipesControllerTest < ActionDispatch::IntegrationTest
   test "refuses numbers that make no sense, and shows the form again" do
     sign_in @member
 
-    wrong = { kj: "9" * 25, kcal: "-5", fe: "lots", time_prep: "-10", time_work: "1.5" }
+    wrong = { kj: "9" * 25, kcal: "-5", fe: "lots", time_prep: "-10", time_work: "1.5", servings: "0" }
     I18n.available_locales.product(wrong.to_a).each do |locale, (field, value)|
       patch recipe_path(@recipe), params: { recipe: { field => value } }, headers: { "Accept-Language" => locale.to_s }
 
@@ -92,8 +92,11 @@ class RecipesControllerTest < ActionDispatch::IntegrationTest
       assert_nil @recipe.reload[field]
     end
 
-    patch recipe_path(@recipe), params: { recipe: { kj: "1200", time_prep: "0", kcal: "" } }
-    assert_equal [ 1200, 0, nil ], @recipe.reload.values_at(:kj, :time_prep, :kcal)
+    patch recipe_path(@recipe), params: { recipe: { kj: "1200", time_prep: "0", kcal: "", servings: "4" } }
+    assert_equal [ 1200, 0, nil, 4 ], @recipe.reload.values_at(:kj, :time_prep, :kcal, :servings)
+
+    get recipe_path(@recipe)
+    assert_select "[data-controller=servings][data-servings-base-value='4'] input#servings-count[value='4']"
   end
 
   test "soft deletes from the recipe's page and goes to the list" do
@@ -162,6 +165,14 @@ class RecipesControllerTest < ActionDispatch::IntegrationTest
 
       assert_select "#recipes-panel a", text: "Øllebrød"
     end
+  end
+
+  test "offers a better spelling when a search finds nothing" do
+    get search_recipes_path(term: "leak")
+    assert_select "[role=status] a[href=?]", search_recipes_path(term: "leek"), "leek"
+
+    get search_recipes_path(term: "leek")
+    assert_select "[role=status]", false
   end
 
   test "keeps the search index up to date" do

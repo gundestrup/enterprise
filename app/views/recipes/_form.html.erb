@@ -52,6 +52,13 @@
     </fieldset>
 
     <div class="field">
+      <%= f.label :servings, class: "label" %>
+      <div class="control">
+        <%= f.number_field :servings, in: Recipe::SERVINGS, class: "input" %>
+      </div>
+    </div>
+
+    <div class="field">
       <label class="checkbox">
         <%= f.check_box :freezeable %> <%= t('recipes.details.freezeable') %>
       </label>

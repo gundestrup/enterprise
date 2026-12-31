@@ -1,0 +1,28 @@
+<%# Scales the amounts in the browser; nothing is saved. %>
+<div class="mb-4">
+  <div class="field is-grouped is-align-items-center mb-1">
+    <label class="label mb-0 mr-3" for="servings-count"><%= Recipe.human_attribute_name(:servings) %></label>
+    <div class="field has-addons mb-0">
+      <div class="control">
+        <button type="button" class="button" data-action="servings#fewer" aria-label="<%= t(".fewer") %>"
+                title="<%= t(".fewer") %>"><%= lucide_icon("minus", class: "icon-sm") %></button>
+      </div>
+      <div class="control">
+        <input id="servings-count" type="number" class="input servings-count" value="<%= recipe.servings %>"
+               min="<%= Recipe::SERVINGS.min %>" max="<%= Recipe::SERVINGS.max %>" autocomplete="off"
+               data-servings-target="count" data-action="input->servings#render">
+      </div>
+      <div class="control">
+        <button type="button" class="button" data-action="servings#more" aria-label="<%= t(".more") %>"
+                title="<%= t(".more") %>"><%= lucide_icon("plus", class: "icon-sm") %></button>
+      </div>
+    </div>
+  </div>
+  <div role="status" data-servings-target="scaled" hidden>
+    <p class="help">
+      <%= t(".scaled", count: recipe.servings) %>
+      <button type="button" class="button is-ghost is-small p-0" data-action="servings#reset"
+              title="<%= t(".reset_tooltip") %>"><%= t(".reset") %></button>
+    </p>
+  </div>
+</div>

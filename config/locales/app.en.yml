@@ -277,6 +277,7 @@ en:
       back: Back to List
       title: Edit Ingredient
     form:
+      basic_hint: Such as salt or water. Not counted as missing when recipes are found by their ingredients.
       create: Create Ingredient
       description_placeholder: Enter a description for the ingredient (optional)
       name_placeholder: Enter ingredient name
@@ -321,9 +322,34 @@ en:
       update: Update
     meal:
       confirm_remove: Are you sure you want to remove this ingredient?
+  recipe_finders:
+    show:
+      add:
+        avoid: Must not contain
+        must: Must have
+        want: Nice to have
+      all_categories: All categories
+      apply: Show category
+      chosen:
+        avoid: 'Must not contain:'
+        must: 'Must have:'
+        want: 'Nice to have:'
+      has: 'Has:'
+      hint: Choose ingredients. The recipes with most of them come first. Basics such as salt and water are not counted as missing.
+      ingredient: Ingredient
+      needs: 'You also need:'
+      none: No recipes match
+      none_hint: Make one of the must-haves nice to have, or remove it.
+      nothing: nothing else
+      pick: Did you mean one of these, for "%{name}"?
+      remove: Remove %{name}
+      start: Add an ingredient to begin.
+      title: Find by Ingredients
+      unknown: No ingredient is called "%{name}".
   recipe_imports:
     cooking_time: Cooking time
     errors:
+      line: 'Line %{number}, %{name}: %{message}'
       no_name: A line without an ingredient
       no_quantity: has no quantity
       twice: is listed twice with different units
@@ -359,6 +385,7 @@ en:
       add: Add as new ingredient
       add_line: Add as new ingredient, line %{number}
       chosen: Known ingredient
+      fix: Correct it, or remove the tick to keep the line in the description.
       hint: Check what was read before you save. Lines without a tick are not lost, they are added to the description.
       include: Use
       include_line: Use line %{number}
@@ -370,7 +397,7 @@ en:
       pasted: Original line
       quantity_line: Quantity, line %{number}
       save: Save recipe
-      similar: 'Similar names. Pick one only if it is the same:'
+      similar: 'Did you mean one of these? Pick it only if it is the same:'
       title: Check Recipe
       unit_line: Unit, line %{number}
       unknown: 'Not recognised: %{names}.'
@@ -410,6 +437,7 @@ en:
       time_work: Work Time (minutes)
       update: Update Recipe
     index:
+      find: Find by ingredients
       new: New Recipe
       new_tooltip: Create a new recipe
       placeholder: Search recipes...
@@ -433,6 +461,7 @@ en:
       none: No recipes found
     search:
       clear: Clear search
+      did_you_mean: 'Did you mean:'
       hint: Find recipes by name, ingredients, or categories.
       label: Search recipes
       no_categories: No categories found
@@ -445,6 +474,12 @@ en:
         ingredients: Ingredients
         recipes: Recipes
       title: Search Recipes
+    servings:
+      fewer: One serving fewer
+      more: One serving more
+      reset: Reset
+      reset_tooltip: Show the recipe's own amounts
+      scaled: The amounts are scaled from %{count}. The recipe is not changed.
   services:
     users:
       deletion_service:

@@ -21,6 +21,10 @@
 
     <div class="columns">
       <div class="column">
+        <%= f.label :servings, Recipe.human_attribute_name(:servings), class: "label" %>
+        <%= f.number_field :servings, value: @import.recipe.servings, in: Recipe::SERVINGS, class: "input" %>
+      </div>
+      <div class="column">
         <%= f.label :time_prep, t("recipes.form.time_prep"), class: "label" %>
         <%= f.number_field :time_prep, value: @import.recipe.time_prep, in: Recipe::NUMBERS, class: "input" %>
       </div>
@@ -56,25 +60,37 @@
           </thead>
           <tbody>
             <% units = Unit.all.to_a %>
+            <%# The first field to correct gets the focus, so the page opens there. %>
+            <% first_wrong = @import.rows.find(&:error) %>
             <% @import.rows.each.with_index(1) do |row, number| %>
               <% field = "recipe_import[rows][#{number}]" %>
-              <tr>
+              <% focus = row.equal?(first_wrong) %>
+              <tr id="import-line-<%= number %>" class="<%= "has-background-danger-light" if row.error %>">
                 <td>
                   <%= hidden_field_tag "#{field}[use]", "0", id: nil %>
                   <%= check_box_tag "#{field}[use]", "1", row.use?, "aria-label": t(".include_line", number:) %>
+                  <span class="is-size-7 has-text-grey"><%= number %></span>
                 </td>
                 <td>
-                  <%= text_field_tag "#{field}[quantity]", row.quantity, class: "input", size: 6, inputmode: "decimal",
+                  <%= text_field_tag "#{field}[quantity]", row.quantity, class: [ "input", ("is-danger" if row.invalid?(:quantity)) ],
+                                     size: 6, inputmode: "decimal", "aria-invalid": row.invalid?(:quantity).presence,
+                                     autofocus: focus && row.invalid?(:quantity),
                                      "aria-label": t(".quantity_line", number:) %>
                 </td>
                 <td>
-                  <div class="select">
+                  <div class="select <%= "is-danger" if row.invalid?(:unit_id) %>">
                     <%= select_tag "#{field}[unit_id]", options_from_collection_for_select(units, :id, :name, row.unit_id.to_i),
-                                   include_blank: true, "aria-label": t(".unit_line", number:) %>
+                                   include_blank: true, "aria-label": t(".unit_line", number:),
+                                   "aria-invalid": row.invalid?(:unit_id).presence,
+                                   autofocus: focus && row.invalid?(:unit_id) && !row.invalid?(:quantity) %>
                   </div>
                 </td>
                 <td>
-                  <%= render "ingredient_cell", row:, field:, number: %>
+                  <%= render "ingredient_cell", row:, field:, number:,
+                             focus: focus && !row.invalid?(:quantity) && !row.invalid?(:unit_id) %>
+                  <% if row.error %>
+                    <p class="help is-danger"><%= row.error.upcase_first.delete_suffix(".") %>. <%= t(".fix") %></p>
+                  <% end %>
                 </td>
                 <td class="has-text-grey"><%= row.line %></td>
               </tr>

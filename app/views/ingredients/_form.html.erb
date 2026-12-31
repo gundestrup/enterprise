@@ -18,6 +18,13 @@
       </div>
     </div>
 
+    <div class="field">
+      <label class="checkbox">
+        <%= f.check_box :basic %> <%= Ingredient.human_attribute_name(:basic) %>
+      </label>
+      <p class="help"><%= t('.basic_hint') %></p>
+    </div>
+
     <%= render "shared/description_field", f: f, placeholder: t('.description_placeholder') %>
 
     <div class="buttons is-right">

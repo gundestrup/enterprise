@@ -38,12 +38,13 @@ class RecipeImportsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "reads the recipe behind a link" do
-    with_page recipe_page(name: "Cocoa", recipeIngredient: [ "2 dl mælk" ]) do
+    with_page recipe_page(name: "Cocoa", recipeIngredient: [ "2 dl mælk" ], recipeYield: "4 personer") do
       post preview_import_recipes_path, params: { url: "https://example.com/cocoa" }
     end
 
     assert_response :success
     assert_select "input[name='recipe_import[name]'][value=Cocoa]"
+    assert_select "input[name='recipe_import[servings]'][value='4']"
   end
 
   test "explains why a link did not work, and keeps it" do
@@ -95,6 +96,7 @@ class RecipeImportsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_with recipe_path(recipe),
       notice: "Recipe was successfully created. New ingredients: Leek."
     assert_equal @member, recipe.user
+    assert_equal 6, recipe.servings
     assert_equal [ [ "Leek", 1.5 ], [ "Mælk", 2.0 ] ],
       recipe.meals.map { [ it.ingredient.name, it.quantity.to_f ] }.sort
     text = recipe.description.to_plain_text
@@ -111,7 +113,7 @@ class RecipeImportsControllerTest < ActionDispatch::IntegrationTest
       import rows: [ row("2", @dl, "Leek") ]
     end
 
-    assert_select "#error_explanation li", text: /\ALeek: is not a known ingredient/
+    assert_select "#error_explanation li", text: /\ALine 1, Leek: is not a known ingredient/
     assert_select "[data-controller=ingredient-picker]"
   end
 
@@ -146,7 +148,7 @@ class RecipeImportsControllerTest < ActionDispatch::IntegrationTest
       import rows: [ row("2", @dl, "Mælk"), row("", @dl, "mælk") ]
     end
 
-    assert_select "#error_explanation li", text: "mælk: has no quantity"
+    assert_select "#error_explanation li", text: "Line 2, mælk: has no quantity"
   end
 
   test "brings back a deleted ingredient instead of making another" do
@@ -165,11 +167,19 @@ class RecipeImportsControllerTest < ActionDispatch::IntegrationTest
     end
 
     assert_response :unprocessable_content
-    assert_select "#error_explanation li", text: /\AOnion: Quantity/
-    assert_select "#error_explanation li", text: /\AMælk: Unit/
-    assert_select "#error_explanation li", text: "Leek: is listed twice with different units"
+    assert_select "#error_explanation li", text: "Line 2, Onion: Quantity can't be blank"
+    assert_select "#error_explanation li", text: /\ALine 3, Mælk: Unit/
+    assert_select "#error_explanation li", text: "Line 4, Leek: is listed twice with different units"
     assert_select "#flash .is-danger", text: /Recipe/
     assert_select "input[name='recipe_import[rows][1][ingredient]'][value=Leek]"
+
+    # Each wrong line says so, its field is marked and the first one gets the focus.
+    assert_select "#import-line-1 .help.is-danger", false
+    assert_select "#import-line-2 .help.is-danger", /remove the tick/
+    assert_select "#import-line-2 input.is-danger[aria-invalid=true][autofocus][name$='[quantity]']"
+    assert_select "#import-line-3 .select.is-danger select[aria-invalid=true]"
+    assert_select "#import-line-4 .select.is-danger"
+    assert_select "[autofocus]", 1
   end
 
   test "keeps the entries when the recipe itself is wrong" do
@@ -193,7 +203,7 @@ class RecipeImportsControllerTest < ActionDispatch::IntegrationTest
 
   def import(rows:)
     post import_recipes_path, params: { recipe_import: {
-      name: "Soup", category_id: @category.id, description: "Boil.",
+      name: "Soup", category_id: @category.id, servings: "6", description: "Boil.",
       rows: rows.each.with_index(1).to_h { |row, number| [ number.to_s, row ] }
     } }
   end

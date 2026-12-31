@@ -1,7 +1,7 @@
 <% owner = user_signed_in? && (current_user_admin? || current_user == recipe.user) %>
 <% meals = recipe.meals.includes(:ingredient, :unit).to_a.select(&:persisted?) %>
 
-<div class="card">
+<div class="card"<% if recipe.servings %> data-controller="servings" data-servings-base-value="<%= recipe.servings %>"<% end %>>
   <header class="card-header">
     <h2 id="ingredients-header" class="card-header-title">
       <span class="has-text-primary mr-2"><%= lucide_icon('carrot', class: 'icon-md') %></span>
@@ -10,6 +10,10 @@
   </header>
 
   <div class="card-content">
+    <% if recipe.servings %>
+      <%= render "recipes/servings", recipe: %>
+    <% end %>
+
     <% if owner %>
       <details id="new-ingredient" class="mb-4">
         <summary class="button is-primary is-outlined">

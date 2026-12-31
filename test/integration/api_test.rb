@@ -33,6 +33,7 @@ class ApiTest < ActionDispatch::IntegrationTest
       assert_equal [ "Leek soup", "Soups", "Stir well", 5 ],
         [ recipe["name"], recipe["category"]["name"], recipe["description"], recipe["preparation_minutes"] ]
       assert_equal 250, recipe["nutrition"]["kcal"]
+      assert_equal [ true, nil ], [ recipe.key?("servings"), recipe["servings"] ]
       assert_equal [ { "id" => @leek.id, "name" => "Leek", "quantity" => 1.5, "unit" => "gram" } ], recipe["ingredients"]
     end
   end

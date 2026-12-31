@@ -43,6 +43,7 @@ A list has at most 50 records. Ask for more with `page`, and for up to 100 a pag
       "category": { "id": 9, "name": "Soups" },
       "preparation_minutes": 5,
       "work_minutes": 20,
+      "servings": 4,
       "updated_at": "2026-01-02T03:04:05.000Z"
     }
   ],

@@ -164,3 +164,9 @@ img.borg-logo { height: 1.25rem; width: auto; vertical-align: middle; }
 .import-ingredient [hidden] {
   display: none !important;
 }
+
+/* Room for three digits between the minus and plus buttons. */
+.servings-count {
+  width: 5rem;
+  text-align: center;
+}

@@ -21,6 +21,8 @@ Rails.application.routes.draw do
   resources :recipes do
     collection do
       get "search"
+      # Recipes by their ingredients.
+      get "find", to: "recipe_finders#show"
       get :deleted
       # Adds a recipe from pasted text.
       get "import", to: "recipe_imports#new"
@@ -48,6 +50,7 @@ Rails.application.routes.draw do
     collection do
       get :deleted
       get :pending
+      get :similar
     end
     member do
       patch :approve

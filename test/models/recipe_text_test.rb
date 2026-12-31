@@ -29,7 +29,7 @@ class RecipeTextTest < ActiveSupport::TestCase
     assert_equal [ [ 3.0, "stk", "æg" ], [ 2.5, "dl", "mælk" ], [ 1.0, "kg", "Hvedemel" ], [ nil, nil, "salt" ] ],
       recipe.ingredients.map { [ it.quantity, it.unit, it.name ] }
     assert_includes recipe.description, "Pisk æggene.\nBag dem på panden."
-    assert_includes recipe.description, "For 4 personer"
+    assert_equal 4, recipe.servings
     assert_includes recipe.description, "Til fyldet:"
   end
 
@@ -122,8 +122,9 @@ class RecipeTextTest < ActiveSupport::TestCase
 
     assert_nil recipe.name, "a label is not a name"
     assert_equal 30, recipe.time_prep
+    assert_equal 6, recipe.servings
     assert_equal [ "Nakkefilet (hvis du kan, så brug den gode)", "salt" ], recipe.ingredients.map(&:name)
-    [ "Servings: 6", "Tilb. tid:10timer timer", "1 stk. kuglegrill el. lign.", "Kød", "Ca. 12 timer før tændes ovnen" ].each do
+    [ "Tilb. tid:10timer timer", "1 stk. kuglegrill el. lign.", "Kød", "Ca. 12 timer før tændes ovnen" ].each do
       assert_includes recipe.description.lines(chomp: true), it
     end
   end
@@ -166,5 +167,28 @@ class RecipeTextTest < ActiveSupport::TestCase
 
     assert_equal "Sådan laver du pandekager", recipe.name
     assert_equal [ "æg" ], recipe.ingredients.map(&:name)
+  end
+
+  test "reads how many the recipe is for, and drops a line that only says that" do
+    { "Antal8 pers. " => 8, "Servings: [6](https://example.com/#)" => 6, "Serves: 1" => 1, "Til 4 personer" => 4,
+      "Antal: 12 stk" => 12, "4-6 personer" => 4, "Portion: 1 cocktail" => 1, "Nok til 2 pers." => 2 }.each do |line, expected|
+      recipe = RecipeText.new("Kage\n#{line}\nIngredienser\n2 æg")
+
+      assert_equal expected, recipe.servings, line
+      assert_equal [ "æg" ], recipe.ingredients.map(&:name), line
+    end
+
+    assert_equal "", RecipeText.new("Kage\nAntal: 8\nIngredienser\n2 æg").description
+    [ "4-6 personer", "Antal: 12 stk", "Portion: 1 cocktail" ].each do |line|
+      assert_includes RecipeText.new("Kage\n#{line}\nIngredienser\n2 æg").description, line.delete_prefix("Servings: ")
+    end
+  end
+
+  test "reads the number from the ingredients heading, and not from other text" do
+    assert_equal 4, RecipeText.new("Kage\nIngredienser (4 personer)\n2 æg").servings
+
+    [ "Kage til 8 personer\nIngredienser\n2 æg", "Kage\nIngredienser\n4 portioner ris", "Kage\nAntal: 0" ].each do |text|
+      assert_nil RecipeText.new(text).servings, text
+    end
   end
 end

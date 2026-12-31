@@ -7,6 +7,7 @@ class Recipe < ApplicationRecord
   MIN_NAME_LENGTH = 2
   MAX_NAME_LENGTH = 100
   NUMBERS = 0..999_999 # nutrition and minutes
+  SERVINGS = 1..999
 
   # == Extensions ============================================================
   include Sluggable
@@ -30,6 +31,9 @@ class Recipe < ApplicationRecord
 
   validates :kj, :kcal, :fe, :time_prep, :time_work,
     numericality: { only_integer: true, greater_than_or_equal_to: NUMBERS.min, less_than_or_equal_to: NUMBERS.max },
+    allow_nil: true
+  validates :servings,
+    numericality: { only_integer: true, greater_than_or_equal_to: SERVINGS.min, less_than_or_equal_to: SERVINGS.max },
     allow_nil: true
 
   # == Relationships ==========================================================

@@ -19,6 +19,7 @@ da:
         name: Navn
         position: Placering
       ingredient:
+        basic: Basisvare
         description: Beskrivelse
         friendly_id: Navn
         name: Navn
@@ -41,6 +42,7 @@ da:
         kcal: Kalorier (kcal)
         kj: Kilojoule (kJ)
         name: Navn
+        servings: Antal
         slug: Slug
         time_prep: Forberedelsestid
         time_work: Arbejdstid

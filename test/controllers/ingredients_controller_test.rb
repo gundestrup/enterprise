@@ -89,4 +89,22 @@ class IngredientsControllerTest < ActionDispatch::IntegrationTest
     get ingredients_path
     assert_select "a[href='#{pending_ingredients_path}']", count: 0
   end
+
+  test "an administrator marks a basic ingredient" do
+    sign_in_admin
+    ingredient = Ingredient.create!(name: "Pepper")
+
+    patch ingredient_path(ingredient), params: { ingredient: { basic: "1" } }
+
+    assert ingredient.reload.basic?
+  end
+
+  test "anyone gets suggestions of names, without the deleted ones" do
+    Ingredient.create!(name: "Hvedemel")
+    Ingredient.create!(name: "Hvedemel, gammel").destroy
+
+    get similar_ingredients_path(name: "hvedmel")
+
+    assert_equal [ "Hvedemel" ], response.parsed_body
+  end
 end

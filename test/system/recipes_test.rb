@@ -103,4 +103,51 @@ class RecipesTest < ApplicationSystemTestCase
   def insert_files(*files)
     execute_script "document.querySelector('trix-editor').editor.insertFiles([#{files.join(", ")}])"
   end
+
+  test "scales the amounts to another number of servings" do
+    recipe = create_recipe(name: "Cake", servings: 4)
+    unit = Unit.create!(name: "dl.")
+    recipe.meals.create!(ingredient: Ingredient.create!(name: "Milk"), unit:, quantity: 3)
+
+    visit recipe_path(recipe)
+    assert_text "3 dl. Milk"
+    assert_no_text "The amounts are scaled"
+
+    fill_in "Servings", with: "8"
+    assert_text "6 dl. Milk"
+    assert_text "The amounts are scaled from 4. The recipe is not changed."
+
+    click_button "One serving fewer"
+    assert_text "5.25 dl. Milk"
+    click_button "Reset"
+    assert_field "Servings", with: "4"
+    assert_text "3 dl. Milk"
+    assert_no_text "The amounts are scaled"
+
+    # A row that comes back after editing is scaled like the others.
+    click_button "One serving more"
+    click_link "Edit this item", match: :first
+    click_link "Cancel"
+    assert_text "3.75 dl. Milk"
+    assert_equal 3, recipe.meals.sole.quantity.to_f
+  end
+
+  test "has no scaling without a number of servings" do
+    recipe = create_recipe(name: "Cake")
+
+    visit recipe_path(recipe)
+    assert_no_field "Servings"
+  end
+
+  test "offers a better spelling of a search" do
+    create_recipe(name: "Pancakes")
+
+    visit search_recipes_path(term: "pancaks")
+    assert_text "Did you mean:"
+    click_link "pancakes"
+
+    assert_field "Search recipes", with: "pancakes"
+    assert_link "Pancakes"
+    assert_no_text "Did you mean:"
+  end
 end

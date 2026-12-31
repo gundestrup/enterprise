@@ -1,0 +1,95 @@
+<%= render layout: "shared/page_header", locals: { icon: "list-filter", title: t("recipe_finders.show.title") } do %>
+  <%= action_button(:back, recipes_path, variant: :form_action, color: :secondary) %>
+<% end %>
+<p class="mb-4"><%= t(".hint") %></p>
+
+<% chosen = @finder.to_params %>
+<%= form_with url: find_recipes_path, method: :get, class: "box" do |f| %>
+  <% RecipeFinder::ROLES.each do |role| %>
+    <% Array(chosen[role]).each do |slug| %>
+      <%= hidden_field_tag "#{role}[]", slug, id: nil %>
+    <% end %>
+  <% end %>
+
+  <div class="field">
+    <%= label_tag :ingredient, t(".ingredient"), class: "label" %>
+    <div class="control">
+      <%= search_field_tag :ingredient, @unknown, class: "input", list: "finder_ingredients", autocomplete: "off" %>
+    </div>
+    <datalist id="finder_ingredients">
+      <% Ingredient.pluck(:name).each do |name| %>
+        <option value="<%= name %>"></option>
+      <% end %>
+    </datalist>
+  </div>
+
+  <div class="buttons">
+    <%# The first button is the one that Enter presses. %>
+    <% { must: "check", want: "star", avoid: "ban" }.each do |role, icon| %>
+      <button type="submit" name="role" value="<%= role %>" class="button <%= role == :must ? "is-primary" : "" %>">
+        <%= lucide_icon(icon, class: "icon-sm") %> <span><%= t(".add.#{role}") %></span>
+      </button>
+    <% end %>
+  </div>
+
+  <div class="field has-addons">
+    <div class="control">
+      <div class="select">
+        <%= select_tag :category, options_from_collection_for_select(active_categories, :slug, :name, @finder.category&.slug),
+                       include_blank: t(".all_categories"), "aria-label": Recipe.human_attribute_name(:category) %>
+      </div>
+    </div>
+    <div class="control">
+      <button type="submit" class="button"><%= t(".apply") %></button>
+    </div>
+  </div>
+<% end %>
+
+<% if @unknown %>
+  <div class="notification is-info is-light" role="status">
+    <p><%= @suggestions.any? ? t(".pick", name: @unknown) : t(".unknown", name: @unknown) %></p>
+    <% @suggestions.each do |suggestion| %>
+      <div class="field is-grouped is-align-items-center mt-2">
+        <strong class="mr-3"><%= suggestion %></strong>
+        <% RecipeFinder::ROLES.each do |role| %>
+          <%= link_to t(".add.#{role}"), find_recipes_path(chosen.merge(role:, ingredient: suggestion)),
+                      class: "button is-small mr-1", rel: "nofollow", "aria-label": "#{t(".add.#{role}")}: #{suggestion}" %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+<% end %>
+
+<% RecipeFinder::ROLES.each do |role| %>
+  <% next if @finder.chosen[role].empty? %>
+  <div class="field is-grouped is-grouped-multiline is-align-items-center" id="chosen-<%= role %>">
+    <strong class="mr-3"><%= t(".chosen.#{role}") %></strong>
+    <% @finder.chosen[role].each do |ingredient| %>
+      <% without = chosen.merge(role => chosen[role] - [ ingredient.slug ]).compact_blank %>
+      <%= link_to find_recipes_path(without), class: "button is-small is-rounded mr-2", rel: "nofollow",
+                  title: t(".remove", name: ingredient.name), "aria-label": t(".remove", name: ingredient.name) do %>
+        <span><%= ingredient.name %></span> <%= lucide_icon("x", class: "icon-sm") %>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>
+
+<% if !@finder.searching? %>
+  <%= render "shared/empty", icon: "info", title: t(".start") %>
+<% elsif @matches.empty? %>
+  <%= render "shared/empty", icon: "search", title: t(".none"), hint: t(".none_hint") %>
+<% else %>
+  <ol class="mt-5" start="<%= @pagy.from %>" id="found-recipes">
+    <% @matches.each do |match| %>
+      <li class="box">
+        <p class="title is-5 mb-2"><%= link_to match.recipe.name, match.recipe %></p>
+        <p class="is-size-7 has-text-grey mb-2"><%= match.recipe.category&.name %></p>
+        <% if match.has.any? %>
+          <p><strong><%= t(".has") %></strong> <%= match.has.join(", ") %></p>
+        <% end %>
+        <p><strong><%= t(".needs") %></strong> <%= match.needs.any? ? match.needs.join(", ") : t(".nothing") %></p>
+      </li>
+    <% end %>
+  </ol>
+  <%= render "shared/pagination", pagy: @pagy, item_name: "recipe" %>
+<% end %>

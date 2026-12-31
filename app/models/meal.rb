@@ -37,14 +37,14 @@ class Meal < ApplicationRecord
   after_destroy :reindex_recipe
 
   # == Validations ==========================================================
-  with_options presence: true do
-    validates :recipe, :ingredient, :unit
-    validates :quantity, numericality: {
-      greater_than: 0,
-      less_than: 1_000_000,
-      message: :quantity_range
-    }
-  end
+  # belongs_to already requires the recipe, ingredient and unit. A blank quantity
+  # is only said to be missing, not also out of range.
+  validates :quantity, presence: true
+  validates :quantity, numericality: {
+    greater_than: 0,
+    less_than: 1_000_000,
+    message: :quantity_range
+  }, allow_blank: true
 
   # Ensure an ingredient is only used once per recipe (even if soft-deleted)
   validates :ingredient_id, uniqueness: {

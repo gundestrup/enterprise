@@ -30,7 +30,7 @@ class RecipeImportTest < ApplicationSystemTestCase
     # Searching for it finds it.
     assert_no_button "Water", exact: true
     fill_in "Ingredient, line 2", with: "wat"
-    assert_text "Similar names."
+    assert_text "Did you mean one of these?"
     assert_no_text "Known ingredient"
     assert_no_selector ".tag", text: "New ingredient"
     click_button "Water", exact: true
@@ -63,5 +63,17 @@ class RecipeImportTest < ApplicationSystemTestCase
       assert_field "Name", with: "Cold water"
       assert_field "Ingredient, line 1", with: "Water"
     end
+  end
+
+  test "suggests a close spelling without choosing it" do
+    visit import_recipes_path
+    fill_in "Recipe text", with: "Soup\n\nIngredients\n2 dl watr"
+    click_button "Read recipe"
+
+    assert_text "Did you mean one of these?"
+    assert_field "Ingredient, line 1", with: "watr"
+    click_button "Water", exact: true
+    assert_field "Ingredient, line 1", with: "Water"
+    assert_text "Known ingredient"
   end
 end

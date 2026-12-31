@@ -21,6 +21,7 @@ class RecipesController < ApplicationController
     return redirect_to recipes_path if params[:term].blank? && !turbo_frame_request?
 
     @pagy, @recipes = pagy(:offset, Recipe.search(params[:term]).includes(:category).order(created_at: :desc), limit: 12)
+    @did_you_mean = RecipeSpelling.correct(params[:term]) if @pagy.count.zero?
 
     found = { recipes: { id: @recipes.map(&:id) } }
     @ingredients_pagy, @ingredients = pagy(:offset, Ingredient.joins(:recipes).where(found).distinct,
@@ -76,6 +77,6 @@ class RecipesController < ApplicationController
   end
 
   def recipe_params
-    params.expect(recipe: [ :name, :description, :category_id, :kj, :fe, :kcal, :time_prep, :time_work, :freezeable ])
+    params.expect(recipe: [ :name, :description, :category_id, :kj, :fe, :kcal, :time_prep, :time_work, :servings, :freezeable ])
   end
 end

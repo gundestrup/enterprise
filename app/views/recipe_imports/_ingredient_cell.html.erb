@@ -4,11 +4,13 @@
 <%= hidden_field_tag "#{field}[read_as]", row.read_as, id: nil %>
 <%= hidden_field_tag "#{field}[line]", row.line, id: nil %>
 <% if recognised %>
-  <%= text_field_tag "#{field}[ingredient]", row.ingredient, class: "input import-ingredient",
-                     list: "known_ingredients", autocomplete: "off", "aria-label": label %>
+  <%= text_field_tag "#{field}[ingredient]", row.ingredient, class: [ "input", "import-ingredient", ("is-danger" if row.invalid?(:ingredient)) ],
+                     "aria-invalid": row.invalid?(:ingredient).presence, autofocus: focus, list: "known_ingredients", autocomplete: "off", "aria-label": label %>
 <% else %>
-  <div class="import-ingredient" data-controller="ingredient-picker" data-ingredient-picker-list-value="known_ingredients">
-    <%= text_field_tag "#{field}[ingredient]", row.ingredient, class: "input", type: "search", autocomplete: "off",
+  <div class="import-ingredient" data-controller="ingredient-picker" data-ingredient-picker-list-value="known_ingredients"
+       data-ingredient-picker-url-value="<%= similar_ingredients_path %>">
+    <%= text_field_tag "#{field}[ingredient]", row.ingredient, class: [ "input", ("is-danger" if row.invalid?(:ingredient)) ],
+                       type: "search", autocomplete: "off", autofocus: focus, "aria-invalid": row.invalid?(:ingredient).presence,
                        "aria-label": label,
                        data: { ingredient_picker_target: "name",
                                action: "input->ingredient-picker#search keydown.enter->ingredient-picker#stay" } %>

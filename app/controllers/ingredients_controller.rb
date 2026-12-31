@@ -3,7 +3,7 @@ class IngredientsController < ApplicationController
 
   ITEMS_PER_PAGE = 10
 
-  before_action :authorize_admin, except: %i[index show]
+  before_action :authorize_admin, except: %i[index show similar]
   cache_publicly only: %i[index show]
   before_action :set_ingredient, only: %i[show edit update destroy restore approve]
   before_action -> { redirect_to_current_address(@ingredient) }, only: :show
@@ -19,6 +19,11 @@ class IngredientsController < ApplicationController
   # Those that users added while importing a recipe.
   def pending
     @ingredients = paginate_collection(Ingredient.pending.includes(:recipes), per_page: ITEMS_PER_PAGE)
+  end
+
+  # "Did you mean", for the ingredient boxes. The names are public, as the list is.
+  def similar
+    render json: IngredientSuggestions.for(params[:name].to_s)
   end
 
   def show
@@ -77,6 +82,6 @@ class IngredientsController < ApplicationController
   end
 
   def ingredient_params
-    params.expect(ingredient: [ :name, :description, :weight ])
+    params.expect(ingredient: [ :name, :description, :weight, :basic ])
   end
 end

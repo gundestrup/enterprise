@@ -6,6 +6,30 @@ Notable changes to this project, following
 
 ## [Unreleased]
 
+### Added
+
+- A recipe search that finds nothing offers "Did you mean" with the nearest spelling that
+  does find something.
+- Both ingredient boxes, in import and in find by ingredients, suggest names that are spelled
+  nearly like what you typed. They are only suggested, never chosen for you.
+- **Find by ingredients** on the recipes page: mark ingredients as must have, nice to have or
+  must not contain, and see the recipes that match best first, with what else they need.
+  Open to visitors. An administrator can mark basics, such as salt and water, that are not
+  counted as missing.
+- Recipes can say how many servings they are for. On the recipe page you can change the
+  number to see the amounts for more or fewer; the recipe itself is not changed. Import
+  fills the number in when the recipe states it. The API has it as `servings`.
+
+### Fixed
+
+- When an import cannot be saved, the check page marks the lines and fields to correct, opens
+  at the first one and gives the line number. A missing unit or quantity is said once, not twice.
+
+### Deploy notes
+
+- Two migrations add `servings` to recipes and `basic` to ingredients. Ingredients called
+  salt, vand, is, water or ice are marked basic; change that on the ingredient's edit page.
+
 ## [1.5.0] - 2026-12-31
 
 ### Added

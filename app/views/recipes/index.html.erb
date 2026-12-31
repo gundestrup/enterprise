@@ -1,4 +1,8 @@
 <%= render layout: "shared/page_header", locals: { icon: "utensils", title: t("recipes.index.title") } do %>
+  <%= link_to find_recipes_path, class: "button" do %>
+    <span class="icon"><%= lucide_icon('list-filter', class: 'icon-sm') %></span>
+    <span><%= t('recipes.index.find') %></span>
+  <% end %>
   <% if current_user %>
     <% if current_user_admin? %>
       <%= action_button(:view, deleted_recipes_path, variant: :headline, label: t('recipes.index.view_deleted'),

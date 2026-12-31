@@ -82,6 +82,31 @@ it. Nothing is stored before the last step.
   only for a row where they chose to add it. It gets `approved: false` until an
   administrator approves it. It can be used and is shown like any other meanwhile.
 
+## Servings and scaling
+
+`recipes.servings` is optional. When it is set, the recipe page scales the amounts in the
+browser (`servings_controller.js`) from the number in each row's `data-quantity`. Nothing
+is saved, so the page can still be cached for visitors. Amounts written in the
+description are not scaled.
+
+## Find by ingredients
+
+`RecipeFinder` filters and orders the recipes for `/recipes/find`. It reads all ingredient
+lines of the recipes in Ruby, which is right for a few hundred recipes; move it to SQL
+when that is no longer quick. Ingredients match exactly, never by part of a name, and
+those marked `basic` are not counted as missing. The page works without a script, and the
+address holds the whole search.
+
+## Ingredient suggestions
+
+`IngredientSuggestions` answers "did you mean" for both ingredient boxes: names that hold
+what was typed, then names one or two letters away, also written the other way round
+("Fløde, piske" for "piskefløde"). It compares every name in Ruby. A suggestion is never
+chosen automatically, and nothing matches a different kind, such as "brunt sukker" to
+"Sukker". Recipe search itself is not fuzzy; when it finds nothing, `RecipeSpelling`
+changes the unknown words to near ones from the recipe and ingredient names, and offers the
+result as a link if it finds something.
+
 ## Database
 
 SQLite, in `storage/`. Name columns and `users.email` use the `NOCASE`

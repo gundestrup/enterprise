@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_30_165218) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_31_130742) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -109,6 +109,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_30_165218) do
     t.integer "recipes_count", default: 0, null: false
     t.integer "recipes_active_count", default: 0, null: false
     t.boolean "approved", default: true, null: false
+    t.boolean "basic", default: false, null: false
     t.index ["deleted_at"], name: "index_ingredients_on_deleted_at"
     t.index ["name"], name: "index_ingredients_on_name", unique: true
     t.index ["recipes_active_count"], name: "index_ingredients_on_recipes_active_count"
@@ -147,6 +148,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_30_165218) do
     t.integer "views_count", default: 0, null: false
     t.integer "ingredients_active_count", default: 0, null: false
     t.integer "ingredients_count", default: 0, null: false
+    t.integer "servings"
     t.index ["category_id"], name: "fk_rails_22f4e84158"
     t.index ["created_at"], name: "index_recipes_on_created_at"
     t.index ["deleted_at"], name: "index_recipes_on_deleted_at"
