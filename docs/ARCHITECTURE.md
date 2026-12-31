@@ -59,6 +59,29 @@ The parts of the recipe, category and ingredient lists that everybody sees are
 cached as fragments in memory; see
 [Caching](CACHING.md#fragment-caching-in-the-app-done) for the rules.
 
+## Import from pasted text
+
+`RecipeImportsController` takes pasted text, shows what was read for checking, and saves
+it. Nothing is stored before the last step.
+
+- `RecipeText` splits the text into name, ingredient lines, times and the rest. It is a
+  set of rules for Danish and English, with no model and no outside service. It guesses:
+  add a rule with a test when a common layout is read wrong.
+- `RecipeMarkup` is used when the source of a web page is pasted. It reads the recipe that
+  most sites describe for search engines (schema.org, as JSON-LD or microdata) and hands
+  it to `RecipeText` as text.
+- `RecipePage` fetches a page from a link. The address comes from a user, so it only
+  connects to public IPv4 addresses, to the address it checked, and checks each redirect
+  again. Fetch pages for users through it, never with `Net::HTTP` or `URI.open` directly.
+- `RecipeImport` matches the names with the existing ingredients, and saves the recipe,
+  its lines and the new ingredients in one transaction. A deleted ingredient with the
+  same name is restored. Lines that are left out, and details that a row has no field for
+  ("Løg: skåret i tern"), are kept in the description. So is the whole line when the user
+  gives the ingredient another name.
+- This is the one way for a user who is not an administrator to create an ingredient, and
+  only for a row where they chose to add it. It gets `approved: false` until an
+  administrator approves it. It can be used and is shown like any other meanwhile.
+
 ## Database
 
 SQLite, in `storage/`. Name columns and `users.email` use the `NOCASE`

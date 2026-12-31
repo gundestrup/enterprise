@@ -39,6 +39,8 @@ en:
         alert: Failed to update feed position.
         notice: Feed position updated successfully.
     ingredient:
+      approve:
+        notice: Ingredient was approved.
       destroy:
         alert: Cannot delete ingredient that is used in recipes.
       permanent_delete:

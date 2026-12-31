@@ -21,6 +21,7 @@ Rails 8.1 app on SQLite, using Hotwire, Bulma and a little Alpine.js.
 
 - Recipes with a rich text description, pictures, ingredients with amounts,
   nutrition and time.
+- Import of a recipe from a link or pasted text, in Danish or English.
 - Search in names, descriptions and ingredients, also inside compound words.
 - Deleted records can be restored before they are removed for good.
 - Accounts with e-mail confirmation, and administrators who manage the content.

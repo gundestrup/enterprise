@@ -1,0 +1,106 @@
+<h1 class="title is-3"><%= page_title t(".title") %></h1>
+<p class="mb-4"><%= t(".hint") %></p>
+
+<%= form_with url: import_recipes_path, scope: :recipe_import, model: false do |f| %>
+  <%= render "shared/errors", model: @import.recipe %>
+
+  <div class="box">
+    <div class="field">
+      <%= f.label :name, Recipe.human_attribute_name(:name), class: "label" %>
+      <%= f.text_field :name, value: @import.recipe.name, class: "input", required: true %>
+    </div>
+
+    <div class="field">
+      <%= f.label :category_id, Recipe.human_attribute_name(:category), class: "label" %>
+      <div class="select is-fullwidth">
+        <%= f.select :category_id,
+                     options_from_collection_for_select(active_categories, :id, :name, @import.recipe.category_id),
+                     { include_blank: t("recipes.form.select_category") }, required: true %>
+      </div>
+    </div>
+
+    <div class="columns">
+      <div class="column">
+        <%= f.label :time_prep, t("recipes.form.time_prep"), class: "label" %>
+        <%= f.number_field :time_prep, value: @import.recipe.time_prep, in: Recipe::NUMBERS, class: "input" %>
+      </div>
+      <div class="column">
+        <%= f.label :time_work, t("recipes.form.time_work"), class: "label" %>
+        <%= f.number_field :time_work, value: @import.recipe.time_work, in: Recipe::NUMBERS, class: "input" %>
+      </div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2 class="title is-5"><%= t(".ingredients") %></h2>
+    <% if @import.rows.empty? %>
+      <p><%= t(".no_ingredients") %></p>
+    <% else %>
+      <% unknown = @import.unknown_names %>
+      <% if unknown.any? %>
+        <div class="notification is-info is-light">
+          <p><strong><%= t(".unknown", names: unknown.to_sentence) %></strong></p>
+          <p><%= t(".unknown_hint") %></p>
+        </div>
+      <% end %>
+      <div class="table-container">
+        <table class="table is-fullwidth">
+          <thead>
+            <tr>
+              <th><%= t(".include") %></th>
+              <th><%= Meal.human_attribute_name(:quantity) %></th>
+              <th><%= Meal.human_attribute_name(:unit) %></th>
+              <th><%= Meal.human_attribute_name(:ingredient) %></th>
+              <th><%= t(".pasted") %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% units = Unit.all.to_a %>
+            <% @import.rows.each.with_index(1) do |row, number| %>
+              <% field = "recipe_import[rows][#{number}]" %>
+              <tr>
+                <td>
+                  <%= hidden_field_tag "#{field}[use]", "0", id: nil %>
+                  <%= check_box_tag "#{field}[use]", "1", row.use?, "aria-label": t(".include_line", number:) %>
+                </td>
+                <td>
+                  <%= text_field_tag "#{field}[quantity]", row.quantity, class: "input", size: 6, inputmode: "decimal",
+                                     "aria-label": t(".quantity_line", number:) %>
+                </td>
+                <td>
+                  <div class="select">
+                    <%= select_tag "#{field}[unit_id]", options_from_collection_for_select(units, :id, :name, row.unit_id.to_i),
+                                   include_blank: true, "aria-label": t(".unit_line", number:) %>
+                  </div>
+                </td>
+                <td>
+                  <%= render "ingredient_cell", row:, field:, number: %>
+                </td>
+                <td class="has-text-grey"><%= row.line %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+      <datalist id="known_ingredients">
+        <% Ingredient.pluck(:name).each do |name| %>
+          <option value="<%= name %>"></option>
+        <% end %>
+      </datalist>
+    <% end %>
+  </div>
+
+  <div class="box">
+    <div class="field">
+      <%= f.label :description, Recipe.human_attribute_name(:description), class: "label" %>
+      <%= f.text_area :description, value: @import.description, class: "textarea", rows: 12 %>
+    </div>
+
+    <div class="buttons is-right">
+      <%= action_button(:cancel, recipes_path, variant: :form_action, color: :secondary) %>
+      <button type="submit" class="button is-primary">
+        <%= lucide_icon('save', class: 'icon-sm') %> <span><%= t(".save") %></span>
+      </button>
+    </div>
+  </div>
+<% end %>

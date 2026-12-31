@@ -34,6 +34,8 @@ class Ingredient < ApplicationRecord
 
   # == Scopes ==============================================================
   scope :alphabetical, -> { order(name: :asc) }
+  # Added by a user; an administrator has not looked at it yet.
+  scope :pending, -> { where(approved: false) }
 
   # == Default Scope =======================================================
   default_scope { alphabetical }

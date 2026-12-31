@@ -6,6 +6,21 @@ Notable changes to this project, following
 
 ## [Unreleased]
 
+### Added
+
+- Import a recipe by pasting its text, in Danish or English: **Import** on the recipes page.
+  You check what was read before anything is saved. For an ingredient that is not recognised
+  you search the existing ones, or add it as new. You can also give a
+  link to the recipe, or paste the source of its page.
+- Ingredients that users add wait for an administrator's approval: **Waiting for approval**
+  on the ingredients page.
+
+### Deploy notes
+
+- A migration adds `approved` to ingredients; those already there are approved.
+- The server now fetches the pages that users give links to, so it needs to reach public
+  websites over HTTP and HTTPS. It refuses internal addresses.
+
 ## [1.4.0] - 2026-12-29
 
 ### Added

@@ -89,6 +89,9 @@ en:
     add:
       label: Add
       tooltip: Add new item
+    approve:
+      label: Approve
+      tooltip: Approve
     back:
       label: Back
       tooltip: Go back
@@ -101,6 +104,9 @@ en:
     edit:
       label: Edit
       tooltip: Edit this item
+    import:
+      label: Import
+      tooltip: Add a recipe from pasted text
     make_admin:
       label: Make Admin
       tooltip: Grant admin privileges
@@ -278,6 +284,8 @@ en:
     index:
       new: New Ingredient
       new_tooltip: Create a new ingredient
+      pending: Waiting for approval (%{count})
+      pending_tooltip: Ingredients added by users
       title: Ingredients
       view_deleted: View Deleted
       view_deleted_tooltip: View deleted ingredients
@@ -289,6 +297,15 @@ en:
       weight: 'Weight:'
     new:
       title: New Ingredient
+    pending:
+      approve: Approve %{name}
+      confirm_delete: Delete %{name}?
+      delete: Delete %{name}
+      edit: Edit %{name}
+      hint: Users added these while importing a recipe. Approve them, correct the name, or delete those that no recipe uses.
+      none: Nothing is waiting for approval.
+      title: Ingredients Waiting for Approval
+      used_in: Used in
   language_name: English
   layouts:
     application:
@@ -304,6 +321,61 @@ en:
       update: Update
     meal:
       confirm_remove: Are you sure you want to remove this ingredient?
+  recipe_imports:
+    cooking_time: Cooking time
+    errors:
+      no_name: A line without an ingredient
+      no_quantity: has no quantity
+      twice: is listed twice with different units
+      unknown: is not a known ingredient. Pick one from the search, or add it
+    link:
+      failed: 'The page could not be fetched. The site may refuse it: paste the recipe''s text instead.'
+      no_recipe: No recipe was found on that page. Paste the recipe's text instead.
+      refused: That address cannot be used. Give the full address of a public web page.
+      too_many: Too many links in a short time. Wait a minute and try again.
+    new:
+      fetch: Fetch recipe
+      hint: Copy a recipe from anywhere, in Danish or English, and paste it here. Nothing is saved yet.
+      link: Link to the recipe
+      link_hint: Works with most recipe sites. If it does not, paste the text below.
+      placeholder: |-
+        Pancakes
+
+        Ingredients
+        3 eggs
+        2½ dl milk
+
+        Method
+        Whisk the eggs.
+      read: Read recipe
+      source_hint: Ingredients missing after you paste? Some sites block copying them. Open the page's source (Ctrl+U, or ⌥⌘U on a Mac), copy all of it and paste that here.
+      text: Recipe text
+      title: Import Recipe
+    new_ingredients: 'New ingredients: %{names}.'
+    no_recipe: No recipe was found in that page source. Copy the recipe's text instead.
+    notes: 'Notes on the ingredients:'
+    prep_time: Prep time
+    review:
+      add: Add as new ingredient
+      add_line: Add as new ingredient, line %{number}
+      chosen: Known ingredient
+      hint: Check what was read before you save. Lines without a tick are not lost, they are added to the description.
+      include: Use
+      include_line: Use line %{number}
+      ingredient_line: Ingredient, line %{number}
+      ingredients: Ingredients
+      new: New ingredient
+      no_ingredients: No ingredient lines were found. You can add ingredients after saving.
+      no_match: No ingredient found.
+      pasted: Original line
+      quantity_line: Quantity, line %{number}
+      save: Save recipe
+      similar: 'Similar names. Pick one only if it is the same:'
+      title: Check Recipe
+      unit_line: Unit, line %{number}
+      unknown: 'Not recognised: %{names}.'
+      unknown_hint: Type in the ingredient field to search. Pick the one you mean, or add it as new.
+    servings: Serves
   recipes:
     categories_list:
       recipes:

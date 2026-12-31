@@ -39,6 +39,8 @@ da:
         alert: Feedets placering kunne ikke opdateres.
         notice: Feedets placering blev opdateret.
     ingredient:
+      approve:
+        notice: Ingrediensen blev godkendt.
       destroy:
         alert: Ingrediensen bruges i opskrifter og kan ikke slettes.
       permanent_delete:

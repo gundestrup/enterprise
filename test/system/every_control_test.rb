@@ -37,6 +37,7 @@ class EveryControlTest < ApplicationSystemTestCase
     create_category(name: "Old category").destroy
     Unit.create!(name: "old unit").destroy
     Ingredient.create!(name: "Old root").destroy
+    Ingredient.create!(name: "Sumac", approved: false)
   end
 
   test "as a visitor" do

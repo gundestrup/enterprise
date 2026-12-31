@@ -5,7 +5,7 @@ class IngredientsController < ApplicationController
 
   before_action :authorize_admin, except: %i[index show]
   cache_publicly only: %i[index show]
-  before_action :set_ingredient, only: %i[show edit update destroy restore]
+  before_action :set_ingredient, only: %i[show edit update destroy restore approve]
   before_action -> { redirect_to_current_address(@ingredient) }, only: :show
 
   def index
@@ -14,6 +14,11 @@ class IngredientsController < ApplicationController
 
   def deleted
     @ingredients = paginate_collection(Ingredient.unscoped.deleted.alphabetical, per_page: ITEMS_PER_PAGE)
+  end
+
+  # Those that users added while importing a recipe.
+  def pending
+    @ingredients = paginate_collection(Ingredient.pending.includes(:recipes), per_page: ITEMS_PER_PAGE)
   end
 
   def show
@@ -42,6 +47,11 @@ class IngredientsController < ApplicationController
     else
       render_invalid :edit, @ingredient
     end
+  end
+
+  def approve
+    @ingredient.update_columns(approved: true, updated_at: Time.current)
+    redirect_back_or_to pending_ingredients_path, status: :see_other, notice: t("flash.ingredient.approve.notice")
   end
 
   def destroy

@@ -22,6 +22,12 @@ Rails.application.routes.draw do
     collection do
       get "search"
       get :deleted
+      # Adds a recipe from pasted text.
+      get "import", to: "recipe_imports#new"
+      post "import", to: "recipe_imports#create"
+      # The review page has this address; a reload or a change of language asks for it.
+      get "import/preview", to: redirect("/recipes/import")
+      post "import/preview", to: "recipe_imports#preview", as: :preview_import
     end
     member do
       patch :restore
@@ -41,8 +47,10 @@ Rails.application.routes.draw do
   resources :ingredients do
     collection do
       get :deleted
+      get :pending
     end
     member do
+      patch :approve
       patch :restore
     end
   end

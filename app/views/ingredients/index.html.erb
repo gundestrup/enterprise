@@ -1,5 +1,10 @@
 <%= render layout: "shared/page_header", locals: { icon: "carrot", title: t("ingredients.index.title") } do %>
   <% if current_user_admin? %>
+    <% waiting = Ingredient.pending.count %>
+    <% if waiting.positive? %>
+      <%= action_button(:view, pending_ingredients_path, variant: :headline, label: t('ingredients.index.pending', count: waiting),
+                        tooltip: t('ingredients.index.pending_tooltip'), color: :secondary) %>
+    <% end %>
     <%= action_button(:view, deleted_ingredients_path, variant: :headline, label: t('ingredients.index.view_deleted'),
                     tooltip: t('ingredients.index.view_deleted_tooltip'), color: :secondary) %>
     <%= action_button(:add, new_ingredient_path, variant: :headline, label: t('ingredients.index.new'),

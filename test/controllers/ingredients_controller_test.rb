@@ -71,4 +71,22 @@ class IngredientsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_with ingredient_path(@ingredient), alert: "Cannot delete ingredient that is used in recipes."
     assert_not @ingredient.reload.deleted?
   end
+
+  test "an administrator sees what waits for approval and approves it" do
+    sign_in_admin
+    ingredient = Ingredient.create!(name: "Sumac", approved: false)
+
+    get ingredients_path
+    assert_select "a[href='#{pending_ingredients_path}']", text: /Waiting for approval \(1\)/
+
+    get pending_ingredients_path
+    assert_select "tr", text: /Sumac/
+
+    patch approve_ingredient_path(ingredient)
+    assert_redirected_with pending_ingredients_path, notice: "Ingredient was approved."
+    assert ingredient.reload.approved?
+
+    get ingredients_path
+    assert_select "a[href='#{pending_ingredients_path}']", count: 0
+  end
 end

@@ -89,6 +89,9 @@ da:
     add:
       label: Tilføj
       tooltip: Tilføj nyt
+    approve:
+      label: Godkend
+      tooltip: Godkend
     back:
       label: Tilbage
       tooltip: Gå tilbage
@@ -101,6 +104,9 @@ da:
     edit:
       label: Rediger
       tooltip: Rediger dette
+    import:
+      label: Importér
+      tooltip: Tilføj en opskrift fra indsat tekst
     make_admin:
       label: Gør til administrator
       tooltip: Giv administratorrettigheder
@@ -278,6 +284,8 @@ da:
     index:
       new: Ny ingrediens
       new_tooltip: Opret en ny ingrediens
+      pending: Afventer godkendelse (%{count})
+      pending_tooltip: Ingredienser tilføjet af brugere
       title: Ingredienser
       view_deleted: Vis slettede
       view_deleted_tooltip: Vis slettede ingredienser
@@ -289,6 +297,15 @@ da:
       weight: 'Vægt:'
     new:
       title: Ny ingrediens
+    pending:
+      approve: Godkend %{name}
+      confirm_delete: Slet %{name}?
+      delete: Slet %{name}
+      edit: Ret %{name}
+      hint: Brugere har tilføjet disse under import af en opskrift. Godkend dem, ret navnet, eller slet dem, som ingen opskrift bruger.
+      none: Intet afventer godkendelse.
+      title: Ingredienser der afventer godkendelse
+      used_in: Bruges i
   language_name: Dansk
   layouts:
     application:
@@ -304,6 +321,61 @@ da:
       update: Opdatér
     meal:
       confirm_remove: Er du sikker på, at du vil fjerne denne ingrediens?
+  recipe_imports:
+    cooking_time: Tilberedningstid
+    errors:
+      no_name: En linje uden ingrediens
+      no_quantity: mangler en mængde
+      twice: står to gange med forskellige enheder
+      unknown: er ikke en kendt ingrediens. Vælg en fra søgningen, eller tilføj den
+    link:
+      failed: 'Siden kunne ikke hentes. Den afviser det måske: sæt opskriftens tekst ind i stedet.'
+      no_recipe: Der blev ikke fundet en opskrift på siden. Sæt opskriftens tekst ind i stedet.
+      refused: Den adresse kan ikke bruges. Skriv hele adressen på en offentlig webside.
+      too_many: For mange links på kort tid. Vent et minut, og prøv igen.
+    new:
+      fetch: Hent opskrift
+      hint: Kopiér en opskrift fra et hvilket som helst sted, på dansk eller engelsk, og sæt den ind her. Intet gemmes endnu.
+      link: Link til opskriften
+      link_hint: Virker med de fleste opskriftssider. Hvis ikke, så sæt teksten ind herunder.
+      placeholder: |-
+        Pandekager
+
+        Ingredienser
+        3 æg
+        2½ dl mælk
+
+        Fremgangsmåde
+        Pisk æggene.
+      read: Læs opskriften
+      source_hint: Mangler ingredienserne, når du har sat teksten ind? Nogle sider forhindrer, at de kopieres. Åbn sidens kildekode (Ctrl+U, eller ⌥⌘U på en Mac), kopiér det hele, og sæt det ind her.
+      text: Opskriftens tekst
+      title: Importér opskrift
+    new_ingredients: 'Nye ingredienser: %{names}.'
+    no_recipe: Der blev ikke fundet en opskrift i sidens kildekode. Kopiér opskriftens tekst i stedet.
+    notes: 'Noter til ingredienserne:'
+    prep_time: Forberedelsestid
+    review:
+      add: Tilføj som ny ingrediens
+      add_line: Tilføj som ny ingrediens, linje %{number}
+      chosen: Kendt ingrediens
+      hint: Tjek det læste, før du gemmer. Linjer uden flueben går ikke tabt, de sættes ind i beskrivelsen.
+      include: Brug
+      include_line: Brug linje %{number}
+      ingredient_line: Ingrediens, linje %{number}
+      ingredients: Ingredienser
+      new: Ny ingrediens
+      no_ingredients: Der blev ikke fundet nogen ingredienslinjer. Du kan tilføje ingredienser, når opskriften er gemt.
+      no_match: Ingen ingrediens fundet.
+      pasted: Oprindelig linje
+      quantity_line: Mængde, linje %{number}
+      save: Gem opskriften
+      similar: 'Lignende navne. Vælg kun en, hvis det er den samme:'
+      title: Tjek opskriften
+      unit_line: Enhed, linje %{number}
+      unknown: 'Ikke genkendt: %{names}.'
+      unknown_hint: Skriv i ingrediensfeltet for at søge. Vælg den, du mener, eller tilføj den som ny.
+    servings: Antal
   recipes:
     categories_list:
       recipes:

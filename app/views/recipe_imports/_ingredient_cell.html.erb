@@ -1,0 +1,33 @@
+<% recognised = row.recognised? %>
+<% label = t("recipe_imports.review.ingredient_line", number:) %>
+<%= hidden_field_tag "#{field}[detail]", row.detail, id: nil %>
+<%= hidden_field_tag "#{field}[read_as]", row.read_as, id: nil %>
+<%= hidden_field_tag "#{field}[line]", row.line, id: nil %>
+<% if recognised %>
+  <%= text_field_tag "#{field}[ingredient]", row.ingredient, class: "input import-ingredient",
+                     list: "known_ingredients", autocomplete: "off", "aria-label": label %>
+<% else %>
+  <div class="import-ingredient" data-controller="ingredient-picker" data-ingredient-picker-list-value="known_ingredients">
+    <%= text_field_tag "#{field}[ingredient]", row.ingredient, class: "input", type: "search", autocomplete: "off",
+                       "aria-label": label,
+                       data: { ingredient_picker_target: "name",
+                               action: "input->ingredient-picker#search keydown.enter->ingredient-picker#stay" } %>
+    <%= hidden_field_tag "#{field}[create]", row.create? ? "1" : "0", id: nil,
+                         data: { ingredient_picker_target: "create" } %>
+
+    <p class="help" data-ingredient-picker-target="similar" hidden><%= t("recipe_imports.review.similar") %></p>
+    <div class="buttons are-small mt-1 mb-0" data-ingredient-picker-target="results"></div>
+    <template data-ingredient-picker-target="match">
+      <button type="button" class="button is-small" data-action="ingredient-picker#choose"></button>
+    </template>
+
+    <p class="help" data-ingredient-picker-target="none" hidden><%= t("recipe_imports.review.no_match") %></p>
+    <button type="button" class="button is-small is-info is-light mt-1" data-ingredient-picker-target="add"
+            data-action="ingredient-picker#add" aria-label="<%= t("recipe_imports.review.add_line", number:) %>"
+            title="<%= t("recipe_imports.review.add_line", number:) %>">
+      <%= lucide_icon("plus", class: "icon-sm") %> <span><%= t("recipe_imports.review.add") %></span>
+    </button>
+    <span class="tag is-success is-light mt-1" data-ingredient-picker-target="known" hidden><%= t("recipe_imports.review.chosen") %></span>
+    <span class="tag is-info is-light mt-1" data-ingredient-picker-target="adding" hidden><%= t("recipe_imports.review.new") %></span>
+  </div>
+<% end %>

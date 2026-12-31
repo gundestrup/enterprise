@@ -105,6 +105,8 @@ module ApplicationHelper
     move_bottom: { icon: "chevrons-down" },
     make_admin: { icon: "user-plus" },
     remove_admin: { icon: "user-minus" },
+    import: { icon: "clipboard-paste" },
+    approve: { icon: "check" },
     restore: { icon: "history" },
     permanent_delete: { icon: "trash-2" }
   }.freeze

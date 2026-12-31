@@ -52,10 +52,26 @@ module TestFactory
   end
 end
 
+module PageStub
+  # Answers RecipePage.fetch with a page, or raises +source+ when it is an error class.
+  def with_page(source = nil)
+    original = RecipePage.method(:fetch)
+    RecipePage.define_singleton_method(:fetch) { |_| source.is_a?(Class) ? raise(source) : source }
+    yield
+  ensure
+    RecipePage.define_singleton_method(:fetch, original)
+  end
+
+  def recipe_page(**recipe)
+    %(<html><script type="application/ld+json">#{{ "@type": "Recipe", **recipe }.to_json}</script></html>)
+  end
+end
+
 module ActiveSupport
   class TestCase
     parallelize(workers: :number_of_processors)
     include TestFactory
+    include PageStub
 
     setup { Rails.cache.clear }
   end

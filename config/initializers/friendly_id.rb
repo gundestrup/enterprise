@@ -18,7 +18,7 @@ FriendlyId.defaults do |config|
 
   # Pages beside the records, such as /recipes/search, must be here too
   # (test/models/sluggable_test.rb checks this).
-  config.reserved_words = %w[new edit index search deleted session login logout users admin
+  config.reserved_words = %w[new edit index search import preview pending deleted session login logout users admin
     stylesheets assets javascripts images]
 
   # This adds an option to treat reserved words as conflicts rather than exceptions.

@@ -1,0 +1,35 @@
+<%= render layout: "shared/page_header", locals: { icon: "list-checks", title: t("ingredients.pending.title") } do %>
+  <%= action_button(:back, ingredients_path, variant: :form_action, color: :secondary) %>
+<% end %>
+
+<% if @ingredients.any? %>
+  <p class="mb-4"><%= t(".hint") %></p>
+  <div class="table-container">
+    <table class="table is-fullwidth">
+      <thead>
+        <tr><th><%= t('common.name') %></th><th><%= t('.used_in') %></th><th class="has-text-right"><%= t('common.actions') %></th></tr>
+      </thead>
+      <tbody>
+        <% @ingredients.each do |ingredient| %>
+          <tr id="<%= dom_id(ingredient) %>">
+            <td><%= link_to ingredient.name, ingredient %></td>
+            <td><%= safe_join(ingredient.recipes.map { link_to it.name, it }, ", ") %></td>
+            <td>
+              <div class="buttons is-right">
+                <%= action_button(:approve, approve_ingredient_path(ingredient), method: :patch, color: :success,
+                                  tooltip: t(".approve", name: ingredient.name)) %>
+                <%= action_button(:edit, edit_ingredient_path(ingredient), tooltip: t(".edit", name: ingredient.name)) %>
+                <%= action_button(:delete, ingredient_path(ingredient), method: :delete, color: :danger,
+                                  tooltip: t(".delete", name: ingredient.name),
+                                  confirm: t(".confirm_delete", name: ingredient.name)) %>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <%= render "shared/pagination", pagy: @pagy, item_name: "ingredient" %>
+<% else %>
+  <%= render "shared/empty", icon: "info", title: t(".none") %>
+<% end %>

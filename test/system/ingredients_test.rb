@@ -46,4 +46,16 @@ class IngredientsTest < ApplicationSystemTestCase
     assert_text "No deleted ingredients found."
     assert_not Ingredient.unscoped.exists?(name: "Spring leek")
   end
+
+  test "approves an ingredient that a user added" do
+    sign_in_admin
+    Ingredient.create!(name: "Sumac", approved: false)
+
+    visit ingredients_path
+    click_link "Ingredients added by users"
+    click_button "Approve Sumac"
+
+    assert_flash "Ingredient was approved."
+    assert_text "Nothing is waiting for approval."
+  end
 end

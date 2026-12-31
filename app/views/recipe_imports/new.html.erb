@@ -1,0 +1,41 @@
+<h1 class="title is-3"><%= page_title t(".title") %></h1>
+
+<%# Turbo would not show a page that a form answers with, so this one is sent without it. %>
+<%= form_with url: preview_import_recipes_path, data: { turbo: false } do |f| %>
+  <div class="box">
+    <%= f.label :url, t(".link"), class: "label" %>
+    <div class="field has-addons mb-0">
+      <div class="control is-expanded">
+        <%= f.text_field :url, value: params[:url].to_s, class: "input", required: true, inputmode: "url", autocomplete: "off",
+                         placeholder: "https://" %>
+      </div>
+      <div class="control">
+        <button type="submit" class="button is-primary">
+          <%= lucide_icon('link', class: 'icon-sm') %> <span><%= t(".fetch") %></span>
+        </button>
+      </div>
+    </div>
+    <p class="help"><%= t(".link_hint") %></p>
+  </div>
+<% end %>
+
+<%= form_with url: preview_import_recipes_path, data: { turbo: false } do |f| %>
+  <div class="box">
+    <div class="field">
+      <%= f.label :text, t(".text"), class: "label" %>
+      <div class="control">
+        <%= f.text_area :text, class: "textarea", rows: 18, required: true, maxlength: RecipeText::MAX_LENGTH,
+                        placeholder: t(".placeholder") %>
+      </div>
+      <p class="help"><%= t(".hint") %></p>
+      <p class="help"><%= t(".source_hint") %></p>
+    </div>
+
+    <div class="buttons is-right">
+      <%= action_button(:cancel, recipes_path, variant: :form_action, color: :secondary) %>
+      <button type="submit" class="button is-primary">
+        <%= lucide_icon('list-checks', class: 'icon-sm') %> <span><%= t(".read") %></span>
+      </button>
+    </div>
+  </div>
+<% end %>

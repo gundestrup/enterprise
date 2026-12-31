@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_28_184411) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_30_165218) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -108,6 +108,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_28_184411) do
     t.datetime "deleted_at"
     t.integer "recipes_count", default: 0, null: false
     t.integer "recipes_active_count", default: 0, null: false
+    t.boolean "approved", default: true, null: false
     t.index ["deleted_at"], name: "index_ingredients_on_deleted_at"
     t.index ["name"], name: "index_ingredients_on_name", unique: true
     t.index ["recipes_active_count"], name: "index_ingredients_on_recipes_active_count"

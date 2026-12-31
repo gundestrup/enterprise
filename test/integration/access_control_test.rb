@@ -7,7 +7,7 @@ class AccessControlTest < ActionDispatch::IntegrationTest
   setup do
     @category = create_category
     @unit = Unit.create!(name: "gram")
-    @ingredient = Ingredient.create!(name: "Leek")
+    @ingredient = Ingredient.create!(name: "Leek", approved: false)
     @owner = create_user(confirmed_at: Time.current)
     @recipe = create_recipe(user: @owner, category: @category)
     @meal = @recipe.meals.create!(ingredient: @ingredient, unit: @unit, quantity: 1)
@@ -17,7 +17,7 @@ class AccessControlTest < ActionDispatch::IntegrationTest
   end
 
   test "visitors are sent to sign in" do
-    (admin_requests + owner_requests).each do |verb, path, params|
+    (admin_requests + owner_requests + import_requests).each do |verb, path, params|
       assert_refused verb, path, params, to: new_user_session_path
     end
   end
@@ -75,6 +75,17 @@ class AccessControlTest < ActionDispatch::IntegrationTest
 
   private
 
+  # Anyone signed in may import a recipe.
+  def import_requests
+    [
+      [ :get, import_recipes_path ],
+      [ :post, preview_import_recipes_path, { text: "Soup" } ],
+      [ :post, preview_import_recipes_path, { url: "http://127.0.0.1/" } ],
+      [ :post, import_recipes_path, { recipe_import: { name: "New", category_id: @category.id,
+        rows: { "1" => { use: "1", quantity: "1", unit_id: @unit.id, ingredient: "Intruder" } } } } ]
+    ]
+  end
+
   def owner_requests
     [
       [ :post, recipes_path, { recipe: { name: "New", category_id: @category.id } } ],
@@ -103,6 +114,8 @@ class AccessControlTest < ActionDispatch::IntegrationTest
 
     resources + [
       [ :get, deleted_recipes_path ],
+      [ :get, pending_ingredients_path ],
+      [ :patch, approve_ingredient_path(@ingredient) ],
       [ :delete, recipe_path(@recipe, permanent: true) ],
       [ :delete, unit_path(@unit, permanent: true) ],
       [ :post, feeds_path, { feed: { name: "Spam", link: "https://example.com/spam", description: "Spam" } } ],

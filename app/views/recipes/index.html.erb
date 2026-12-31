@@ -4,6 +4,7 @@
       <%= action_button(:view, deleted_recipes_path, variant: :headline, label: t('recipes.index.view_deleted'),
                         tooltip: t('recipes.index.view_deleted_tooltip'), color: :secondary) %>
     <% end %>
+    <%= action_button(:import, import_recipes_path, variant: :headline, color: :secondary) %>
     <%= action_button(:add, new_recipe_path, variant: :headline, label: t('recipes.index.new'),
                       tooltip: t('recipes.index.new_tooltip')) %>
   <% end %>

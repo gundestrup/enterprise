@@ -154,3 +154,13 @@ trix-editor.textarea {
 
 /* Borg Collective logo in the footer source link */
 img.borg-logo { height: 1.25rem; width: auto; vertical-align: middle; }
+
+/* Keeps the name readable on a narrow screen, where the import table scrolls. */
+.import-ingredient {
+  min-width: 12rem;
+}
+
+/* Bulma's display rules for .tag, .button and .help would show hidden ones. */
+.import-ingredient [hidden] {
+  display: none !important;
+}
